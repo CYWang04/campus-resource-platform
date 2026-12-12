@@ -2,10 +2,10 @@
 <title id="title">两张维修工单，解除一张后能否预约？</title><desc id="desc">示例按事件先后推演。明天 09:00 至 11:00 已批准整室使用，另有 14:00 的个人预约。两者均在维修影响范围内。</desc>
 <rect x="0" y="0" width="1440" height="810" rx="0" fill="#F7F9FB" stroke="none" stroke-width="1.5"/>
 <rect x="50" y="31" width="9" height="19" rx="1" fill="#006C60" stroke="none" stroke-width="1.5"/>
-<text x="71" y="47" font-size="18.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="start" fill="#006C60" textLength="281.9" lengthAdjust="spacingAndGlyphs">校园资源服务平台   /   M1 需求评审</text>
-<text x="390" y="47" font-size="18.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="start" fill="#506477" textLength="72.0" lengthAdjust="spacingAndGlyphs">评审用例</text>
+<text x="71" y="47" font-size="18.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="start" fill="#006C60" textLength="286.3" lengthAdjust="spacingAndGlyphs">校园资源服务平台   /   M1 与 D 评审</text>
+<text x="407" y="47" font-size="18.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="start" fill="#506477" textLength="72.0" lengthAdjust="spacingAndGlyphs">评审用例</text>
 <text x="1285" y="47" font-size="16.00" font-weight="600" font-family="Arial, sans-serif" text-anchor="end" fill="#506477" textLength="220.5" lengthAdjust="spacingAndGlyphs">R-INT-01   /   02   /   R-ENG-09</text>
-<text x="1390" y="49" font-size="24.00" font-weight="600" font-family="DIN Alternate,Arial,sans-serif" text-anchor="end" fill="#172C41" textLength="65.6" lengthAdjust="spacingAndGlyphs">10 / 11</text>
+<text x="1390" y="49" font-size="24.00" font-weight="600" font-family="DIN Alternate,Arial,sans-serif" text-anchor="end" fill="#172C41" textLength="65.6" lengthAdjust="spacingAndGlyphs">10 / 14</text>
 <text x="50" y="105" font-size="42.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="start" fill="#172C41" textLength="714.0" lengthAdjust="spacingAndGlyphs">两张维修工单，解除一张后能否预约？</text>
 <text x="52" y="143" font-size="22.00" font-weight="400" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="start" fill="#506477" textLength="1099.5" lengthAdjust="spacingAndGlyphs">示例按事件先后推演。明天 09:00 至 11:00 已批准整室使用，另有 14:00 的个人预约。两者均在维修影响范围内。</text>
 <polyline points="50.0,166.0 1390.0,166.0" fill="none" stroke="#D6E0E7" stroke-width="1.7"/>
@@ -121,5 +121,5 @@
 <polyline points="50.0,728.0 1390.0,728.0" fill="none" stroke="#D6E0E7" stroke-width="1.5"/>
 <text x="51" y="769" font-size="20.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="start" fill="#006C60" textLength="80.0" lengthAdjust="spacingAndGlyphs">验收方法</text>
 <text x="157" y="769" font-size="20.00" font-weight="400" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="start" fill="#172C41" textLength="820.0" lengthAdjust="spacingAndGlyphs">逐项核对来源、状态、通知和审计。此页是预期结果，联调时另记版本、实际结果和复核人。</text>
-<text x="1390" y="768" font-size="16.00" font-weight="600" font-family="Arial, sans-serif" text-anchor="end" fill="#506477" textLength="224.2" lengthAdjust="spacingAndGlyphs">main 0231e77    /    2026.12.12</text>
+<text x="1390" y="768" font-size="16.00" font-weight="600" font-family="Arial, sans-serif" text-anchor="end" fill="#506477" textLength="231.3" lengthAdjust="spacingAndGlyphs">BASE 0231e77    /    2026.12.12</text>
 </svg>

@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 810" width="1440" height="810" role="img" aria-labelledby="title desc" stroke-linejoin="round" stroke-linecap="round">
+<title id="title">业务已经取消，通知迟到怎么办？</title><desc id="desc">以一张整室申请因维修取消为例。D3 运行在 M3。申请的状态由 M2 确认，站内通知和邮件投递分别跟踪。</desc>
+<rect x="0" y="0" width="1440" height="810" rx="0" fill="#F7F9FB" stroke="none" stroke-width="1.5"/>
+<rect x="50" y="31" width="9" height="19" rx="1" fill="#006C60" stroke="none" stroke-width="1.5"/>
+<text x="71" y="47" font-size="18.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="start" fill="#006C60" textLength="286.3" lengthAdjust="spacingAndGlyphs">校园资源服务平台   /   M1 与 D 评审</text>
+<text x="407" y="47" font-size="18.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="start" fill="#506477" textLength="130.2" lengthAdjust="spacingAndGlyphs">D3   /   通知服务</text>
+<text x="1285" y="47" font-size="16.00" font-weight="600" font-family="Arial, sans-serif" text-anchor="end" fill="#506477" textLength="241.8" lengthAdjust="spacingAndGlyphs">R-D-01   /   R-M1-05   /   R-INT-02</text>
+<text x="1390" y="49" font-size="24.00" font-weight="600" font-family="DIN Alternate,Arial,sans-serif" text-anchor="end" fill="#172C41" textLength="65.6" lengthAdjust="spacingAndGlyphs">13 / 14</text>
+<text x="50" y="105" font-size="42.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="start" fill="#172C41" textLength="630.0" lengthAdjust="spacingAndGlyphs">业务已经取消，通知迟到怎么办？</text>
+<text x="52" y="143" font-size="22.00" font-weight="400" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="start" fill="#506477" textLength="1039.4" lengthAdjust="spacingAndGlyphs">以一张整室申请因维修取消为例。D3 运行在 M3。申请的状态由 M2 确认，站内通知和邮件投递分别跟踪。</text>
+<polyline points="50.0,166.0 1390.0,166.0" fill="none" stroke="#D6E0E7" stroke-width="1.7"/>
+<g aria-label="M2 取消申请">
+<rect x="52" y="204" width="376" height="108" rx="12" fill="#FFFFFF" stroke="#2351A2" stroke-width="1.8"/>
+<text x="240.0" y="240.05" font-size="23.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#2351A2" textLength="131.6" lengthAdjust="spacingAndGlyphs">M2 取消申请</text>
+<text x="240.0" y="269.05" font-size="18.00" font-weight="400" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#506477" textLength="144.0" lengthAdjust="spacingAndGlyphs">确认维修取消事件</text>
+<text x="240.0" y="295.05" font-size="18.00" font-weight="400" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#506477" textLength="216.0" lengthAdjust="spacingAndGlyphs">同事务保存审计和通知任务</text>
+</g>
+<polyline points="428.0,258.0 522.0,258.0" fill="none" stroke="#2351A2" stroke-width="2.6"/>
+<polygon points="532.0,258.0 521.0,263.2 521.0,252.8" fill="#2351A2" stroke="none" stroke-width="0"/>
+<g aria-label="M2 投递通知">
+<rect x="532" y="204" width="376" height="108" rx="12" fill="#FFFFFF" stroke="#2351A2" stroke-width="1.8"/>
+<text x="720.0" y="240.05" font-size="23.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#2351A2" textLength="131.6" lengthAdjust="spacingAndGlyphs">M2 投递通知</text>
+<text x="720.0" y="269.05" font-size="18.00" font-weight="400" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#506477" textLength="144.0" lengthAdjust="spacingAndGlyphs">携带固定事件编号</text>
+<text x="720.0" y="295.05" font-size="18.00" font-weight="400" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#506477" textLength="198.0" lengthAdjust="spacingAndGlyphs">收件人、邮箱及消息内容</text>
+</g>
+<polyline points="908.0,258.0 1002.0,258.0" fill="none" stroke="#2351A2" stroke-width="2.6"/>
+<polygon points="1012.0,258.0 1001.0,263.2 1001.0,252.8" fill="#2351A2" stroke="none" stroke-width="0"/>
+<g aria-label="D3 接收并去重">
+<rect x="1012" y="204" width="376" height="108" rx="12" fill="#FFFFFF" stroke="#66409F" stroke-width="1.8"/>
+<text x="1200.0" y="240.05" font-size="23.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#66409F" textLength="150.6" lengthAdjust="spacingAndGlyphs">D3 接收并去重</text>
+<text x="1200.0" y="269.05" font-size="18.00" font-weight="400" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#506477" textLength="162.0" lengthAdjust="spacingAndGlyphs">新事件写入站内消息</text>
+<text x="1200.0" y="295.05" font-size="18.00" font-weight="400" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#506477" textLength="180.0" lengthAdjust="spacingAndGlyphs">相同事件重放不再新增</text>
+</g>
+<polyline points="1012.0,287.0 960.0,287.0 960.0,362.0 720.0,362.0 720.0,323.0" fill="none" stroke="#9B5407" stroke-width="2.4" stroke-dasharray="7 6"/>
+<polygon points="720.0,313.0 725.2,324.0 714.8,324.0" fill="#9B5407" stroke="none" stroke-width="0"/>
+<rect x="749.0" y="347" width="182.0" height="23" rx="4" fill="#F7F9FB" stroke="none" stroke-width="1.5"/>
+<text x="840" y="363" font-size="17.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#9B5407" textLength="170.0" lengthAdjust="spacingAndGlyphs">回执丢失，原编号重试</text>
+<polyline points="1200.0,312.0 1200.0,411.0" fill="none" stroke="#66409F" stroke-width="2.6"/>
+<polygon points="1200.0,421.0 1194.8,410.0 1205.2,410.0" fill="#66409F" stroke="none" stroke-width="0"/>
+<rect x="1160.0" y="351" width="80.0" height="23" rx="4" fill="#F7F9FB" stroke="none" stroke-width="1.5"/>
+<text x="1200" y="367" font-size="17.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#66409F" textLength="68.0" lengthAdjust="spacingAndGlyphs">接收成功</text>
+<g aria-label="站内可见">
+<rect x="1012" y="422" width="376" height="93" rx="12" fill="#66409F" stroke="none" stroke-width="1.8"/>
+<text x="1200.0" y="463.55" font-size="23.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#FFFFFF" textLength="92.0" lengthAdjust="spacingAndGlyphs">站内可见</text>
+<text x="1200.0" y="492.55" font-size="18.00" font-weight="400" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#FFFFFF" textLength="234.0" lengthAdjust="spacingAndGlyphs">本人可读，邮件仍可能待发送</text>
+</g>
+<polyline points="1012.0,468.0 918.0,468.0" fill="none" stroke="#66409F" stroke-width="2.6"/>
+<polygon points="908.0,468.0 919.0,462.8 919.0,473.2" fill="#66409F" stroke="none" stroke-width="0"/>
+<g aria-label="后台投递邮件">
+<rect x="532" y="422" width="376" height="93" rx="12" fill="#FFFFFF" stroke="#66409F" stroke-width="1.8"/>
+<text x="720.0" y="463.55" font-size="23.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#66409F" textLength="138.0" lengthAdjust="spacingAndGlyphs">后台投递邮件</text>
+<text x="720.0" y="492.55" font-size="18.00" font-weight="400" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#506477" textLength="216.0" lengthAdjust="spacingAndGlyphs">读取待发送消息，尝试发送</text>
+</g>
+<polyline points="532.0,468.0 438.0,468.0" fill="none" stroke="#006C60" stroke-width="2.6"/>
+<polygon points="428.0,468.0 439.0,462.8 439.0,473.2" fill="#006C60" stroke="none" stroke-width="0"/>
+<g aria-label="发送成功">
+<rect x="52" y="422" width="376" height="93" rx="12" fill="#E2F5EF" stroke="none" stroke-width="1.8"/>
+<text x="240.0" y="463.55" font-size="23.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#006C60" textLength="92.0" lengthAdjust="spacingAndGlyphs">发送成功</text>
+<text x="240.0" y="492.55" font-size="18.00" font-weight="400" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#506477" textLength="216.0" lengthAdjust="spacingAndGlyphs">标记已发送，实际收件另验</text>
+</g>
+<polyline points="720.0,515.0 720.0,572.0" fill="none" stroke="#AA392F" stroke-width="2.6"/>
+<polygon points="720.0,582.0 714.8,571.0 725.2,571.0" fill="#AA392F" stroke="none" stroke-width="0"/>
+<rect x="680.0" y="536" width="80.0" height="23" rx="4" fill="#F7F9FB" stroke="none" stroke-width="1.5"/>
+<text x="720" y="552" font-size="17.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#AA392F" textLength="68.0" lengthAdjust="spacingAndGlyphs">邮件失败</text>
+<g aria-label="按累计失败次数处理">
+<rect x="532" y="582" width="376" height="104" rx="12" fill="#ECF1F5" stroke="none" stroke-width="1.8"/>
+<text x="720.0" y="615.35" font-size="21.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#44596D" textLength="189.0" lengthAdjust="spacingAndGlyphs">按累计失败次数处理</text>
+<text x="720.0" y="644.35" font-size="18.00" font-weight="400" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#506477" textLength="198.0" lengthAdjust="spacingAndGlyphs">失败次数只影响邮件状态</text>
+<text x="720.0" y="670.35" font-size="18.00" font-weight="400" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#506477" textLength="180.0" lengthAdjust="spacingAndGlyphs">已取消的申请保持取消</text>
+</g>
+<polyline points="532.0,634.0 438.0,634.0" fill="none" stroke="#9B5407" stroke-width="2.6"/>
+<polygon points="428.0,634.0 439.0,628.8 439.0,639.2" fill="#9B5407" stroke="none" stroke-width="0"/>
+<g aria-label="未满 10 次">
+<rect x="52" y="582" width="376" height="104" rx="12" fill="#FFFFFF" stroke="#9B5407" stroke-width="1.8"/>
+<text x="240.0" y="615.7" font-size="22.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#9B5407" textLength="101.4" lengthAdjust="spacingAndGlyphs">未满 10 次</text>
+<text x="240.0" y="644.7" font-size="18.00" font-weight="400" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#506477" textLength="126.0" lengthAdjust="spacingAndGlyphs">安排下一次发送</text>
+<text x="240.0" y="670.7" font-size="18.00" font-weight="400" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#506477" textLength="162.0" lengthAdjust="spacingAndGlyphs">站内消息不重复创建</text>
+</g>
+<polyline points="908.0,634.0 1002.0,634.0" fill="none" stroke="#AA392F" stroke-width="2.6"/>
+<polygon points="1012.0,634.0 1001.0,639.2 1001.0,628.8" fill="#AA392F" stroke="none" stroke-width="0"/>
+<g aria-label="连续失败 10 次">
+<rect x="1012" y="582" width="376" height="104" rx="12" fill="#FDEAE6" stroke="none" stroke-width="1.8"/>
+<text x="1200.0" y="615.7" font-size="22.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#AA392F" textLength="145.4" lengthAdjust="spacingAndGlyphs">连续失败 10 次</text>
+<text x="1200.0" y="644.7" font-size="18.00" font-weight="400" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#506477" textLength="134.0" lengthAdjust="spacingAndGlyphs">邮件标记 FAILED</text>
+<text x="1200.0" y="670.7" font-size="18.00" font-weight="400" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#506477" textLength="180.0" lengthAdjust="spacingAndGlyphs">保留站内消息，待排查</text>
+</g>
+<polyline points="50.0,728.0 1390.0,728.0" fill="none" stroke="#D6E0E7" stroke-width="1.5"/>
+<text x="51" y="769" font-size="20.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="start" fill="#006C60" textLength="80.0" lengthAdjust="spacingAndGlyphs">提醒例外</text>
+<text x="157" y="769" font-size="20.00" font-weight="400" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="start" fill="#172C41" textLength="754.5" lengthAdjust="spacingAndGlyphs">M1 发送签到提醒前还会重查状态和时间。预约已取消或提醒已过期时，跳过该提醒。</text>
+<text x="1390" y="768" font-size="16.00" font-weight="600" font-family="Arial, sans-serif" text-anchor="end" fill="#506477" textLength="231.3" lengthAdjust="spacingAndGlyphs">BASE 0231e77    /    2026.12.12</text>
+</svg>

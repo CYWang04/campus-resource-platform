@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 810" width="1440" height="810" role="img" aria-labelledby="title desc" stroke-linejoin="round" stroke-linecap="round">
+<title id="title">如何查清一间教室为什么被下架？</title><desc id="desc">从一张维修工单出发，用业务编号连接各服务的记录。D4 由 M1 负责人统一设计，各服务在自己的数据库内保留原始证据。</desc>
+<rect x="0" y="0" width="1440" height="810" rx="0" fill="#F7F9FB" stroke="none" stroke-width="1.5"/>
+<rect x="50" y="31" width="9" height="19" rx="1" fill="#006C60" stroke="none" stroke-width="1.5"/>
+<text x="71" y="47" font-size="18.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="start" fill="#006C60" textLength="286.3" lengthAdjust="spacingAndGlyphs">校园资源服务平台   /   M1 与 D 评审</text>
+<text x="407" y="47" font-size="18.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="start" fill="#506477" textLength="130.2" lengthAdjust="spacingAndGlyphs">D4   /   操作审计</text>
+<text x="1285" y="47" font-size="16.00" font-weight="600" font-family="Arial, sans-serif" text-anchor="end" fill="#506477" textLength="254.3" lengthAdjust="spacingAndGlyphs">R-D-01   /   R-INT-01   /   R-ENG-09</text>
+<text x="1390" y="49" font-size="24.00" font-weight="600" font-family="DIN Alternate,Arial,sans-serif" text-anchor="end" fill="#172C41" textLength="65.6" lengthAdjust="spacingAndGlyphs">14 / 14</text>
+<text x="50" y="105" font-size="42.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="start" fill="#172C41" textLength="630.0" lengthAdjust="spacingAndGlyphs">如何查清一间教室为什么被下架？</text>
+<text x="52" y="143" font-size="22.00" font-weight="400" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="start" fill="#506477" textLength="1199.5" lengthAdjust="spacingAndGlyphs">从一张维修工单出发，用业务编号连接各服务的记录。D4 由 M1 负责人统一设计，各服务在自己的数据库内保留原始证据。</text>
+<polyline points="50.0,166.0 1390.0,166.0" fill="none" stroke="#D6E0E7" stroke-width="1.7"/>
+<g aria-label="M3   维修人员开工">
+<rect x="52" y="198" width="376" height="112" rx="12" fill="#FFFFFF" stroke="#66409F" stroke-width="1.8"/>
+<text x="240.0" y="235.7" font-size="22.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#66409F" textLength="180.9" lengthAdjust="spacingAndGlyphs">M3   维修人员开工</text>
+<text x="240.0" y="264.7" font-size="18.00" font-weight="400" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#506477" textLength="144.0" lengthAdjust="spacingAndGlyphs">记录工单与操作人</text>
+<text x="240.0" y="290.7" font-size="18.00" font-weight="400" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#506477" textLength="162.0" lengthAdjust="spacingAndGlyphs">工单编号是维修来源</text>
+</g>
+<polyline points="428.0,254.0 522.0,254.0" fill="none" stroke="#66409F" stroke-width="2.6"/>
+<polygon points="532.0,254.0 521.0,259.2 521.0,248.8" fill="#66409F" stroke="none" stroke-width="0"/>
+<polyline points="240.0,310.0 240.0,367.0" fill="none" stroke="#66409F" stroke-width="2.6"/>
+<polygon points="240.0,377.0 234.8,366.0 245.2,366.0" fill="#66409F" stroke="none" stroke-width="0"/>
+<g aria-label="M1   写入维修限制">
+<rect x="532" y="198" width="376" height="112" rx="12" fill="#FFFFFF" stroke="#006C60" stroke-width="1.8"/>
+<text x="720.0" y="235.7" font-size="22.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#006C60" textLength="180.9" lengthAdjust="spacingAndGlyphs">M1   写入维修限制</text>
+<text x="720.0" y="264.7" font-size="18.00" font-weight="400" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#506477" textLength="126.0" lengthAdjust="spacingAndGlyphs">按工单下架教室</text>
+<text x="720.0" y="290.7" font-size="18.00" font-weight="400" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#506477" textLength="234.0" lengthAdjust="spacingAndGlyphs">记录受影响的预约和整室申请</text>
+</g>
+<polyline points="908.0,254.0 1002.0,254.0" fill="none" stroke="#006C60" stroke-width="2.6"/>
+<polygon points="1012.0,254.0 1001.0,259.2 1001.0,248.8" fill="#006C60" stroke="none" stroke-width="0"/>
+<polyline points="720.0,310.0 720.0,367.0" fill="none" stroke="#006C60" stroke-width="2.6"/>
+<polygon points="720.0,377.0 714.8,366.0 725.2,366.0" fill="#006C60" stroke="none" stroke-width="0"/>
+<g aria-label="M2   接收取消事件">
+<rect x="1012" y="198" width="376" height="112" rx="12" fill="#FFFFFF" stroke="#2351A2" stroke-width="1.8"/>
+<text x="1200.0" y="235.7" font-size="22.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#2351A2" textLength="180.9" lengthAdjust="spacingAndGlyphs">M2   接收取消事件</text>
+<text x="1200.0" y="264.7" font-size="18.00" font-weight="400" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#506477" textLength="126.0" lengthAdjust="spacingAndGlyphs">按事件编号去重</text>
+<text x="1200.0" y="290.7" font-size="18.00" font-weight="400" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#506477" textLength="198.0" lengthAdjust="spacingAndGlyphs">记录申请取消及通知任务</text>
+</g>
+<polyline points="1200.0,310.0 1200.0,367.0" fill="none" stroke="#2351A2" stroke-width="2.6"/>
+<polygon points="1200.0,377.0 1194.8,366.0 1205.2,366.0" fill="#2351A2" stroke="none" stroke-width="0"/>
+<rect x="450.0" y="223" width="60.0" height="22" rx="4" fill="#F7F9FB" stroke="none" stroke-width="1.5"/>
+<text x="480" y="238" font-size="16.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#66409F" textLength="48.0" lengthAdjust="spacingAndGlyphs">工单号</text>
+<rect x="930.0" y="223" width="60.0" height="22" rx="4" fill="#F7F9FB" stroke="none" stroke-width="1.5"/>
+<text x="960" y="238" font-size="16.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#006C60" textLength="48.0" lengthAdjust="spacingAndGlyphs">申请号</text>
+<g aria-label="M3 工单审计">
+<rect x="52" y="378" width="376" height="94" rx="12" fill="#F1EBFC" stroke="none" stroke-width="1.8"/>
+<text x="240.0" y="419.7" font-size="22.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#66409F" textLength="125.9" lengthAdjust="spacingAndGlyphs">M3 工单审计</text>
+<text x="240.0" y="448.7" font-size="18.00" font-weight="400" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#506477" textLength="234.0" lengthAdjust="spacingAndGlyphs">查工单编号、动作与请求编号</text>
+</g>
+<g aria-label="M1 资源审计">
+<rect x="532" y="378" width="376" height="94" rx="12" fill="#E2F5EF" stroke="none" stroke-width="1.8"/>
+<text x="720.0" y="419.7" font-size="22.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#006C60" textLength="125.9" lengthAdjust="spacingAndGlyphs">M1 资源审计</text>
+<text x="720.0" y="448.7" font-size="18.00" font-weight="400" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#506477" textLength="216.0" lengthAdjust="spacingAndGlyphs">查限制来源和维修取消记录</text>
+</g>
+<g aria-label="M2 申请审计">
+<rect x="1012" y="378" width="376" height="94" rx="12" fill="#EAF1FF" stroke="none" stroke-width="1.8"/>
+<text x="1200.0" y="419.7" font-size="22.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#2351A2" textLength="125.9" lengthAdjust="spacingAndGlyphs">M2 申请审计</text>
+<text x="1200.0" y="448.7" font-size="18.00" font-weight="400" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#506477" textLength="216.0" lengthAdjust="spacingAndGlyphs">查申请状态变化与事件收据</text>
+</g>
+<polyline points="240.0,472.0 240.0,522.0" fill="none" stroke="#9B5407" stroke-width="2.6" stroke-dasharray="7 6"/>
+<polygon points="240.0,532.0 234.8,521.0 245.2,521.0" fill="#9B5407" stroke="none" stroke-width="0"/>
+<polyline points="720.0,472.0 720.0,522.0" fill="none" stroke="#9B5407" stroke-width="2.6" stroke-dasharray="7 6"/>
+<polygon points="720.0,532.0 714.8,521.0 725.2,521.0" fill="#9B5407" stroke="none" stroke-width="0"/>
+<polyline points="1200.0,472.0 1200.0,522.0" fill="none" stroke="#9B5407" stroke-width="2.6" stroke-dasharray="7 6"/>
+<polygon points="1200.0,532.0 1194.8,521.0 1205.2,521.0" fill="#9B5407" stroke="none" stroke-width="0"/>
+<rect x="52" y="533" width="1336" height="156" rx="14" fill="#FFFFFF" stroke="#9B5407" stroke-width="1.7"/>
+<text x="76" y="574" font-size="23.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="start" fill="#9B5407" textLength="401.1" lengthAdjust="spacingAndGlyphs">待开发    /    授权后按业务编号统一追溯</text>
+<text x="76" y="619" font-size="21.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="start" fill="#172C41" textLength="147.0" lengthAdjust="spacingAndGlyphs">选择工单或申请</text>
+<polyline points="275.0,612.0 346.0,612.0" fill="none" stroke="#9B5407" stroke-width="2.6"/>
+<polygon points="356.0,612.0 345.0,617.2 345.0,606.8" fill="#9B5407" stroke="none" stroke-width="0"/>
+<text x="388" y="619" font-size="21.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="start" fill="#172C41" textLength="252.0" lengthAdjust="spacingAndGlyphs">各服务按权限返回本地记录</text>
+<polyline points="698.0,612.0 769.0,612.0" fill="none" stroke="#9B5407" stroke-width="2.6"/>
+<polygon points="779.0,612.0 768.0,617.2 768.0,606.8" fill="#9B5407" stroke="none" stroke-width="0"/>
+<text x="815" y="619" font-size="21.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="start" fill="#172C41" textLength="357.0" lengthAdjust="spacingAndGlyphs">按时间串起工单、资源变更和通知结果</text>
+<text x="76" y="664" font-size="19.00" font-weight="400" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="start" fill="#506477" textLength="829.7" lengthAdjust="spacingAndGlyphs">当前可分别查 M1 资源审计与 M3 工单审计。M2 申请审计保存在本库，尚无跨服务统一查询入口。</text>
+<polyline points="50.0,728.0 1390.0,728.0" fill="none" stroke="#D6E0E7" stroke-width="1.5"/>
+<text x="51" y="769" font-size="20.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="start" fill="#006C60" textLength="80.0" lengthAdjust="spacingAndGlyphs">追溯方法</text>
+<text x="157" y="769" font-size="20.00" font-weight="400" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="start" fill="#172C41" textLength="860.0" lengthAdjust="spacingAndGlyphs">异步重试可能产生新的请求编号。先按业务编号定位记录，再用操作号、事件号和请求编号核对。</text>
+<text x="1390" y="768" font-size="16.00" font-weight="600" font-family="Arial, sans-serif" text-anchor="end" fill="#506477" textLength="231.3" lengthAdjust="spacingAndGlyphs">BASE 0231e77    /    2026.12.12</text>
+</svg>

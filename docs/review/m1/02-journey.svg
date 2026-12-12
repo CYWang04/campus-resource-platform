@@ -2,10 +2,10 @@
 <title id="title">从找到空座到下次再约，学生会经历什么？</title><desc id="desc">以学生小林预约明天 09:00 至 11:00 的 A 座为例。预约成功后才占座，取消、违约和正常结束都会留下历史记录。</desc>
 <rect x="0" y="0" width="1440" height="810" rx="0" fill="#F7F9FB" stroke="none" stroke-width="1.5"/>
 <rect x="50" y="31" width="9" height="19" rx="1" fill="#006C60" stroke="none" stroke-width="1.5"/>
-<text x="71" y="47" font-size="18.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="start" fill="#006C60" textLength="281.9" lengthAdjust="spacingAndGlyphs">校园资源服务平台   /   M1 需求评审</text>
-<text x="390" y="47" font-size="18.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="start" fill="#506477" textLength="90.0" lengthAdjust="spacingAndGlyphs">学生全流程</text>
+<text x="71" y="47" font-size="18.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="start" fill="#006C60" textLength="286.3" lengthAdjust="spacingAndGlyphs">校园资源服务平台   /   M1 与 D 评审</text>
+<text x="407" y="47" font-size="18.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="start" fill="#506477" textLength="90.0" lengthAdjust="spacingAndGlyphs">学生全流程</text>
 <text x="1285" y="47" font-size="16.00" font-weight="600" font-family="Arial, sans-serif" text-anchor="end" fill="#506477" textLength="306.8" lengthAdjust="spacingAndGlyphs">R-M1-02   /   03   /   04   /   05   /   06   /   07</text>
-<text x="1390" y="49" font-size="24.00" font-weight="600" font-family="DIN Alternate,Arial,sans-serif" text-anchor="end" fill="#172C41" textLength="65.6" lengthAdjust="spacingAndGlyphs">02 / 11</text>
+<text x="1390" y="49" font-size="24.00" font-weight="600" font-family="DIN Alternate,Arial,sans-serif" text-anchor="end" fill="#172C41" textLength="65.6" lengthAdjust="spacingAndGlyphs">02 / 14</text>
 <text x="50" y="105" font-size="42.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="start" fill="#172C41" textLength="798.0" lengthAdjust="spacingAndGlyphs">从找到空座到下次再约，学生会经历什么？</text>
 <text x="52" y="143" font-size="22.00" font-weight="400" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="start" fill="#506477" textLength="1105.0" lengthAdjust="spacingAndGlyphs">以学生小林预约明天 09:00 至 11:00 的 A 座为例。预约成功后才占座，取消、违约和正常结束都会留下历史记录。</text>
 <polyline points="50.0,166.0 1390.0,166.0" fill="none" stroke="#D6E0E7" stroke-width="1.7"/>
@@ -23,9 +23,9 @@
 </g>
 <polyline points="692.0,251.0 738.0,251.0" fill="none" stroke="#006C60" stroke-width="2.6"/>
 <polygon points="748.0,251.0 737.0,256.2 737.0,245.8" fill="#006C60" stroke="none" stroke-width="0"/>
-<g aria-label="系统复核">
+<g aria-label="M1 与 D2 复核">
 <rect x="748" y="205" width="292" height="92" rx="12" fill="#FFFFFF" stroke="#006C60" stroke-width="1.8"/>
-<text x="894.0" y="246.05" font-size="23.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#006C60" textLength="92.0" lengthAdjust="spacingAndGlyphs">系统复核</text>
+<text x="894.0" y="246.05" font-size="23.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#006C60" textLength="150.0" lengthAdjust="spacingAndGlyphs">M1 与 D2 复核</text>
 <text x="894.0" y="275.05" font-size="18.00" font-weight="400" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#506477" textLength="162.0" lengthAdjust="spacingAndGlyphs">按目标时段再次检查</text>
 </g>
 <polyline points="1040.0,251.0 1086.0,251.0" fill="none" stroke="#006C60" stroke-width="2.6"/>
@@ -102,5 +102,5 @@
 <polyline points="50.0,728.0 1390.0,728.0" fill="none" stroke="#D6E0E7" stroke-width="1.5"/>
 <text x="51" y="769" font-size="20.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="start" fill="#006C60" textLength="80.0" lengthAdjust="spacingAndGlyphs">走查方法</text>
 <text x="157" y="769" font-size="20.00" font-weight="400" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="start" fill="#172C41" textLength="767.2" lengthAdjust="spacingAndGlyphs">开场先走正常签到，再分别换成取消、未签到和维修。提醒时间与现场码权限见图 04。</text>
-<text x="1390" y="768" font-size="16.00" font-weight="600" font-family="Arial, sans-serif" text-anchor="end" fill="#506477" textLength="224.2" lengthAdjust="spacingAndGlyphs">main 0231e77    /    2026.12.12</text>
+<text x="1390" y="768" font-size="16.00" font-weight="600" font-family="Arial, sans-serif" text-anchor="end" fill="#506477" textLength="231.3" lengthAdjust="spacingAndGlyphs">BASE 0231e77    /    2026.12.12</text>
 </svg>

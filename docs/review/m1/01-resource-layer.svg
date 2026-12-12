@@ -1,75 +1,79 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 810" width="1440" height="810" role="img" aria-labelledby="title desc" stroke-linejoin="round" stroke-linecap="round">
-<title id="title">谁决定一间教室能不能用？</title><desc id="desc">同一间教室可以被个人预约、整室申请或维修工单影响。三个模块各自处理业务，M1 统一判断指定时段能否使用。</desc>
+<title id="title">M1 负责人承担哪些业务和公共能力？</title><desc id="desc">M1 负责人认领自习座位预约和整个 D 公共层。M2 负责整教室审批，M3 负责报修工单。共同接口由受影响的模块复核。</desc>
 <rect x="0" y="0" width="1440" height="810" rx="0" fill="#F7F9FB" stroke="none" stroke-width="1.5"/>
 <rect x="50" y="31" width="9" height="19" rx="1" fill="#006C60" stroke="none" stroke-width="1.5"/>
-<text x="71" y="47" font-size="18.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="start" fill="#006C60" textLength="281.9" lengthAdjust="spacingAndGlyphs">校园资源服务平台   /   M1 需求评审</text>
-<text x="390" y="47" font-size="18.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="start" fill="#506477" textLength="90.0" lengthAdjust="spacingAndGlyphs">公共层分工</text>
+<text x="71" y="47" font-size="18.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="start" fill="#006C60" textLength="286.3" lengthAdjust="spacingAndGlyphs">校园资源服务平台   /   M1 与 D 评审</text>
+<text x="407" y="47" font-size="18.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="start" fill="#506477" textLength="126.0" lengthAdjust="spacingAndGlyphs">分工与运行位置</text>
 <text x="1285" y="47" font-size="16.00" font-weight="600" font-family="Arial, sans-serif" text-anchor="end" fill="#506477" textLength="256.0" lengthAdjust="spacingAndGlyphs">R-ORG-02   /   R-D-01   /   R-INT-01</text>
-<text x="1390" y="49" font-size="24.00" font-weight="600" font-family="DIN Alternate,Arial,sans-serif" text-anchor="end" fill="#172C41" textLength="65.6" lengthAdjust="spacingAndGlyphs">01 / 11</text>
-<text x="50" y="105" font-size="42.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="start" fill="#172C41" textLength="504.0" lengthAdjust="spacingAndGlyphs">谁决定一间教室能不能用？</text>
-<text x="52" y="143" font-size="22.00" font-weight="400" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="start" fill="#506477" textLength="1115.9" lengthAdjust="spacingAndGlyphs">同一间教室可以被个人预约、整室申请或维修工单影响。三个模块各自处理业务，M1 统一判断指定时段能否使用。</text>
+<text x="1390" y="49" font-size="24.00" font-weight="600" font-family="DIN Alternate,Arial,sans-serif" text-anchor="end" fill="#172C41" textLength="65.6" lengthAdjust="spacingAndGlyphs">01 / 14</text>
+<text x="50" y="105" font-size="42.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="start" fill="#172C41" textLength="702.4" lengthAdjust="spacingAndGlyphs">M1 负责人承担哪些业务和公共能力？</text>
+<text x="52" y="143" font-size="22.00" font-weight="400" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="start" fill="#506477" textLength="1175.1" lengthAdjust="spacingAndGlyphs">M1 负责人认领自习座位预约和整个 D 公共层。M2 负责整教室审批，M3 负责报修工单。共同接口由受影响的模块复核。</text>
 <polyline points="50.0,166.0 1390.0,166.0" fill="none" stroke="#D6E0E7" stroke-width="1.7"/>
-<rect x="52" y="190" width="1336" height="63" rx="12" fill="#172C41" stroke="none" stroke-width="1.5"/>
-<text x="720" y="231" font-size="24.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#FFFFFF" textLength="792.0" lengthAdjust="spacingAndGlyphs">学生、审批人、维修人员、管理员    →    校园资源服务平台    →    选择业务</text>
-<polyline points="213.0,253.0 213.0,283.0" fill="none" stroke="#44596D" stroke-width="2.6"/>
-<polygon points="213.0,293.0 207.8,282.0 218.2,282.0" fill="#44596D" stroke="none" stroke-width="0"/>
-<polyline points="720.0,253.0 720.0,283.0" fill="none" stroke="#44596D" stroke-width="2.6"/>
-<polygon points="720.0,293.0 714.8,282.0 725.2,282.0" fill="#44596D" stroke="none" stroke-width="0"/>
-<polyline points="1227.0,253.0 1227.0,283.0" fill="none" stroke="#44596D" stroke-width="2.6"/>
-<polygon points="1227.0,293.0 1221.8,282.0 1232.2,282.0" fill="#44596D" stroke="none" stroke-width="0"/>
-<rect x="52" y="294" width="322" height="309" rx="15" fill="#FFFFFF" stroke="#2351A2" stroke-width="2"/>
-<rect x="53" y="295" width="320" height="58" rx="14" fill="#EAF1FF" stroke="none" stroke-width="1.5"/>
-<rect x="53" y="329" width="320" height="24" rx="0" fill="#EAF1FF" stroke="none" stroke-width="1.5"/>
-<text x="213.0" y="333" font-size="23.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#2351A2" textLength="212.1" lengthAdjust="spacingAndGlyphs">M2   身份与整室审批</text>
-<text x="213.0" y="389" font-size="18.00" font-weight="400" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#172C41" textLength="270.0" lengthAdjust="spacingAndGlyphs">账号与院系、权限校验、两级审批</text>
-<polyline points="67.0,541.0 359.0,541.0" fill="none" stroke="#D6E0E7" stroke-width="1.5"/>
-<rect x="483" y="294" width="474" height="309" rx="15" fill="#FFFFFF" stroke="#006C60" stroke-width="2"/>
-<rect x="484" y="295" width="472" height="58" rx="14" fill="#E2F5EF" stroke="none" stroke-width="1.5"/>
-<rect x="484" y="329" width="472" height="24" rx="0" fill="#E2F5EF" stroke="none" stroke-width="1.5"/>
-<text x="720.0" y="333" font-size="23.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#006C60" textLength="281.1" lengthAdjust="spacingAndGlyphs">M1   预约业务与公共资源层</text>
-<polyline points="498.0,541.0 942.0,541.0" fill="none" stroke="#D6E0E7" stroke-width="1.5"/>
-<rect x="1066" y="294" width="322" height="309" rx="15" fill="#FFFFFF" stroke="#66409F" stroke-width="2"/>
-<rect x="1067" y="295" width="320" height="58" rx="14" fill="#F1EBFC" stroke="none" stroke-width="1.5"/>
-<rect x="1067" y="329" width="320" height="24" rx="0" fill="#F1EBFC" stroke="none" stroke-width="1.5"/>
-<text x="1227.0" y="333" font-size="23.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#66409F" textLength="166.1" lengthAdjust="spacingAndGlyphs">M3   维修与通知</text>
-<text x="1227.0" y="389" font-size="18.00" font-weight="400" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#172C41" textLength="252.0" lengthAdjust="spacingAndGlyphs">报修、派单、开工、验收、评价</text>
-<polyline points="1081.0,541.0 1373.0,541.0" fill="none" stroke="#D6E0E7" stroke-width="1.5"/>
-<text x="213" y="429" font-size="20.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#172C41" textLength="220.0" lengthAdjust="spacingAndGlyphs">审批通过后申请整室占用</text>
-<text x="213" y="465" font-size="20.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#172C41" textLength="160.0" lengthAdjust="spacingAndGlyphs">接收维修取消回调</text>
-<text x="213" y="504" font-size="18.00" font-weight="400" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#506477" textLength="216.0" lengthAdjust="spacingAndGlyphs">保留申请、收据、通知任务</text>
-<text x="1227" y="429" font-size="20.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#172C41" textLength="260.0" lengthAdjust="spacingAndGlyphs">开工申请下架，验收申请解除</text>
-<text x="1227" y="465" font-size="20.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#172C41" textLength="180.0" lengthAdjust="spacingAndGlyphs">接收预约及申请通知</text>
-<text x="1227" y="504" font-size="18.00" font-weight="400" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#506477" textLength="198.0" lengthAdjust="spacingAndGlyphs">保存站内消息并投递邮件</text>
-<text x="213" y="581" font-size="18.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#506477" textLength="227.9" lengthAdjust="spacingAndGlyphs">M2 库   /   用户、申请、审计</text>
-<text x="720" y="581" font-size="18.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#506477" textLength="335.9" lengthAdjust="spacingAndGlyphs">M1 库   /   资源、预约、来源、操作与审计</text>
-<text x="1227" y="581" font-size="18.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#506477" textLength="227.9" lengthAdjust="spacingAndGlyphs">M3 库   /   工单、通知、审计</text>
-<text x="720" y="385" font-size="19.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#172C41" textLength="361.0" lengthAdjust="spacingAndGlyphs">个人预约、签到、违约、提醒、历史与统计</text>
-<polyline points="720.0,396.0 720.0,417.0" fill="none" stroke="#006C60" stroke-width="2.6"/>
-<polygon points="720.0,427.0 714.8,416.0 725.2,416.0" fill="#006C60" stroke="none" stroke-width="0"/>
-<text x="828" y="417" font-size="16.00" font-weight="400" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#006C60" textLength="143.6" lengthAdjust="spacingAndGlyphs">在 M1 内复核与写入</text>
-<rect x="504" y="428" width="432" height="99" rx="9" fill="#E2F5EF" stroke="none" stroke-width="1.5"/>
-<text x="720" y="460" font-size="23.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#006C60" textLength="115.0" lengthAdjust="spacingAndGlyphs">公共资源层</text>
-<text x="720" y="488" font-size="18.00" font-weight="400" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#172C41" textLength="324.0" lengthAdjust="spacingAndGlyphs">教室与座位、院系与开放规则、时段冲突</text>
-<text x="720" y="513" font-size="18.00" font-weight="400" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#172C41" textLength="306.0" lengthAdjust="spacingAndGlyphs">占用来源与版本、维修取消、资源审计</text>
-<polyline points="375.0,421.0 472.0,421.0" fill="none" stroke="#2351A2" stroke-width="2.6"/>
-<polygon points="482.0,421.0 471.0,426.2 471.0,415.8" fill="#2351A2" stroke="none" stroke-width="0"/>
-<text x="428.5" y="409" font-size="16.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#2351A2" textLength="79.0" lengthAdjust="spacingAndGlyphs">占用 / 释放</text>
-<polyline points="482.0,495.0 385.0,495.0" fill="none" stroke="#006C60" stroke-width="2.6"/>
-<polygon points="375.0,495.0 386.0,489.8 386.0,500.2" fill="#006C60" stroke="none" stroke-width="0"/>
-<text x="428.5" y="483" font-size="16.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#006C60" textLength="64.0" lengthAdjust="spacingAndGlyphs">维修取消</text>
-<polyline points="1065.0,421.0 968.0,421.0" fill="none" stroke="#66409F" stroke-width="2.6"/>
-<polygon points="958.0,421.0 969.0,415.8 969.0,426.2" fill="#66409F" stroke="none" stroke-width="0"/>
-<text x="1011.5" y="409" font-size="16.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#66409F" textLength="79.0" lengthAdjust="spacingAndGlyphs">限制 / 解除</text>
-<polyline points="958.0,495.0 1055.0,495.0" fill="none" stroke="#006C60" stroke-width="2.6"/>
-<polygon points="1065.0,495.0 1054.0,500.2 1054.0,489.8" fill="#006C60" stroke="none" stroke-width="0"/>
-<text x="1011.5" y="483" font-size="16.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#006C60" textLength="64.0" lengthAdjust="spacingAndGlyphs">预约通知</text>
-<rect x="52" y="625" width="1336" height="78" rx="10" fill="#FFFFFF" stroke="#D6E0E7" stroke-width="1.5"/>
-<text x="72" y="656" font-size="19.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="start" fill="#172C41" textLength="95.0" lengthAdjust="spacingAndGlyphs">身份与通知</text>
-<text x="250" y="656" font-size="19.00" font-weight="400" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="start" fill="#172C41" textLength="704.7" lengthAdjust="spacingAndGlyphs">M1、M3 向 M2 校验用户权限。M1、M2 把通知交给 M3。内部接口只供服务调用。</text>
-<text x="72" y="686" font-size="19.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="start" fill="#172C41" textLength="76.0" lengthAdjust="spacingAndGlyphs">数据归属</text>
-<text x="250" y="686" font-size="18.00" font-weight="400" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="start" fill="#506477" textLength="750.0" lengthAdjust="spacingAndGlyphs">每个服务只写自己的数据库。M2 和 M3 通过接口提交请求，由 M1 记录占用来源并处理冲突。</text>
+<g aria-label="M1   自习座位预约">
+<rect x="52" y="194" width="430" height="92" rx="12" fill="#006C60" stroke="none" stroke-width="1.8"/>
+<text x="267.0" y="234.9" font-size="24.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#FFFFFF" textLength="197.4" lengthAdjust="spacingAndGlyphs">M1   自习座位预约</text>
+<text x="267.0" y="263.9" font-size="19.00" font-weight="400" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#FFFFFF" textLength="323.0" lengthAdjust="spacingAndGlyphs">查座、预约、签到、违约、历史与统计</text>
+</g>
+<polyline points="267.0,286.0 267.0,345.0" fill="none" stroke="#006C60" stroke-width="2.6"/>
+<polygon points="267.0,355.0 261.8,344.0 272.2,344.0" fill="#006C60" stroke="none" stroke-width="0"/>
+<g aria-label="M2   整教室预约与审批">
+<rect x="505" y="194" width="430" height="92" rx="12" fill="#FFFFFF" stroke="#2351A2" stroke-width="1.8"/>
+<text x="720.0" y="234.9" font-size="24.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#2351A2" textLength="245.4" lengthAdjust="spacingAndGlyphs">M2   整教室预约与审批</text>
+<text x="720.0" y="263.9" font-size="19.00" font-weight="400" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#506477" textLength="304.0" lengthAdjust="spacingAndGlyphs">申请、分级审批、驳回、超时与撤销</text>
+</g>
+<polyline points="720.0,286.0 720.0,345.0" fill="none" stroke="#2351A2" stroke-width="2.6"/>
+<polygon points="720.0,355.0 714.8,344.0 725.2,344.0" fill="#2351A2" stroke="none" stroke-width="0"/>
+<g aria-label="M3   物业报修工单">
+<rect x="958" y="194" width="430" height="92" rx="12" fill="#FFFFFF" stroke="#66409F" stroke-width="1.8"/>
+<text x="1173.0" y="234.9" font-size="24.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#66409F" textLength="197.4" lengthAdjust="spacingAndGlyphs">M3   物业报修工单</text>
+<text x="1173.0" y="263.9" font-size="19.00" font-weight="400" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#506477" textLength="323.0" lengthAdjust="spacingAndGlyphs">上报、派单、维修、升级、验收与评价</text>
+</g>
+<polyline points="1173.0,286.0 1173.0,345.0" fill="none" stroke="#66409F" stroke-width="2.6"/>
+<polygon points="1173.0,355.0 1167.8,344.0 1178.2,344.0" fill="#66409F" stroke="none" stroke-width="0"/>
+<rect x="201.5" y="310" width="131.0" height="23" rx="4" fill="#F7F9FB" stroke="none" stroke-width="1.5"/>
+<text x="267" y="326" font-size="17.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#006C60" textLength="119.0" lengthAdjust="spacingAndGlyphs">个人占座与释放</text>
+<rect x="654.5" y="310" width="131.0" height="23" rx="4" fill="#F7F9FB" stroke="none" stroke-width="1.5"/>
+<text x="720" y="326" font-size="17.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#2351A2" textLength="119.0" lengthAdjust="spacingAndGlyphs">整室占用与撤销</text>
+<rect x="1107.5" y="310" width="131.0" height="23" rx="4" fill="#F7F9FB" stroke="none" stroke-width="1.5"/>
+<text x="1173" y="326" font-size="17.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#66409F" textLength="119.0" lengthAdjust="spacingAndGlyphs">维修下架与恢复</text>
+<rect x="52" y="356" width="1336" height="350" rx="14" fill="#FFFFFF" stroke="#006C60" stroke-width="2"/>
+<rect x="53" y="357" width="1334" height="61" rx="13" fill="#E2F5EF" stroke="none" stroke-width="1.5"/>
+<rect x="53" y="390" width="1334" height="28" rx="0" fill="#E2F5EF" stroke="none" stroke-width="1.5"/>
+<text x="74" y="396" font-size="24.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="start" fill="#006C60" textLength="363.7" lengthAdjust="spacingAndGlyphs">D   公共层   /   M1 负责人统一开发</text>
+<text x="1364" y="395" font-size="19.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="end" fill="#006C60" textLength="475.0" lengthAdjust="spacingAndGlyphs">三个业务模块按需调用    ·    沿用三个服务与各自数据库</text>
+<text x="77" y="469" font-size="23.00" font-weight="600" font-family="Arial, sans-serif" text-anchor="start" fill="#2351A2" textLength="29.4" lengthAdjust="spacingAndGlyphs">D1</text>
+<text x="131" y="469" font-size="24.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="start" fill="#172C41" textLength="120.0" lengthAdjust="spacingAndGlyphs">身份与权限</text>
+<text x="77" y="517" font-size="19.00" font-weight="400" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="start" fill="#172C41" textLength="152.0" lengthAdjust="spacingAndGlyphs">登录、会话与院系</text>
+<text x="77" y="549" font-size="19.00" font-weight="400" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="start" fill="#172C41" textLength="190.0" lengthAdjust="spacingAndGlyphs">返回权限，业务端校验</text>
+<rect x="75" y="574" width="290" height="43" rx="8" fill="#EAF1FF" stroke="none" stroke-width="1.5"/>
+<text x="220" y="602" font-size="19.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#2351A2" textLength="132.5" lengthAdjust="spacingAndGlyphs">运行在 M2 服务</text>
+<text x="77" y="661" font-size="18.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="start" fill="#9B5407" textLength="193.5" lengthAdjust="spacingAndGlyphs">待补   自定义角色与授权</text>
+<polyline points="387.0,440.0 387.0,684.0" fill="none" stroke="#D6E0E7" stroke-width="1.5"/>
+<text x="411" y="469" font-size="23.00" font-weight="600" font-family="Arial, sans-serif" text-anchor="start" fill="#006C60" textLength="29.4" lengthAdjust="spacingAndGlyphs">D2</text>
+<text x="465" y="469" font-size="24.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="start" fill="#172C41" textLength="120.0" lengthAdjust="spacingAndGlyphs">空间与座位</text>
+<text x="411" y="517" font-size="19.00" font-weight="400" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="start" fill="#172C41" textLength="190.0" lengthAdjust="spacingAndGlyphs">登记、开放时间与插座</text>
+<text x="411" y="549" font-size="19.00" font-weight="400" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="start" fill="#172C41" textLength="247.0" lengthAdjust="spacingAndGlyphs">检查冲突，按来源占用或释放</text>
+<rect x="409" y="574" width="290" height="43" rx="8" fill="#E2F5EF" stroke="none" stroke-width="1.5"/>
+<text x="554" y="602" font-size="19.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#006C60" textLength="132.5" lengthAdjust="spacingAndGlyphs">运行在 M1 服务</text>
+<text x="411" y="661" font-size="18.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="start" fill="#006C60" textLength="157.5" lengthAdjust="spacingAndGlyphs">复核   三类写入来源</text>
+<polyline points="721.0,440.0 721.0,684.0" fill="none" stroke="#D6E0E7" stroke-width="1.5"/>
+<text x="745" y="469" font-size="23.00" font-weight="600" font-family="Arial, sans-serif" text-anchor="start" fill="#66409F" textLength="29.4" lengthAdjust="spacingAndGlyphs">D3</text>
+<text x="799" y="469" font-size="24.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="start" fill="#172C41" textLength="96.0" lengthAdjust="spacingAndGlyphs">通知服务</text>
+<text x="745" y="517" font-size="19.00" font-weight="400" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="start" fill="#172C41" textLength="133.0" lengthAdjust="spacingAndGlyphs">站内消息与邮件</text>
+<text x="745" y="549" font-size="19.00" font-weight="400" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="start" fill="#172C41" textLength="209.0" lengthAdjust="spacingAndGlyphs">按事件去重，失败后重试</text>
+<rect x="743" y="574" width="290" height="43" rx="8" fill="#F1EBFC" stroke="none" stroke-width="1.5"/>
+<text x="888" y="602" font-size="19.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#66409F" textLength="132.5" lengthAdjust="spacingAndGlyphs">运行在 M3 服务</text>
+<text x="745" y="661" font-size="18.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="start" fill="#9B5407" textLength="157.5" lengthAdjust="spacingAndGlyphs">待验   真实邮箱收件</text>
+<polyline points="1055.0,440.0 1055.0,684.0" fill="none" stroke="#D6E0E7" stroke-width="1.5"/>
+<text x="1079" y="469" font-size="23.00" font-weight="600" font-family="Arial, sans-serif" text-anchor="start" fill="#44596D" textLength="29.4" lengthAdjust="spacingAndGlyphs">D4</text>
+<text x="1133" y="469" font-size="24.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="start" fill="#172C41" textLength="96.0" lengthAdjust="spacingAndGlyphs">操作审计</text>
+<text x="1079" y="517" font-size="19.00" font-weight="400" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="start" fill="#172C41" textLength="209.0" lengthAdjust="spacingAndGlyphs">记录操作者、动作和对象</text>
+<text x="1079" y="549" font-size="19.00" font-weight="400" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="start" fill="#172C41" textLength="171.0" lengthAdjust="spacingAndGlyphs">关联请求与业务单据</text>
+<rect x="1077" y="574" width="290" height="43" rx="8" fill="#ECF1F5" stroke="none" stroke-width="1.5"/>
+<text x="1222" y="602" font-size="19.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#44596D" textLength="152.0" lengthAdjust="spacingAndGlyphs">各服务在本库留痕</text>
+<text x="1079" y="661" font-size="18.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="start" fill="#9B5407" textLength="175.5" lengthAdjust="spacingAndGlyphs">待补   跨模块追溯查询</text>
 <polyline points="50.0,728.0 1390.0,728.0" fill="none" stroke="#D6E0E7" stroke-width="1.5"/>
-<text x="51" y="769" font-size="20.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="start" fill="#006C60" textLength="80.0" lengthAdjust="spacingAndGlyphs">职责边界</text>
-<text x="157" y="769" font-size="20.00" font-weight="400" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="start" fill="#172C41" textLength="783.8" lengthAdjust="spacingAndGlyphs">公共资源层是 M1 内部的职责划分。图 02 从学生视角走一遍，图 06 对照三种占用规则。</text>
-<text x="1390" y="768" font-size="16.00" font-weight="600" font-family="Arial, sans-serif" text-anchor="end" fill="#506477" textLength="224.2" lengthAdjust="spacingAndGlyphs">main 0231e77    /    2026.12.12</text>
+<text x="51" y="769" font-size="20.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="start" fill="#006C60" textLength="80.0" lengthAdjust="spacingAndGlyphs">阅读指引</text>
+<text x="157" y="769" font-size="20.00" font-weight="400" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="start" fill="#172C41" textLength="783.4" lengthAdjust="spacingAndGlyphs">D1～D4 是公共能力编号。图 06 说明占用规则，图 12～14 分别说明鉴权、消息与审计。</text>
+<text x="1390" y="768" font-size="16.00" font-weight="600" font-family="Arial, sans-serif" text-anchor="end" fill="#506477" textLength="231.3" lengthAdjust="spacingAndGlyphs">BASE 0231e77    /    2026.12.12</text>
 </svg>

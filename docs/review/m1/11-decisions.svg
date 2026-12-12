@@ -2,10 +2,10 @@
 <title id="title">哪些规则还需要团队决定？</title><desc id="desc">以下问题均待评审。请对照现状逐项讨论，记录决定、理由、负责人和复验场景。页面改动与新业务限制都未在本轮实施。</desc>
 <rect x="0" y="0" width="1440" height="810" rx="0" fill="#F7F9FB" stroke="none" stroke-width="1.5"/>
 <rect x="50" y="31" width="9" height="19" rx="1" fill="#006C60" stroke="none" stroke-width="1.5"/>
-<text x="71" y="47" font-size="18.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="start" fill="#006C60" textLength="281.9" lengthAdjust="spacingAndGlyphs">校园资源服务平台   /   M1 需求评审</text>
-<text x="390" y="47" font-size="18.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="start" fill="#506477" textLength="72.0" lengthAdjust="spacingAndGlyphs">评审记录</text>
-<text x="1285" y="47" font-size="16.00" font-weight="600" font-family="Arial, sans-serif" text-anchor="end" fill="#506477" textLength="159.2" lengthAdjust="spacingAndGlyphs">D1 - D8   /   A01 - A15</text>
-<text x="1390" y="49" font-size="24.00" font-weight="600" font-family="DIN Alternate,Arial,sans-serif" text-anchor="end" fill="#172C41" textLength="65.6" lengthAdjust="spacingAndGlyphs">11 / 11</text>
+<text x="71" y="47" font-size="18.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="start" fill="#006C60" textLength="286.3" lengthAdjust="spacingAndGlyphs">校园资源服务平台   /   M1 与 D 评审</text>
+<text x="407" y="47" font-size="18.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="start" fill="#506477" textLength="72.0" lengthAdjust="spacingAndGlyphs">评审记录</text>
+<text x="1285" y="47" font-size="16.00" font-weight="600" font-family="Arial, sans-serif" text-anchor="end" fill="#506477" textLength="160.9" lengthAdjust="spacingAndGlyphs">Q1 - Q8   /   A01 - A19</text>
+<text x="1390" y="49" font-size="24.00" font-weight="600" font-family="DIN Alternate,Arial,sans-serif" text-anchor="end" fill="#172C41" textLength="65.6" lengthAdjust="spacingAndGlyphs">11 / 14</text>
 <text x="50" y="105" font-size="42.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="start" fill="#172C41" textLength="504.0" lengthAdjust="spacingAndGlyphs">哪些规则还需要团队决定？</text>
 <text x="52" y="143" font-size="22.00" font-weight="400" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="start" fill="#506477" textLength="1188.0" lengthAdjust="spacingAndGlyphs">以下问题均待评审。请对照现状逐项讨论，记录决定、理由、负责人和复验场景。页面改动与新业务限制都未在本轮实施。</text>
 <polyline points="50.0,166.0 1390.0,166.0" fill="none" stroke="#D6E0E7" stroke-width="1.7"/>
@@ -14,54 +14,54 @@
 <text x="899" y="210" font-size="21.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="start" fill="#506477" textLength="147.0" lengthAdjust="spacingAndGlyphs">需要决定的问题</text>
 <rect x="52" y="229" width="1336" height="54" rx="7" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>
 <rect x="65" y="238" width="53" height="36" rx="7" fill="#FFF1D8" stroke="none" stroke-width="1.5"/>
-<text x="91" y="262" font-size="17.00" font-weight="600" font-family="Arial, sans-serif" text-anchor="middle" fill="#9B5407" textLength="21.7" lengthAdjust="spacingAndGlyphs">D1</text>
+<text x="91" y="262" font-size="17.00" font-weight="600" font-family="Arial, sans-serif" text-anchor="middle" fill="#9B5407" textLength="22.7" lengthAdjust="spacingAndGlyphs">Q1</text>
 <text x="139" y="263" font-size="20.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="start" fill="#172C41" textLength="120.0" lengthAdjust="spacingAndGlyphs">维修覆盖范围</text>
 <text x="394" y="263" font-size="19.00" font-weight="400" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="start" fill="#506477" textLength="304.0" lengthAdjust="spacingAndGlyphs">无结束时间时影响全室所有未来预约</text>
 <text x="899" y="263" font-size="19.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="start" fill="#172C41" textLength="342.0" lengthAdjust="spacingAndGlyphs">是否设置预计结束时间，延期如何处理？</text>
 <rect x="52" y="289" width="1336" height="54" rx="7" fill="#ECF1F5" stroke="none" stroke-width="1.5"/>
 <rect x="65" y="298" width="53" height="36" rx="7" fill="#FFF1D8" stroke="none" stroke-width="1.5"/>
-<text x="91" y="322" font-size="17.00" font-weight="600" font-family="Arial, sans-serif" text-anchor="middle" fill="#9B5407" textLength="21.7" lengthAdjust="spacingAndGlyphs">D2</text>
+<text x="91" y="322" font-size="17.00" font-weight="600" font-family="Arial, sans-serif" text-anchor="middle" fill="#9B5407" textLength="22.7" lengthAdjust="spacingAndGlyphs">Q2</text>
 <text x="139" y="323" font-size="20.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="start" fill="#172C41" textLength="140.0" lengthAdjust="spacingAndGlyphs">故障导致未签到</text>
 <text x="394" y="323" font-size="19.00" font-weight="400" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="start" fill="#506477" textLength="266.0" lengthAdjust="spacingAndGlyphs">身份服务中断后仍可能记录违约</text>
 <text x="899" y="323" font-size="19.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="start" fill="#172C41" textLength="304.0" lengthAdjust="spacingAndGlyphs">是否按时释放座位，先复核再定责？</text>
 <rect x="52" y="349" width="1336" height="54" rx="7" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>
 <rect x="65" y="358" width="53" height="36" rx="7" fill="#FFF1D8" stroke="none" stroke-width="1.5"/>
-<text x="91" y="382" font-size="17.00" font-weight="600" font-family="Arial, sans-serif" text-anchor="middle" fill="#9B5407" textLength="21.7" lengthAdjust="spacingAndGlyphs">D3</text>
+<text x="91" y="382" font-size="17.00" font-weight="600" font-family="Arial, sans-serif" text-anchor="middle" fill="#9B5407" textLength="22.7" lengthAdjust="spacingAndGlyphs">Q3</text>
 <text x="139" y="383" font-size="20.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="start" fill="#172C41" textLength="100.0" lengthAdjust="spacingAndGlyphs">现场签到码</text>
 <text x="394" y="383" font-size="19.00" font-weight="400" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="start" fill="#506477" textLength="323.0" lengthAdjust="spacingAndGlyphs">管理员可取码，学生页仍有旧取码按钮</text>
 <text x="899" y="383" font-size="19.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="start" fill="#172C41" textLength="247.0" lengthAdjust="spacingAndGlyphs">谁负责展示，跨日如何刷新？</text>
 <rect x="52" y="409" width="1336" height="54" rx="7" fill="#ECF1F5" stroke="none" stroke-width="1.5"/>
 <rect x="65" y="418" width="53" height="36" rx="7" fill="#FFF1D8" stroke="none" stroke-width="1.5"/>
-<text x="91" y="442" font-size="17.00" font-weight="600" font-family="Arial, sans-serif" text-anchor="middle" fill="#9B5407" textLength="21.7" lengthAdjust="spacingAndGlyphs">D4</text>
+<text x="91" y="442" font-size="17.00" font-weight="600" font-family="Arial, sans-serif" text-anchor="middle" fill="#9B5407" textLength="22.7" lengthAdjust="spacingAndGlyphs">Q4</text>
 <text x="139" y="443" font-size="20.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="start" fill="#172C41" textLength="80.0" lengthAdjust="spacingAndGlyphs">异常反馈</text>
 <text x="394" y="443" font-size="19.00" font-weight="400" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="start" fill="#506477" textLength="266.0" lengthAdjust="spacingAndGlyphs">空间页无法区分多种不可用原因</text>
 <text x="899" y="443" font-size="19.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="start" fill="#172C41" textLength="323.0" lengthAdjust="spacingAndGlyphs">冲突、维修、等待确认分别提示什么？</text>
 <rect x="52" y="469" width="1336" height="54" rx="7" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>
 <rect x="65" y="478" width="53" height="36" rx="7" fill="#FFF1D8" stroke="none" stroke-width="1.5"/>
-<text x="91" y="502" font-size="17.00" font-weight="600" font-family="Arial, sans-serif" text-anchor="middle" fill="#9B5407" textLength="21.7" lengthAdjust="spacingAndGlyphs">D5</text>
-<text x="139" y="503" font-size="20.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="start" fill="#172C41" textLength="80.0" lengthAdjust="spacingAndGlyphs">资源归属</text>
-<text x="394" y="503" font-size="19.00" font-weight="400" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="start" fill="#506477" textLength="340.5" lengthAdjust="spacingAndGlyphs">M1 统一写资源，M2、M3 维护各自任务</text>
-<text x="899" y="503" font-size="19.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="start" fill="#172C41" textLength="266.0" lengthAdjust="spacingAndGlyphs">接口由谁复核，故障由谁跟进？</text>
+<text x="91" y="502" font-size="17.00" font-weight="600" font-family="Arial, sans-serif" text-anchor="middle" fill="#9B5407" textLength="22.7" lengthAdjust="spacingAndGlyphs">Q5</text>
+<text x="139" y="503" font-size="20.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="start" fill="#172C41" textLength="100.0" lengthAdjust="spacingAndGlyphs">公共层协作</text>
+<text x="394" y="503" font-size="19.00" font-weight="400" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="start" fill="#506477" textLength="317.6" lengthAdjust="spacingAndGlyphs">M1 负责人已认领整个 D，沿用三服务</text>
+<text x="899" y="503" font-size="19.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="start" fill="#172C41" textLength="304.0" lengthAdjust="spacingAndGlyphs">接口如何复核，故障由谁协助处理？</text>
 <rect x="52" y="529" width="1336" height="54" rx="7" fill="#ECF1F5" stroke="none" stroke-width="1.5"/>
 <rect x="65" y="538" width="53" height="36" rx="7" fill="#FFF1D8" stroke="none" stroke-width="1.5"/>
-<text x="91" y="562" font-size="17.00" font-weight="600" font-family="Arial, sans-serif" text-anchor="middle" fill="#9B5407" textLength="21.7" lengthAdjust="spacingAndGlyphs">D6</text>
+<text x="91" y="562" font-size="17.00" font-weight="600" font-family="Arial, sans-serif" text-anchor="middle" fill="#9B5407" textLength="22.7" lengthAdjust="spacingAndGlyphs">Q6</text>
 <text x="139" y="563" font-size="20.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="start" fill="#172C41" textLength="140.0" lengthAdjust="spacingAndGlyphs">同一人预约多座</text>
 <text x="394" y="563" font-size="19.00" font-weight="400" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="start" fill="#506477" textLength="304.0" lengthAdjust="spacingAndGlyphs">系统拦截同座冲突，未限制同人多座</text>
 <text x="899" y="563" font-size="19.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="start" fill="#172C41" textLength="323.0" lengthAdjust="spacingAndGlyphs">是否限制每人在重叠时段只能约一座？</text>
 <rect x="52" y="589" width="1336" height="54" rx="7" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>
 <rect x="65" y="598" width="53" height="36" rx="7" fill="#FFF1D8" stroke="none" stroke-width="1.5"/>
-<text x="91" y="622" font-size="17.00" font-weight="600" font-family="Arial, sans-serif" text-anchor="middle" fill="#9B5407" textLength="21.7" lengthAdjust="spacingAndGlyphs">D7</text>
+<text x="91" y="622" font-size="17.00" font-weight="600" font-family="Arial, sans-serif" text-anchor="middle" fill="#9B5407" textLength="22.7" lengthAdjust="spacingAndGlyphs">Q7</text>
 <text x="139" y="623" font-size="20.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="start" fill="#172C41" textLength="80.0" lengthAdjust="spacingAndGlyphs">累计违约</text>
 <text x="394" y="623" font-size="19.00" font-weight="400" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="start" fill="#506477" textLength="323.0" lengthAdjust="spacingAndGlyphs">当前记录违约，未按次数自动限制预约</text>
 <text x="899" y="623" font-size="19.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="start" fill="#172C41" textLength="304.0" lengthAdjust="spacingAndGlyphs">是否限约，若限制如何复核与恢复？</text>
 <rect x="52" y="649" width="1336" height="54" rx="7" fill="#ECF1F5" stroke="none" stroke-width="1.5"/>
 <rect x="65" y="658" width="53" height="36" rx="7" fill="#FFF1D8" stroke="none" stroke-width="1.5"/>
-<text x="91" y="682" font-size="17.00" font-weight="600" font-family="Arial, sans-serif" text-anchor="middle" fill="#9B5407" textLength="21.7" lengthAdjust="spacingAndGlyphs">D8</text>
+<text x="91" y="682" font-size="17.00" font-weight="600" font-family="Arial, sans-serif" text-anchor="middle" fill="#9B5407" textLength="22.7" lengthAdjust="spacingAndGlyphs">Q8</text>
 <text x="139" y="683" font-size="20.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="start" fill="#172C41" textLength="140.0" lengthAdjust="spacingAndGlyphs">释放后何时可约</text>
 <text x="394" y="683" font-size="19.00" font-weight="400" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="start" fill="#506477" textLength="313.2" lengthAdjust="spacingAndGlyphs">09:15 后若及时释放，最早可约 10:00</text>
 <text x="899" y="683" font-size="19.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="start" fill="#172C41" textLength="342.0" lengthAdjust="spacingAndGlyphs">保留整点规则，还是另设临时使用方式？</text>
 <polyline points="50.0,728.0 1390.0,728.0" fill="none" stroke="#D6E0E7" stroke-width="1.5"/>
 <text x="51" y="769" font-size="20.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="start" fill="#006C60" textLength="80.0" lengthAdjust="spacingAndGlyphs">会后记录</text>
-<text x="157" y="769" font-size="20.00" font-weight="400" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="start" fill="#172C41" textLength="886.9" lengthAdjust="spacingAndGlyphs">议题结论写入决策记录，验收表另填实测结果。D6 至 D8 先复现现状，不能把提议当作已生效规则。</text>
-<text x="1390" y="768" font-size="16.00" font-weight="600" font-family="Arial, sans-serif" text-anchor="end" fill="#506477" textLength="224.2" lengthAdjust="spacingAndGlyphs">main 0231e77    /    2026.12.12</text>
+<text x="157" y="769" font-size="20.00" font-weight="400" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="start" fill="#172C41" textLength="892.0" lengthAdjust="spacingAndGlyphs">议题结论写入决策记录，验收表另填实测结果。Q6 至 Q8 先复现现状，不能把提议当作已生效规则。</text>
+<text x="1390" y="768" font-size="16.00" font-weight="600" font-family="Arial, sans-serif" text-anchor="end" fill="#506477" textLength="231.3" lengthAdjust="spacingAndGlyphs">BASE 0231e77    /    2026.12.12</text>
 </svg>

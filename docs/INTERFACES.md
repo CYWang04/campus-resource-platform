@@ -1,5 +1,7 @@
 # 接口与跨模块规则草案
 
+> 2026-12-12 · 对照 `main@0231e77` 的 [M1 公共资源接口清单](review/m1/CONTRACTS.md) 与 [跨模块时序图](review/m1/FLOWS.md)，核对请求权限、三种版本、审批冲突、维修取消和重试。以下历史提案的冻结状态见 [DECISIONS](DECISIONS.md)。
+
 ## 2026-10-31 取消接口统一说明
 
 本地整合以 POST `/internal/v1/room-applications/{id}/maintenance-cancellations` 为主路径，原单数路径为兼容别名，均由同一控制器/事务处理。M1 原四字段载荷保持可用，reason 可省略并归一为“教室紧急维修”，显式空白拒绝；两路径共用事件 ID 指纹和去重范围。回应 data 包含 eventId、applicationId、state。详见 [整合与迁移说明](M2_RECONCILIATION.md)，人工验收与相关组评审仍待完成。
@@ -10,7 +12,7 @@
 
 已确认业务政策见 [DECISIONS](DECISIONS.md) U06～U08；下列具体接口方案仍属 P05/P11。课程原要求见 [REQUIREMENTS](REQUIREMENTS.md)。
 
-2026-10-29 M2 增量：已编写维修取消接收端及机器可读契约，见 [M2 接手任务](M2_BACKEND.md)。M1 事件生产、永久失效与投递尚待接入，不能认为下文整条可靠性链路已完成。新增接口及 schema 仍待相关组评审。
+2026-10-29 的 [M2 接手任务](M2_BACKEND.md) 记录了接收端与机器可读契约。10 月 31 日整合已接入 M1 事件生产、终态保护与投递，接口及 schema 仍待相关组评审。
 
 ## 统一约定提案
 
@@ -130,7 +132,7 @@ F04 至少固定：来源枚举、资源版本推进点、幂等键作用域及�
 
 内部资源操作结果同时返回历史 `sourceState` 与实际 `currentSourceState`。例如旧 ACTIVE 操作成功后被维修取消，再次重放仍返回历史 ACTIVE，但 currentSourceState=CANCELLED 并带 invalidatedBy。M2 必须以当前状态收敛，不能凭历史 APPLIED 恢复批准。CANCELLED 来源收到新的 ACTIVE 返回 SOURCE_TERMINAL，RELEASED 不抹除取消终态。来源范围不可改换教室。
 
-M1 的 resource_cancellation_tasks 和 M2 的 application_resource_events/application_notification_tasks 构成取消闭环。接收方先锁申请、后锁同步任务；HTTP 位于本地事务之外，连接/读取超时为 3/5 秒，失败持久化后递增重试间隔，最长 60 秒。并不保证三个服务同一时刻原子提交。
+按 10 月 31 日整合结果，M1 的 `resource_cancellation_tasks` 和 M2 的 `application_cancellation_events`、`application_notification_tasks` 构成取消闭环。旧 `application_resource_events` 仅用于历史兼容。接收方先锁申请、后锁同步任务。HTTP 位于本地事务之外，连接/读取超时为 3/5 秒，失败持久化后递增重试间隔，最长 60 秒。三个服务分别提交本地事务。
 
 预约列表新增 displayStatus；已结束的已签到记录展示 COMPLETED，原 status 仍为 CHECKED_IN。统计支持 from/to（含首尾的上海日期，按 startAt 归属）及 roomId；byStartHour 为上海小时，byRoom.reservationHours 排除取消和违约。利用率、审计汇总和完整筛选仍未实现。
 

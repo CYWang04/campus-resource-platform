@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 810" width="1440" height="810" role="img" aria-labelledby="title desc" stroke-linejoin="round" stroke-linecap="round">
+<title id="title">调整开放规则之前，先保护已有预约</title><desc id="desc">同一间教室的普通调整、策略配置和紧急维修走不同流程。统计用于辅助决策，预约小时数不代表实际到场时长。</desc>
+<rect x="0" y="0" width="1440" height="810" rx="0" fill="#F7F9FB" stroke="none" stroke-width="1.5"/>
+<rect x="50" y="31" width="9" height="19" rx="1" fill="#006C60" stroke="none" stroke-width="1.5"/>
+<text x="71" y="47" font-size="18.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="start" fill="#006C60" textLength="281.9" lengthAdjust="spacingAndGlyphs">校园资源服务平台   /   M1 需求评审</text>
+<text x="390" y="47" font-size="18.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="start" fill="#506477" textLength="72.0" lengthAdjust="spacingAndGlyphs">管理流程</text>
+<text x="1285" y="47" font-size="16.00" font-weight="600" font-family="Arial, sans-serif" text-anchor="end" fill="#506477" textLength="209.0" lengthAdjust="spacingAndGlyphs">R-M1-01   /   02   /   03   /   08</text>
+<text x="1390" y="49" font-size="24.00" font-weight="600" font-family="DIN Alternate,Arial,sans-serif" text-anchor="end" fill="#172C41" textLength="65.6" lengthAdjust="spacingAndGlyphs">04 / 07</text>
+<text x="50" y="105" font-size="42.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="start" fill="#172C41" textLength="672.0" lengthAdjust="spacingAndGlyphs">调整开放规则之前，先保护已有预约</text>
+<text x="52" y="143" font-size="22.00" font-weight="400" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="start" fill="#506477" textLength="1100.0" lengthAdjust="spacingAndGlyphs">同一间教室的普通调整、策略配置和紧急维修走不同流程。统计用于辅助决策，预约小时数不代表实际到场时长。</text>
+<polyline points="50.0,166.0 1390.0,166.0" fill="none" stroke="#D6E0E7" stroke-width="1.7"/>
+<text x="53" y="211" font-size="21.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="start" fill="#506477" textLength="63.0" lengthAdjust="spacingAndGlyphs">谁发起</text>
+<text x="434" y="211" font-size="21.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="start" fill="#506477" textLength="141.2" lengthAdjust="spacingAndGlyphs">M1 检查与处理</text>
+<text x="974" y="211" font-size="21.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="start" fill="#506477" textLength="105.0" lengthAdjust="spacingAndGlyphs">结果及处置</text>
+<g aria-label="资源管理员 · 登记">
+<rect x="52" y="233" width="321" height="93" rx="12" fill="#FFFFFF" stroke="#006C60" stroke-width="1.8"/>
+<text x="212.5" y="274.7" font-size="22.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#006C60" textLength="187.0" lengthAdjust="spacingAndGlyphs">资源管理员 · 登记</text>
+<text x="212.5" y="303.7" font-size="17.00" font-weight="400" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#506477" textLength="221.0" lengthAdjust="spacingAndGlyphs">教室、座位、开放时间与插座</text>
+</g>
+<g aria-label="校验开放时间和座位编号">
+<rect x="432" y="233" width="480" height="93" rx="12" fill="#ECF1F5" stroke="none" stroke-width="1.8"/>
+<text x="672.0" y="273.85" font-size="21.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#44596D" textLength="231.0" lengthAdjust="spacingAndGlyphs">校验开放时间和座位编号</text>
+<text x="672.0" y="302.85" font-size="18.00" font-weight="400" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#506477" textLength="324.0" lengthAdjust="spacingAndGlyphs">座位编号全局唯一，教室归属不可直接改</text>
+</g>
+<g aria-label="登记并记录审计">
+<rect x="973" y="233" width="415" height="93" rx="12" fill="#E2F5EF" stroke="none" stroke-width="1.8"/>
+<text x="1180.5" y="274.2" font-size="22.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#006C60" textLength="154.0" lengthAdjust="spacingAndGlyphs">登记并记录审计</text>
+<text x="1180.5" y="303.2" font-size="18.00" font-weight="400" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#506477" textLength="252.0" lengthAdjust="spacingAndGlyphs">空院系表示全校，停用保留历史</text>
+</g>
+<polyline points="373.0,279.0 422.0,279.0" fill="none" stroke="#44596D" stroke-width="2.6"/>
+<polygon points="432.0,279.0 421.0,284.2 421.0,273.8" fill="#44596D" stroke="none" stroke-width="0"/>
+<polyline points="912.0,279.0 963.0,279.0" fill="none" stroke="#006C60" stroke-width="2.6"/>
+<polygon points="973.0,279.0 962.0,284.2 962.0,273.8" fill="#006C60" stroke="none" stroke-width="0"/>
+<g aria-label="资源管理员 · 编辑">
+<rect x="52" y="354" width="321" height="93" rx="12" fill="#FFFFFF" stroke="#AA392F" stroke-width="1.8"/>
+<text x="212.5" y="395.7" font-size="22.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#AA392F" textLength="187.0" lengthAdjust="spacingAndGlyphs">资源管理员 · 编辑</text>
+<text x="212.5" y="424.7" font-size="17.00" font-weight="400" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#506477" textLength="204.0" lengthAdjust="spacingAndGlyphs">停用、缩短开放或限制院系</text>
+</g>
+<g aria-label="锁定教室，核对受影响的有效记录">
+<rect x="432" y="354" width="480" height="93" rx="12" fill="#ECF1F5" stroke="none" stroke-width="1.8"/>
+<text x="672.0" y="394.85" font-size="21.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#44596D" textLength="315.0" lengthAdjust="spacingAndGlyphs">锁定教室，核对受影响的有效记录</text>
+<text x="672.0" y="423.85" font-size="18.00" font-weight="400" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#506477" textLength="306.0" lengthAdjust="spacingAndGlyphs">同时检查个人预约与已生效的整室占用</text>
+</g>
+<g aria-label="有影响则拒绝修改">
+<rect x="973" y="354" width="415" height="93" rx="12" fill="#FDEAE6" stroke="none" stroke-width="1.8"/>
+<text x="1180.5" y="395.2" font-size="22.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#AA392F" textLength="176.0" lengthAdjust="spacingAndGlyphs">有影响则拒绝修改</text>
+<text x="1180.5" y="424.2" font-size="18.00" font-weight="400" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#506477" textLength="268.4" lengthAdjust="spacingAndGlyphs">返回 409，保留原规则与已有预约</text>
+</g>
+<polyline points="373.0,400.0 422.0,400.0" fill="none" stroke="#44596D" stroke-width="2.6"/>
+<polygon points="432.0,400.0 421.0,405.2 421.0,394.8" fill="#44596D" stroke="none" stroke-width="0"/>
+<polyline points="912.0,400.0 963.0,400.0" fill="none" stroke="#AA392F" stroke-width="2.6"/>
+<polygon points="973.0,400.0 962.0,405.2 962.0,394.8" fill="#AA392F" stroke="none" stroke-width="0"/>
+<g aria-label="资源管理员 · 改策略">
+<rect x="52" y="475" width="321" height="93" rx="12" fill="#FFFFFF" stroke="#2351A2" stroke-width="1.8"/>
+<text x="212.5" y="516.7" font-size="22.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#2351A2" textLength="209.0" lengthAdjust="spacingAndGlyphs">资源管理员 · 改策略</text>
+<text x="212.5" y="545.7" font-size="17.00" font-weight="400" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#506477" textLength="187.0" lengthAdjust="spacingAndGlyphs">调整单次时长或提前天数</text>
+</g>
+<g aria-label="校验取值与策略版本">
+<rect x="432" y="475" width="480" height="93" rx="12" fill="#ECF1F5" stroke="none" stroke-width="1.8"/>
+<text x="672.0" y="515.85" font-size="21.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#44596D" textLength="189.0" lengthAdjust="spacingAndGlyphs">校验取值与策略版本</text>
+<text x="672.0" y="544.85" font-size="18.00" font-weight="400" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#506477" textLength="275.8" lengthAdjust="spacingAndGlyphs">时长 1 至 12 小时，提前 1 至 30 天</text>
+</g>
+<g aria-label="仅新预约和再约按新值校验">
+<rect x="973" y="475" width="415" height="93" rx="12" fill="#EAF1FF" stroke="none" stroke-width="1.8"/>
+<text x="1180.5" y="516.2" font-size="22.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#2351A2" textLength="264.0" lengthAdjust="spacingAndGlyphs">仅新预约和再约按新值校验</text>
+<text x="1180.5" y="545.2" font-size="18.00" font-weight="400" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#506477" textLength="270.0" lengthAdjust="spacingAndGlyphs">旧版本冲突先刷新，既有时段保留</text>
+</g>
+<polyline points="373.0,521.0 422.0,521.0" fill="none" stroke="#44596D" stroke-width="2.6"/>
+<polygon points="432.0,521.0 421.0,526.2 421.0,515.8" fill="#44596D" stroke="none" stroke-width="0"/>
+<polyline points="912.0,521.0 963.0,521.0" fill="none" stroke="#2351A2" stroke-width="2.6"/>
+<polygon points="973.0,521.0 962.0,526.2 962.0,515.8" fill="#2351A2" stroke="none" stroke-width="0"/>
+<g aria-label="运营人员 · 查统计">
+<rect x="52" y="596" width="321" height="93" rx="12" fill="#FFFFFF" stroke="#66409F" stroke-width="1.8"/>
+<text x="212.5" y="637.7" font-size="22.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#66409F" textLength="187.0" lengthAdjust="spacingAndGlyphs">运营人员 · 查统计</text>
+<text x="212.5" y="666.7" font-size="17.00" font-weight="400" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#506477" textLength="170.0" lengthAdjust="spacingAndGlyphs">按上海日期及教室筛选</text>
+</g>
+<g aria-label="按开始日期归集，按状态、教室、小时分组">
+<rect x="432" y="596" width="480" height="93" rx="12" fill="#ECF1F5" stroke="none" stroke-width="1.8"/>
+<text x="672.0" y="636.85" font-size="21.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#44596D" textLength="399.0" lengthAdjust="spacingAndGlyphs">按开始日期归集，按状态、教室、小时分组</text>
+<text x="672.0" y="665.85" font-size="18.00" font-weight="400" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#506477" textLength="288.0" lengthAdjust="spacingAndGlyphs">预约小时数仅计待签到及已签到记录</text>
+</g>
+<g aria-label="查看预约量、时长及违约数">
+<rect x="973" y="596" width="415" height="93" rx="12" fill="#F1EBFC" stroke="none" stroke-width="1.8"/>
+<text x="1180.5" y="637.2" font-size="22.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#66409F" textLength="264.0" lengthAdjust="spacingAndGlyphs">查看预约量、时长及违约数</text>
+<text x="1180.5" y="666.2" font-size="18.00" font-weight="400" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#506477" textLength="252.0" lengthAdjust="spacingAndGlyphs">利用率分母和座位明细仍待评审</text>
+</g>
+<polyline points="373.0,642.0 422.0,642.0" fill="none" stroke="#44596D" stroke-width="2.6"/>
+<polygon points="432.0,642.0 421.0,647.2 421.0,636.8" fill="#44596D" stroke="none" stroke-width="0"/>
+<polyline points="912.0,642.0 963.0,642.0" fill="none" stroke="#66409F" stroke-width="2.6"/>
+<polygon points="973.0,642.0 962.0,647.2 962.0,636.8" fill="#66409F" stroke="none" stroke-width="0"/>
+<polyline points="50.0,728.0 1390.0,728.0" fill="none" stroke="#D6E0E7" stroke-width="1.5"/>
+<text x="51" y="769" font-size="20.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="start" fill="#006C60" textLength="80.0" lengthAdjust="spacingAndGlyphs">操作边界</text>
+<text x="157" y="769" font-size="20.00" font-weight="400" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="start" fill="#172C41" textLength="806.6" lengthAdjust="spacingAndGlyphs">普通变更通过后保存并记审计。紧急下架由 M3 开工触发，取消受影响预约的路径见图 06。</text>
+<text x="1390" y="768" font-size="16.00" font-weight="600" font-family="Arial, sans-serif" text-anchor="end" fill="#506477" textLength="224.2" lengthAdjust="spacingAndGlyphs">main 0231e77    /    2026.12.12</text>
+</svg>

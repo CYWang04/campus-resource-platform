@@ -1,6 +1,14 @@
 # 交接与当前状态
 
-## 2026-10-31 提交 PR #7 后同步最新 main（当前）
+## 2026-12-12 M1 业务流程与公共资源层评审（当前）
+
+- 基线为 `main@0231e77`。[PR #5](https://github.com/CYWang04/campus-resource-platform/pull/5) 已关闭，M1 的成果由 [PR #7](https://github.com/CYWang04/campus-resource-platform/pull/7) 整合进主干。下方 10 月记录保留当时状态。
+- 用户确认本次同步采用 PR #7 整合版。`M1` 同步提交 `e7ad012` 保留旧 `722d11f` 和主干 `0231e77` 两条历史，文件树与该主干一致。同步前在相同基线上复验 `scripts/maven.sh -o -B verify`，90 项通过，`node --test scripts/test-slots.test.mjs` 4 项通过。评审材料另行提交到 `M1`，不改动 `main`。
+- 新增 [M1 需求评审](review/m1/README.md)、[七页投屏图](review/m1/M1-REVIEW.pdf)、[可编辑图](review/m1/FLOWS.md) 和 [接口与联合验收](review/m1/CONTRACTS.md)。范围为需求与开发指导。保持三个服务、原库归属及前端界面，未修改运行代码、迁移或接口。
+- 核对 28 组 HTTP 方法和路径与 OpenAPI 一致，覆盖全部 23 个 M1 业务和资源接口。7 个 Mermaid 图均通过语法检查，PDF 与 SVG 页序、标题一致。离线执行 `scripts/maven.sh -o -B test`，M1 10、M2 35、M3 45，共 90 项通过，无失败、错误或跳过。未重跑容器故障演练、页面验收或真实邮件投递。
+- 下次评审先看图 01 确认分工，以图 05～07 走查占用、维修和解除，再记录 D1～D5 的结论。尤其要确认无结束时间维修的影响范围，以及身份服务故障期间未签到的复核机制。按 [A01～A12](review/m1/CONTRACTS.md#联合验收矩阵) 分场景留下联调证据。
+
+## 2026-10-31 提交 PR #7 后同步最新 main（历史）
 
 用户授权的 M1/M2 整合已提交为 76a8534 并推送功能分支，新建 [PR #7](https://github.com/CYWang04/campus-resource-platform/pull/7) 承接已合并的 #2。提交期间组员又合入 #3（M3），main 更新至 d99137e；随后将该版本无冲突合入当前功能分支，保留 #4 前端及 #3 M3 的全部有效变更。web/ 与 backend/m3/ 与该 main 逐字节一致，未额外修改这些实现。
 

@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 810" width="1440" height="810" role="img" aria-labelledby="title desc" stroke-linejoin="round" stroke-linecap="round">
+<title id="title">两张维修工单，解除一张后能否预约？</title><desc id="desc">示例按事件先后推演。明天 09:00 至 11:00 已批准整室使用，另有 14:00 的个人预约。两者均在维修影响范围内。</desc>
+<rect x="0" y="0" width="1440" height="810" rx="0" fill="#F7F9FB" stroke="none" stroke-width="1.5"/>
+<rect x="50" y="31" width="9" height="19" rx="1" fill="#006C60" stroke="none" stroke-width="1.5"/>
+<text x="71" y="47" font-size="18.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="start" fill="#006C60" textLength="281.9" lengthAdjust="spacingAndGlyphs">校园资源服务平台   /   M1 需求评审</text>
+<text x="390" y="47" font-size="18.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="start" fill="#506477" textLength="72.0" lengthAdjust="spacingAndGlyphs">评审用例</text>
+<text x="1285" y="47" font-size="16.00" font-weight="600" font-family="Arial, sans-serif" text-anchor="end" fill="#506477" textLength="220.5" lengthAdjust="spacingAndGlyphs">R-INT-01   /   02   /   R-ENG-09</text>
+<text x="1390" y="49" font-size="24.00" font-weight="600" font-family="DIN Alternate,Arial,sans-serif" text-anchor="end" fill="#172C41" textLength="65.6" lengthAdjust="spacingAndGlyphs">07 / 07</text>
+<text x="50" y="105" font-size="42.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="start" fill="#172C41" textLength="714.0" lengthAdjust="spacingAndGlyphs">两张维修工单，解除一张后能否预约？</text>
+<text x="52" y="143" font-size="22.00" font-weight="400" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="start" fill="#506477" textLength="1099.5" lengthAdjust="spacingAndGlyphs">示例按事件先后推演。明天 09:00 至 11:00 已批准整室使用，另有 14:00 的个人预约。两者均在维修影响范围内。</text>
+<polyline points="50.0,166.0 1390.0,166.0" fill="none" stroke="#D6E0E7" stroke-width="1.7"/>
+<text x="53" y="227" font-size="21.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="start" fill="#506477" textLength="84.0" lengthAdjust="spacingAndGlyphs">验收对象</text>
+<text x="430.5" y="211" font-size="22.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#172C41" textLength="93.5" lengthAdjust="spacingAndGlyphs">① 维修前</text>
+<text x="430.5" y="240" font-size="17.00" font-weight="400" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#506477" textLength="85.0" lengthAdjust="spacingAndGlyphs">无维修限制</text>
+<text x="708.5" y="211" font-size="22.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#172C41" textLength="142.8" lengthAdjust="spacingAndGlyphs">② 工单 A 开工</text>
+<text x="708.5" y="240" font-size="17.00" font-weight="400" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#506477" textLength="84.8" lengthAdjust="spacingAndGlyphs">A 限制生效</text>
+<text x="986.5" y="211" font-size="22.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#172C41" textLength="177.4" lengthAdjust="spacingAndGlyphs">③ B 开工后解除 A</text>
+<text x="986.5" y="240" font-size="17.00" font-weight="400" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#506477" textLength="82.0" lengthAdjust="spacingAndGlyphs">B 仍在维修</text>
+<text x="1264.5" y="211" font-size="22.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#172C41" textLength="111.6" lengthAdjust="spacingAndGlyphs">④ 再解除 B</text>
+<text x="1264.5" y="240" font-size="17.00" font-weight="400" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#506477" textLength="119.0" lengthAdjust="spacingAndGlyphs">重新计算可用性</text>
+<text x="53" y="293" font-size="22.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="start" fill="#172C41" textLength="88.0" lengthAdjust="spacingAndGlyphs">整室申请</text>
+<text x="53" y="320" font-size="17.00" font-weight="400" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="start" fill="#506477" textLength="148.5" lengthAdjust="spacingAndGlyphs">明天 09:00 至 11:00</text>
+<g aria-label="批准占用">
+<rect x="308" y="265" width="245" height="69" rx="12" fill="#EAF1FF" stroke="none" stroke-width="1.8"/>
+<text x="430.5" y="306.64" font-size="21.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#2351A2" textLength="84.0" lengthAdjust="spacingAndGlyphs">批准占用</text>
+</g>
+<polyline points="557.0,299.0 575.0,299.0" fill="none" stroke="#44596D" stroke-width="1.7"/>
+<polygon points="582.0,299.0 574.0,302.8 574.0,295.2" fill="#44596D" stroke="none" stroke-width="0"/>
+<g aria-label="维修取消">
+<rect x="586" y="265" width="245" height="69" rx="12" fill="#FDEAE6" stroke="none" stroke-width="1.8"/>
+<text x="708.5" y="306.64" font-size="21.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#AA392F" textLength="84.0" lengthAdjust="spacingAndGlyphs">维修取消</text>
+</g>
+<polyline points="835.0,299.0 853.0,299.0" fill="none" stroke="#44596D" stroke-width="1.7"/>
+<polygon points="860.0,299.0 852.0,302.8 852.0,295.2" fill="#44596D" stroke="none" stroke-width="0"/>
+<g aria-label="仍取消">
+<rect x="864" y="265" width="245" height="69" rx="12" fill="#FDEAE6" stroke="none" stroke-width="1.8"/>
+<text x="986.5" y="306.64" font-size="21.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#AA392F" textLength="63.0" lengthAdjust="spacingAndGlyphs">仍取消</text>
+</g>
+<polyline points="1113.0,299.0 1131.0,299.0" fill="none" stroke="#44596D" stroke-width="1.7"/>
+<polygon points="1138.0,299.0 1130.0,302.8 1130.0,295.2" fill="#44596D" stroke="none" stroke-width="0"/>
+<g aria-label="须重新申请">
+<rect x="1142" y="265" width="245" height="69" rx="12" fill="#FDEAE6" stroke="none" stroke-width="1.8"/>
+<text x="1264.5" y="306.64" font-size="21.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#AA392F" textLength="105.0" lengthAdjust="spacingAndGlyphs">须重新申请</text>
+</g>
+<text x="53" y="381" font-size="22.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="start" fill="#172C41" textLength="88.0" lengthAdjust="spacingAndGlyphs">个人座位</text>
+<text x="53" y="408" font-size="17.00" font-weight="400" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="start" fill="#506477" textLength="148.5" lengthAdjust="spacingAndGlyphs">明天 14:00 至 15:00</text>
+<g aria-label="待签到">
+<rect x="308" y="353" width="245" height="69" rx="12" fill="#EAF1FF" stroke="none" stroke-width="1.8"/>
+<text x="430.5" y="394.64" font-size="21.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#2351A2" textLength="63.0" lengthAdjust="spacingAndGlyphs">待签到</text>
+</g>
+<polyline points="557.0,387.0 575.0,387.0" fill="none" stroke="#44596D" stroke-width="1.7"/>
+<polygon points="582.0,387.0 574.0,390.8 574.0,383.2" fill="#44596D" stroke="none" stroke-width="0"/>
+<g aria-label="取消且不违约">
+<rect x="586" y="353" width="245" height="69" rx="12" fill="#FDEAE6" stroke="none" stroke-width="1.8"/>
+<text x="708.5" y="394.64" font-size="21.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#AA392F" textLength="126.0" lengthAdjust="spacingAndGlyphs">取消且不违约</text>
+</g>
+<polyline points="835.0,387.0 853.0,387.0" fill="none" stroke="#44596D" stroke-width="1.7"/>
+<polygon points="860.0,387.0 852.0,390.8 852.0,383.2" fill="#44596D" stroke="none" stroke-width="0"/>
+<g aria-label="仍取消">
+<rect x="864" y="353" width="245" height="69" rx="12" fill="#FDEAE6" stroke="none" stroke-width="1.8"/>
+<text x="986.5" y="394.64" font-size="21.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#AA392F" textLength="63.0" lengthAdjust="spacingAndGlyphs">仍取消</text>
+</g>
+<polyline points="1113.0,387.0 1131.0,387.0" fill="none" stroke="#44596D" stroke-width="1.7"/>
+<polygon points="1138.0,387.0 1130.0,390.8 1130.0,383.2" fill="#44596D" stroke="none" stroke-width="0"/>
+<g aria-label="须重新预约">
+<rect x="1142" y="353" width="245" height="69" rx="12" fill="#FDEAE6" stroke="none" stroke-width="1.8"/>
+<text x="1264.5" y="394.64" font-size="21.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#AA392F" textLength="105.0" lengthAdjust="spacingAndGlyphs">须重新预约</text>
+</g>
+<text x="53" y="469" font-size="22.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="start" fill="#172C41" textLength="132.0" lengthAdjust="spacingAndGlyphs">有效维修来源</text>
+<text x="53" y="496" font-size="17.00" font-weight="400" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="start" fill="#506477" textLength="110.0" lengthAdjust="spacingAndGlyphs">按工单 ID 追溯</text>
+<g aria-label="无">
+<rect x="308" y="441" width="245" height="69" rx="12" fill="#ECF1F5" stroke="none" stroke-width="1.8"/>
+<text x="430.5" y="482.64" font-size="21.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#44596D" textLength="21.0" lengthAdjust="spacingAndGlyphs">无</text>
+</g>
+<polyline points="557.0,475.0 575.0,475.0" fill="none" stroke="#44596D" stroke-width="1.7"/>
+<polygon points="582.0,475.0 574.0,478.8 574.0,471.2" fill="#44596D" stroke="none" stroke-width="0"/>
+<g aria-label="A">
+<rect x="586" y="441" width="245" height="69" rx="12" fill="#F1EBFC" stroke="none" stroke-width="1.8"/>
+<text x="708.5" y="482.64" font-size="21.00" font-weight="600" font-family="Arial, sans-serif" text-anchor="middle" fill="#66409F" textLength="15.2" lengthAdjust="spacingAndGlyphs">A</text>
+</g>
+<polyline points="835.0,475.0 853.0,475.0" fill="none" stroke="#44596D" stroke-width="1.7"/>
+<polygon points="860.0,475.0 852.0,478.8 852.0,471.2" fill="#44596D" stroke="none" stroke-width="0"/>
+<g aria-label="仅 B">
+<rect x="864" y="441" width="245" height="69" rx="12" fill="#F1EBFC" stroke="none" stroke-width="1.8"/>
+<text x="986.5" y="482.64" font-size="21.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#66409F" textLength="38.3" lengthAdjust="spacingAndGlyphs">仅 B</text>
+</g>
+<polyline points="1113.0,475.0 1131.0,475.0" fill="none" stroke="#44596D" stroke-width="1.7"/>
+<polygon points="1138.0,475.0 1130.0,478.8 1130.0,471.2" fill="#44596D" stroke="none" stroke-width="0"/>
+<g aria-label="无">
+<rect x="1142" y="441" width="245" height="69" rx="12" fill="#ECF1F5" stroke="none" stroke-width="1.8"/>
+<text x="1264.5" y="482.64" font-size="21.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#44596D" textLength="21.0" lengthAdjust="spacingAndGlyphs">无</text>
+</g>
+<text x="53" y="557" font-size="22.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="start" fill="#172C41" textLength="66.0" lengthAdjust="spacingAndGlyphs">新预约</text>
+<text x="53" y="584" font-size="17.00" font-weight="400" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="start" fill="#506477" textLength="136.0" lengthAdjust="spacingAndGlyphs">假设其他条件满足</text>
+<g aria-label="避开冲突可约">
+<rect x="308" y="529" width="245" height="69" rx="12" fill="#E2F5EF" stroke="none" stroke-width="1.8"/>
+<text x="430.5" y="570.64" font-size="21.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#006C60" textLength="126.0" lengthAdjust="spacingAndGlyphs">避开冲突可约</text>
+</g>
+<polyline points="557.0,563.0 575.0,563.0" fill="none" stroke="#44596D" stroke-width="1.7"/>
+<polygon points="582.0,563.0 574.0,566.8 574.0,559.2" fill="#44596D" stroke="none" stroke-width="0"/>
+<g aria-label="全室下架">
+<rect x="586" y="529" width="245" height="69" rx="12" fill="#F1EBFC" stroke="none" stroke-width="1.8"/>
+<text x="708.5" y="570.64" font-size="21.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#66409F" textLength="84.0" lengthAdjust="spacingAndGlyphs">全室下架</text>
+</g>
+<polyline points="835.0,563.0 853.0,563.0" fill="none" stroke="#44596D" stroke-width="1.7"/>
+<polygon points="860.0,563.0 852.0,566.8 852.0,559.2" fill="#44596D" stroke="none" stroke-width="0"/>
+<g aria-label="全室仍下架">
+<rect x="864" y="529" width="245" height="69" rx="12" fill="#F1EBFC" stroke="none" stroke-width="1.8"/>
+<text x="986.5" y="570.64" font-size="21.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#66409F" textLength="105.0" lengthAdjust="spacingAndGlyphs">全室仍下架</text>
+</g>
+<polyline points="1113.0,563.0 1131.0,563.0" fill="none" stroke="#44596D" stroke-width="1.7"/>
+<polygon points="1138.0,563.0 1130.0,566.8 1130.0,559.2" fill="#44596D" stroke="none" stroke-width="0"/>
+<g aria-label="可重新预约">
+<rect x="1142" y="529" width="245" height="69" rx="12" fill="#E2F5EF" stroke="none" stroke-width="1.8"/>
+<text x="1264.5" y="570.64" font-size="21.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#006C60" textLength="105.0" lengthAdjust="spacingAndGlyphs">可重新预约</text>
+</g>
+<rect x="52" y="625" width="1336" height="78" rx="10" fill="#FFFFFF" stroke="#D6E0E7" stroke-width="1.5"/>
+<text x="74" y="656" font-size="20.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="start" fill="#2351A2" textLength="80.0" lengthAdjust="spacingAndGlyphs">再试一次</text>
+<text x="219" y="656" font-size="18.00" font-weight="400" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="start" fill="#172C41" textLength="887.5" lengthAdjust="spacingAndGlyphs">重放旧批准结果时读取 currentSourceState。收到 CANCELLED 或 SOURCE_TERMINAL，申请保持维修取消。</text>
+<text x="219" y="686" font-size="18.00" font-weight="400" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="start" fill="#506477" textLength="826.4" lengthAdjust="spacingAndGlyphs">重复同一取消事件，核对同一申请只有一条取消审计和一条业务通知。改变同一事件的内容应返回 409。</text>
+<polyline points="50.0,728.0 1390.0,728.0" fill="none" stroke="#D6E0E7" stroke-width="1.5"/>
+<text x="51" y="769" font-size="20.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="start" fill="#006C60" textLength="80.0" lengthAdjust="spacingAndGlyphs">验收方法</text>
+<text x="157" y="769" font-size="20.00" font-weight="400" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="start" fill="#172C41" textLength="820.0" lengthAdjust="spacingAndGlyphs">逐项核对来源、状态、通知和审计。此页是预期结果，联调时另记版本、实际结果和复核人。</text>
+<text x="1390" y="768" font-size="16.00" font-weight="600" font-family="Arial, sans-serif" text-anchor="end" fill="#506477" textLength="224.2" lengthAdjust="spacingAndGlyphs">main 0231e77    /    2026.12.12</text>
+</svg>

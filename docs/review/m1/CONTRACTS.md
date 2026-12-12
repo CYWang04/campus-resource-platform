@@ -40,10 +40,10 @@
 
 | 步骤 | 业务权限和身份要求 | 资源何时改变 |
 | --- | --- | --- |
-| 图 05 · 申请和审批 | 申请需 `roomapplications:create`。院系和资源审批依次要求 `roomapplications:approve:department` 和 `roomapplications:approve:resource`。申请人不得自审 | 任一待审阶段超过 24 小时或已到使用时间，后台扫描可标记 `EXPIRED`。待审、驳回及过期都不占用。仅两级同意后才向 M1 发出占用请求 |
-| 图 05 · 撤销 | M2 校验申请归属，限本人。可撤销待审申请，或在使用开始前撤销已批准申请 | 待审直接撤销。已批准先转 `WITHDRAW_SYNC_PENDING`，等 M1 释放确认 |
-| 图 06 · 报修和派单 | 分别需 `workorders:create` 和 `workorders:assign`。报修人仅可取消本人 `REPORTED` 或 `ASSIGNED` 的工单 | 报修、派单及开工前取消均不改变可用性 |
-| 图 06 · 开工、完工与验收 | 指定维修人员需 `workorders:repair`，验收需 `workorders:accept`，维修人员不得自验 | 开工由 M1 接受限制后下架。`AWAITING_ACCEPTANCE` 和验收退回期间保留限制。通过后 M1 仅解除本工单，M3 收到成功响应才关闭工单 |
+| 图 07 · 申请和审批 | 申请需 `roomapplications:create`。院系和资源审批依次要求 `roomapplications:approve:department` 和 `roomapplications:approve:resource`。申请人不得自审 | 任一待审阶段超过 24 小时或已到使用时间，后台扫描可标记 `EXPIRED`。待审、驳回及过期都不占用。仅两级同意后才向 M1 发出占用请求 |
+| 图 07 · 撤销 | M2 校验申请归属，限本人。可撤销待审申请，或在使用开始前撤销已批准申请 | 待审直接撤销。已批准先转 `WITHDRAW_SYNC_PENDING`，等 M1 释放确认 |
+| 图 08 · 报修和派单 | 分别需 `workorders:create` 和 `workorders:assign`。报修人仅可取消本人 `REPORTED` 或 `ASSIGNED` 的工单 | 报修、派单及开工前取消均不改变可用性 |
+| 图 08 · 开工、完工与验收 | 指定维修人员需 `workorders:repair`，验收需 `workorders:accept`，维修人员不得自验 | 开工由 M1 接受限制后下架。`AWAITING_ACCEPTANCE` 和验收退回期间保留限制。通过后 M1 仅解除本工单，M3 收到成功响应才关闭工单 |
 
 ## 三、服务间的写入与回调
 
@@ -102,9 +102,19 @@
 | A07 · R-M1-07 | 本人翻页，历史复用后校验新时段。原座已停用时不得再约。超过 100 条和结束展示需页面验收 | Reservations、主链路 | M1、前端 |
 | A08 · R-M1-08 | 固定与导轨插座分别过滤。统计按上海日期核对时长，取消和违约不计入有效预约时长 | Resources、Reservations、专项回归 | M1、前端 |
 | A09 · R-M2-01 / R-INT-02 | 待审不占位。重叠个人预约挡住整室批准。无冲突时批准后全室同段不可约，撤销确认后可约 | 主链路、MaintenanceCancellationTest | M1、M2 |
-| A10 · R-M3-01 / R-INT-02 | 报修和派单不下架，开工后下架。退回不释放，验收只解除本工单。按图 07 验证两张工单 | Orders、主链路、专项回归 | M1、M3 |
+| A10 · R-M3-01 / R-INT-02 | 报修和派单不下架，开工后下架。退回不释放，验收只解除本工单。按图 10 验证两张工单 | Orders、主链路、专项回归 | M1、M3 |
 | A11 · R-INT-01 / R-D-01 | 追踪预约、申请和工单 ID。在开工鉴权成功后阻断维修取消回调，检查 M1 已下架、任务待重试。恢复后只取消一次，重复事件不重复通知，旧批准不复活 | IdempotencyTest、MaintenanceCancellationTest、专项回归 | 三个后端 |
 | A12 · R-ORG-02 / R-D-01 | 评审各子域工作量与故障责任，检查调用者无跨库写入。记录决定、异议、复核人及依据 | 图 01、恢复检查、决策记录 | 集成、三个后端 |
+
+### 新增规则的现状验证
+
+以下预期按现有代码推导，尚未联调。D6～D8 仍待决议。若决定调整，另记批准后的预期与实测结果，不应把提议当作现有约束。
+
+| 编号与需求 | 操作与当前预期 | 代码依据 | 建议复核 |
+| --- | --- | --- | --- |
+| A13 · R-M1-03 / D6 | 同一学生以不同请求编号预约明天 09:00～11:00 的 A 座，再约空闲 B 座。无其他限制时目前可成功。再试跨教室、本人历史再约、相邻时段。对照组改为两人争同座同段，仅一人成功 | Reservations.create / repeat | M1、前端 |
+| A14 · R-M1-06 / D7 | 隔离环境中让同一学生两笔不同时段的预约分别超时。重复扫描，每笔仅记一次，违约明细可查。再提交合法的新预约，现状不会按累计次数拒绝。维修取消不计入 | ReservationWorker.deadlines / Reservations.create | M1、M2、前端 |
+| A15 · R-M1-03 / R-M1-06 / D8 | 09:00～11:00 未签到，09:15 关闭窗口。确认 09:16 时已扫描、已释放，教室开放且无其他占用。新建 09:00 开始返回 `START_IN_PAST`，09:30 开始返回 `WHOLE_HOUR_REQUIRED`，10:00～11:00 可成功 | ReservationPolicy.validate / ReservationWorker.deadlines | M1、前端 |
 
 **A11 的故障注入点**　M3 开工需要调用 M2 鉴权。完整联调时仅阻断 M1 到 M2 的取消回调，保持鉴权可用。现有专项脚本停掉整个 M2 后，直接以两个维修来源请求 M1，验证资源与回调恢复。这一步没有经过 M3 开工页面，需与 A10 的真实工单流程分别验收。
 

@@ -5,7 +5,7 @@
 <text x="71" y="47" font-size="18.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="start" fill="#006C60" textLength="281.9" lengthAdjust="spacingAndGlyphs">校园资源服务平台   /   M1 需求评审</text>
 <text x="390" y="47" font-size="18.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="start" fill="#506477" textLength="72.0" lengthAdjust="spacingAndGlyphs">学生流程</text>
 <text x="1285" y="47" font-size="16.00" font-weight="600" font-family="Arial, sans-serif" text-anchor="end" fill="#506477" textLength="209.0" lengthAdjust="spacingAndGlyphs">R-M1-04   /   05   /   06   /   07</text>
-<text x="1390" y="49" font-size="24.00" font-weight="600" font-family="DIN Alternate,Arial,sans-serif" text-anchor="end" fill="#172C41" textLength="65.6" lengthAdjust="spacingAndGlyphs">03 / 07</text>
+<text x="1390" y="49" font-size="24.00" font-weight="600" font-family="DIN Alternate,Arial,sans-serif" text-anchor="end" fill="#172C41" textLength="65.6" lengthAdjust="spacingAndGlyphs">04 / 11</text>
 <text x="50" y="105" font-size="42.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="start" fill="#172C41" textLength="546.0" lengthAdjust="spacingAndGlyphs">签到、提醒和违约怎样判定？</text>
 <text x="52" y="143" font-size="22.00" font-weight="400" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="start" fill="#506477" textLength="1025.1" lengthAdjust="spacingAndGlyphs">以 09:00 至 11:00 的预约为例，所有时间按上海时区。提醒由后台每 30 秒扫描，图上标出的是触发窗口。</text>
 <polyline points="50.0,166.0 1390.0,166.0" fill="none" stroke="#D6E0E7" stroke-width="1.7"/>
@@ -40,7 +40,7 @@
 <g aria-label="窗口内输码正确">
 <rect x="393" y="397" width="304" height="100" rx="12" fill="#FFFFFF" stroke="#006C60" stroke-width="1.8"/>
 <text x="545.0" y="428.7" font-size="22.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#006C60" textLength="154.0" lengthAdjust="spacingAndGlyphs">窗口内输码正确</text>
-<text x="545.0" y="457.7" font-size="18.00" font-weight="400" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#506477" textLength="192.3" lengthAdjust="spacingAndGlyphs">CHECKED_IN · 已签到</text>
+<text x="545.0" y="457.7" font-size="18.00" font-weight="400" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#506477" textLength="144.0" lengthAdjust="spacingAndGlyphs">成功后显示已签到</text>
 <text x="545.0" y="483.7" font-size="18.00" font-weight="400" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#506477" textLength="162.0" lengthAdjust="spacingAndGlyphs">无维修时保留至结束</text>
 </g>
 <g aria-label="输错或过早">
@@ -52,23 +52,23 @@
 <g aria-label="到期仍未签到">
 <rect x="1075" y="397" width="313" height="100" rx="12" fill="#FDEAE6" stroke="none" stroke-width="1.8"/>
 <text x="1231.5" y="428.7" font-size="22.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#AA392F" textLength="132.0" lengthAdjust="spacingAndGlyphs">到期仍未签到</text>
-<text x="1231.5" y="457.7" font-size="18.00" font-weight="400" font-family="Arial, sans-serif" text-anchor="middle" fill="#506477" textLength="93.0" lengthAdjust="spacingAndGlyphs">NO_SHOW</text>
-<text x="1231.5" y="483.7" font-size="18.00" font-weight="400" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#506477" textLength="198.0" lengthAdjust="spacingAndGlyphs">释放、通知、记一次违约</text>
+<text x="1231.5" y="457.7" font-size="18.00" font-weight="400" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#506477" textLength="162.0" lengthAdjust="spacingAndGlyphs">后台扫描后释放座位</text>
+<text x="1231.5" y="483.7" font-size="18.00" font-weight="400" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#506477" textLength="180.0" lengthAdjust="spacingAndGlyphs">通知本人，记一次违约</text>
 </g>
 <polyline points="52.0,369.0 1388.0,369.0" fill="none" stroke="#D6E0E7" stroke-width="1.5"/>
 <g aria-label="正常结束">
 <rect x="393" y="552" width="304" height="96" rx="12" fill="#E2F5EF" stroke="none" stroke-width="1.8"/>
 <text x="545.0" y="582.7" font-size="22.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#006C60" textLength="88.0" lengthAdjust="spacingAndGlyphs">正常结束</text>
-<text x="545.0" y="611.7" font-size="17.00" font-weight="400" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#506477" textLength="138.5" lengthAdjust="spacingAndGlyphs">展示 COMPLETED</text>
-<text x="545.0" y="636.7" font-size="17.00" font-weight="400" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#506477" textLength="194.3" lengthAdjust="spacingAndGlyphs">原状态保留 CHECKED_IN</text>
+<text x="545.0" y="611.7" font-size="17.00" font-weight="400" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#506477" textLength="135.9" lengthAdjust="spacingAndGlyphs">到 11:00 结束占用</text>
+<text x="545.0" y="636.7" font-size="17.00" font-weight="400" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#506477" textLength="204.0" lengthAdjust="spacingAndGlyphs">历史展示为已完成（待接）</text>
 </g>
 <polyline points="545.0,497.0 545.0,542.0" fill="none" stroke="#006C60" stroke-width="2.6"/>
 <polygon points="545.0,552.0 539.8,541.0 550.2,541.0" fill="#006C60" stroke="none" stroke-width="0"/>
 <g aria-label="现场展示码">
 <rect x="52" y="552" width="286" height="96" rx="12" fill="#FFFFFF" stroke="#44596D" stroke-width="1.8"/>
 <text x="195.0" y="582.7" font-size="22.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#44596D" textLength="110.0" lengthAdjust="spacingAndGlyphs">现场展示码</text>
-<text x="195.0" y="611.7" font-size="17.00" font-weight="400" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#506477" textLength="221.0" lengthAdjust="spacingAndGlyphs">管理员取码，现场展示待接入</text>
-<text x="195.0" y="636.7" font-size="17.00" font-weight="400" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#506477" textLength="168.5" lengthAdjust="spacingAndGlyphs">学生自行取码返回 403</text>
+<text x="195.0" y="611.7" font-size="17.00" font-weight="400" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#506477" textLength="204.0" lengthAdjust="spacingAndGlyphs">管理员取码，现场屏幕待接</text>
+<text x="195.0" y="636.7" font-size="17.00" font-weight="400" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#506477" textLength="187.0" lengthAdjust="spacingAndGlyphs">学生只可输入，不能取码</text>
 </g>
 <rect x="742" y="552" width="646" height="96" rx="12" fill="#FFF1D8" stroke="none" stroke-width="1.5"/>
 <text x="762" y="585" font-size="22.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="start" fill="#9B5407" textLength="187.0" lengthAdjust="spacingAndGlyphs">例外   ·   维修优先</text>
@@ -76,6 +76,6 @@
 <text x="720" y="697" font-size="20.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#172C41" textLength="885.2" lengthAdjust="spacingAndGlyphs">签到边界    09:00:00 可签到    /    09:14:59 可签到    /    09:15:00 拒绝签到，即使到期任务还未执行。</text>
 <polyline points="50.0,728.0 1390.0,728.0" fill="none" stroke="#D6E0E7" stroke-width="1.5"/>
 <text x="51" y="769" font-size="20.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="start" fill="#9B5407" textLength="60.0" lengthAdjust="spacingAndGlyphs">待评审</text>
-<text x="157" y="769" font-size="20.00" font-weight="400" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="start" fill="#172C41" textLength="898.2" lengthAdjust="spacingAndGlyphs">身份服务故障可使签到返回 503，当前仍会扫描违约。建议记录故障时段并将受影响预约转人工复核。</text>
+<text x="157" y="769" font-size="20.00" font-weight="400" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="start" fill="#172C41" textLength="800.0" lengthAdjust="spacingAndGlyphs">身份服务中断可能导致误罚。建议留存故障证据，先释放座位，再人工核查受影响的记录。</text>
 <text x="1390" y="768" font-size="16.00" font-weight="600" font-family="Arial, sans-serif" text-anchor="end" fill="#506477" textLength="224.2" lengthAdjust="spacingAndGlyphs">main 0231e77    /    2026.12.12</text>
 </svg>

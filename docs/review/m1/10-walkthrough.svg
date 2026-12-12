@@ -5,7 +5,7 @@
 <text x="71" y="47" font-size="18.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="start" fill="#006C60" textLength="281.9" lengthAdjust="spacingAndGlyphs">校园资源服务平台   /   M1 需求评审</text>
 <text x="390" y="47" font-size="18.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="start" fill="#506477" textLength="72.0" lengthAdjust="spacingAndGlyphs">评审用例</text>
 <text x="1285" y="47" font-size="16.00" font-weight="600" font-family="Arial, sans-serif" text-anchor="end" fill="#506477" textLength="220.5" lengthAdjust="spacingAndGlyphs">R-INT-01   /   02   /   R-ENG-09</text>
-<text x="1390" y="49" font-size="24.00" font-weight="600" font-family="DIN Alternate,Arial,sans-serif" text-anchor="end" fill="#172C41" textLength="65.6" lengthAdjust="spacingAndGlyphs">07 / 07</text>
+<text x="1390" y="49" font-size="24.00" font-weight="600" font-family="DIN Alternate,Arial,sans-serif" text-anchor="end" fill="#172C41" textLength="65.6" lengthAdjust="spacingAndGlyphs">10 / 11</text>
 <text x="50" y="105" font-size="42.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="start" fill="#172C41" textLength="714.0" lengthAdjust="spacingAndGlyphs">两张维修工单，解除一张后能否预约？</text>
 <text x="52" y="143" font-size="22.00" font-weight="400" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="start" fill="#506477" textLength="1099.5" lengthAdjust="spacingAndGlyphs">示例按事件先后推演。明天 09:00 至 11:00 已批准整室使用，另有 14:00 的个人预约。两者均在维修影响范围内。</text>
 <polyline points="50.0,166.0 1390.0,166.0" fill="none" stroke="#D6E0E7" stroke-width="1.7"/>
@@ -116,8 +116,8 @@
 </g>
 <rect x="52" y="625" width="1336" height="78" rx="10" fill="#FFFFFF" stroke="#D6E0E7" stroke-width="1.5"/>
 <text x="74" y="656" font-size="20.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="start" fill="#2351A2" textLength="80.0" lengthAdjust="spacingAndGlyphs">再试一次</text>
-<text x="219" y="656" font-size="18.00" font-weight="400" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="start" fill="#172C41" textLength="887.5" lengthAdjust="spacingAndGlyphs">重放旧批准结果时读取 currentSourceState。收到 CANCELLED 或 SOURCE_TERMINAL，申请保持维修取消。</text>
-<text x="219" y="686" font-size="18.00" font-weight="400" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="start" fill="#506477" textLength="826.4" lengthAdjust="spacingAndGlyphs">重复同一取消事件，核对同一申请只有一条取消审计和一条业务通知。改变同一事件的内容应返回 409。</text>
+<text x="219" y="656" font-size="18.00" font-weight="400" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="start" fill="#172C41" textLength="810.0" lengthAdjust="spacingAndGlyphs">让旧的批准消息晚到一次。已因维修取消的申请应保持取消，参加审批的人员不能用原申请恢复占用。</text>
+<text x="219" y="686" font-size="18.00" font-weight="400" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="start" fill="#506477" textLength="882.0" lengthAdjust="spacingAndGlyphs">重复投递同一取消事件，核对同一申请只有一条取消审计和一条业务通知。修改事件内容后再次投递应被拒绝。</text>
 <polyline points="50.0,728.0 1390.0,728.0" fill="none" stroke="#D6E0E7" stroke-width="1.5"/>
 <text x="51" y="769" font-size="20.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="start" fill="#006C60" textLength="80.0" lengthAdjust="spacingAndGlyphs">验收方法</text>
 <text x="157" y="769" font-size="20.00" font-weight="400" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="start" fill="#172C41" textLength="820.0" lengthAdjust="spacingAndGlyphs">逐项核对来源、状态、通知和审计。此页是预期结果，联调时另记版本、实际结果和复核人。</text>

@@ -2,7 +2,7 @@
 
 软件过程管理与工程伦理课程 PJ：自习座位预约、整教室申请与审批、物业报修，以及后续自然语言业务 Agent。
 
-> 2026-12-12 · [M1 需求评审与公共资源层](docs/review/m1/README.md) 以 `main@0231e77` 为基线，覆盖个人预约、审批占用与维修取消。汇报可用[七页流程图](docs/review/m1/M1-REVIEW.pdf)，开发时对照[接口与联合验收矩阵](docs/review/m1/CONTRACTS.md)。页面接入与跨组决定仍待确认，详情见[交接记录](docs/HANDOFF.md)。
+> 2026-12-12 · [M1 需求评审与公共资源层](docs/review/m1/README.md) 以 `main@0231e77` 为基线，覆盖个人预约、审批占用与维修取消。汇报可用[11 页业务评审图](docs/review/m1/M1-REVIEW.pdf)，开发时对照[接口与联合验收矩阵](docs/review/m1/CONTRACTS.md)。页面接入与跨组决定仍待确认，详情见[交接记录](docs/HANDOFF.md)。
 
 ## 新成员 / Agent 从这里开始
 

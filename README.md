@@ -31,6 +31,7 @@
 
 | 文档 | 用途 |
 | --- | --- |
+| [D 公共层交接](docs/COMMON_HANDOFF.md) | 本地实现的角色授权、通知、统一追溯、迁移及跨组接口差异 |
 | [HANDOFF](docs/HANDOFF.md) | 当前进度、下一步、外部条件与接手说明 |
 | [M1_ITERATION_1](docs/M1_ITERATION_1.md) | M1 最新完善范围、验证结果和剩余工作 |
 | [M1_FRONTEND_HANDOFF](docs/M1_FRONTEND_HANDOFF.md) | 保留原前端后的新增接口、字段、兼容影响及待接入事项 |

@@ -1,8 +1,8 @@
 # M1 与 D 公共层接口及联合验收
 
-[返回评审图](README.md) · [公共层](common/FLOWS.md) · [M1](m1/FLOWS.md) · [跨模块时序](integration/FLOWS.md) · [OpenAPI 0.4.0](../../contracts/foundation.openapi.json) · [页面字段与请求示例](../M1_FRONTEND_HANDOFF.md)
+[返回评审图](README.md) · [公共层](common/FLOWS.md) · [M1](m1/FLOWS.md) · [跨模块时序](integration/FLOWS.md) · [OpenAPI 0.5.0](../../contracts/foundation.openapi.json) · [页面字段与请求示例](../M1_FRONTEND_HANDOFF.md)
 
-基线 `main@0231e77`。下表是现有接口的开发索引，均为主干行为。页面处置、拟增加的保护和联调用例单独列出。所有资源 ID 用 UUID，时间带时区传输，按上海日期解释开放时间和教室码。时段左闭右开，相邻不冲突。
+本地增量见 [D-01 交接](../COMMON_HANDOFF.md)。以下原有接口基线为 `main@0231e77`。`M1` 分支已将公共资源职责抽为独立包，沿用下列接口。页面处置、拟增加的保护和联调用例单独列出。所有资源 ID 用 UUID，时间带时区传输，按上海日期解释开放时间和教室码。时段左闭右开，相邻不冲突。
 
 ## 从业务场景定位验收点
 
@@ -30,7 +30,7 @@
 
 ## 二、业务和管理写入
 
-公开接口经 Nginx 携带用户会话。M1/M3 使用 M2 的 `POST /internal/v1/auth/introspect` 校验身份，再判断权限和数据范围。内部地址不从浏览器调用。可配置角色与独立屏幕身份尚未完整实现。
+公开接口经 Nginx 携带用户会话。M1/M3 使用 M2 的 `POST /internal/v1/auth/introspect` 校验身份，再判断权限和数据范围。内部地址不从浏览器调用。可配置角色已在本地后端实现，独立屏幕身份待评审。
 
 | 操作 | 接口 | 权限及提交要求 |
 | --- | --- | --- |
@@ -100,7 +100,7 @@
 
 ## 联合验收矩阵
 
-下表为**待联合执行的预期结果**。已有用例指可复用的检查入口，不能据此将页面、真实邮件或未执行的故障注入标为通过。
+下表列出团队联合验收预期。[本地验证](#代码与复验入口)仅覆盖已执行的后端场景。页面、真实邮件和未执行的故障注入仍需单独验收。
 
 | 编号与需求 | 操作与预期结果 | 代码或脚本依据 | 建议复核 |
 | --- | --- | --- | --- |
@@ -112,9 +112,9 @@
 | A06 · R-M1-06 | 15 分钟后未签到释放并记一次违约。维修取消不计违约。另测身份中断跨过窗口，先记录现状再决定 Q2 | 主链路、专项回归、恢复检查。Q2 待开发 | M1、M2、集成 |
 | A07 · R-M1-07 | 本人翻页，历史复用后校验新时段。原座已停用时不得再约。超过 100 条和结束展示需页面验收 | Reservations、主链路 | M1、前端 |
 | A08 · R-M1-08 | 固定与导轨插座分别过滤。统计按上海日期核对时长，取消和违约不计入有效预约时长 | Resources、Reservations、专项回归 | M1、前端 |
-| A09 · R-M2-01 / R-INT-02 | 待审不占位。重叠个人预约挡住整室批准。无冲突时批准后全室同段不可约，撤销确认后可约 | 主链路、MaintenanceCancellationTest | M1、M2 |
+| A09 · R-M2-01 / R-INT-02 | 待审不占位。重叠个人预约挡住整室批准。无冲突时批准后全室同段不可约，撤销确认后可约 | ResourceLayerTest、主链路、MaintenanceCancellationTest | M1、M2 |
 | A10 · R-M3-01 / R-INT-02 | 报修和派单不下架，开工后下架。退回不释放，验收只解除本工单。按图 13 验证两张工单 | Orders、主链路、专项回归 | M1、M3 |
-| A11 · R-INT-01 / R-D-01 | 追踪预约、申请和工单 ID。在开工鉴权成功后阻断维修取消回调，检查 M1 已下架、任务待重试。恢复后只取消一次，重复事件不重复通知，旧批准不复活 | IdempotencyTest、MaintenanceCancellationTest、专项回归 | 三个后端 |
+| A11 · R-INT-01 / R-D-01 | 追踪预约、申请和工单 ID。在开工鉴权成功后阻断维修取消回调，检查 M1 已下架、任务待重试。恢复后只取消一次，重复事件不重复通知，旧批准不复活 | ResourceLayerTest、MaintenanceCancellationTest、专项回归 | 三个后端 |
 | A12 · R-ORG-02 / R-D-01 | 评审各子域工作量与故障责任，检查调用者无跨库写入。记录决定、异议、复核人及依据 | 图 01、14～16、恢复检查、决策记录 | 集成、三个后端 |
 
 ### 新增规则的现状验证
@@ -123,20 +123,20 @@
 
 | 编号与需求 | 操作与当前预期 | 代码依据 | 建议复核 |
 | --- | --- | --- | --- |
-| A13 · R-M1-03 / Q6 | 同一学生以不同请求编号预约明天 09:00～11:00 的 A 座，再约空闲 B 座。无其他限制时目前可成功。再试跨教室、本人历史再约、相邻时段。对照组改为两人争同座同段，仅一人成功 | Reservations.create / repeat | M1、前端 |
+| A13 · R-M1-03 / Q6 | 同一学生以不同请求编号预约明天 09:00～11:00 的 A 座，再约空闲 B 座。无其他限制时目前可成功。再试跨教室、本人历史再约、相邻时段。对照组改为两人争同座同段，仅一人成功 | Reservations.create / repeat、ResourceAllocation.reserveSeat | M1、前端 |
 | A14 · R-M1-06 / Q7 | 隔离环境中让同一学生两笔不同时段的预约分别超时。重复扫描，每笔仅记一次，违约明细可查。再提交合法的新预约，现状不会按累计次数拒绝。维修取消不计入 | ReservationWorker.deadlines / Reservations.create | M1、M2、前端 |
-| A15 · R-M1-03 / R-M1-06 / Q8 | 09:00～11:00 未签到，09:15 关闭窗口。确认 09:16 时已扫描、已释放，教室开放且无其他占用。新建 09:00 开始返回 `START_IN_PAST`，09:30 开始返回 `WHOLE_HOUR_REQUIRED`，10:00～11:00 可成功 | ReservationPolicy.validate / ReservationWorker.deadlines | M1、前端 |
+| A15 · R-M1-03 / R-M1-06 / Q8 | 09:00～11:00 未签到，09:15 关闭窗口。确认 09:16 时已扫描、已释放，教室开放且无其他占用。新建 09:00 开始返回 `START_IN_PAST`，09:30 开始返回 `WHOLE_HOUR_REQUIRED`，10:00～11:00 可成功 | BookingPolicy.validate / ReservationWorker.deadlines | M1、前端 |
 
 ### D 公共层专项验收
 
-四项由 M1 负责人组织，相关模块协助构造业务数据并复核。下表是验收目标，尚未在本次改图中执行。D1～D4 是公共能力，Q1～Q8 是图 17 的评审问题。
+四项由 M1 负责人组织，相关模块协助构造业务数据并复核。下表列出验收目标，后续执行结果见 [D-01 记录](../COMMON_HANDOFF.md#验收记录)。D1～D4 是公共能力，Q1～Q8 是图 17 的评审问题。
 
 | 编号与需求 | 操作及预期 | 已有入口与待补项 | 建议复核 |
 | --- | --- | --- | --- |
-| A16 · R-D-01 / R-M1-02 | D1 依次用学生和资源管理员读教室码，学生收到 403，管理员可读。再建一个只读统计的角色，授权后仅可查统计，撤权后重新校验应拒绝 | [图 14](common/14-identity.svg) · `POST /api/v1/auth/login`、`GET /api/v1/auth/me` 与内部会话校验已有。自定义角色和授权撤销待开发 | M2 服务、前端 |
+| A16 · R-D-01 / R-M1-02 | D1 依次用学生和资源管理员读教室码，学生收到 403，管理员可读。再建一个只读统计的角色，授权后仅可查统计，撤权后重新校验应拒绝 | [图 14](common/14-identity.svg) · `POST /api/v1/auth/login`、`GET /api/v1/auth/me` 与内部会话校验已有。已验证自定义角色和原会话撤权 | M2 服务、前端 |
 | A17 · R-D-01 / R-INT-01 | D2 让同室同段的个人预约与整室批准竞争，只能一方有效。再叠加两张工单，解除一张后仍下架。核对预约、申请及工单的写入来源 | [图 09](common/09-conflicts.svg) · [图 13](integration/13-walkthrough.svg) · 按 A03、A09～A11 的接口和记录核对 | M2 申请、M3 工单 |
-| A18 · R-D-01 / R-M1-05 | D3 重发同一通知事件，仅出现一条站内消息，其他用户不可见。模拟邮件失败，核对重试与第十次失败后的状态，业务状态不得回退。另用可投递邮箱验证收件 | [图 15](common/15-notifications.svg) · 通知接收与本人查询已有。真实收件待验 | M3 服务、集成 |
-| A19 · R-D-01 / R-INT-01 | D4 按工单号核对开工、资源下架、预约或整室取消，追到申请和通知结果。无审计权限不得读取明细。统一视图须标识缺失来源，不得展示凭据 | [图 16](common/16-audit.svg) · M1 资源审计和 M3 的 `GET /api/v1/admin/audit-events` 可分查，M2 有申请审计记录。统一查询待设计 | 三个服务、集成 |
+| A18 · R-D-01 / R-M1-05 | D3 重发同一通知事件，仅出现一条站内消息，其他用户不可见。模拟邮件失败，核对重试与第十次失败后的状态，业务状态不得回退。另用可投递邮箱验证收件 | [图 15](common/15-notifications.svg) · 已验证去重、已读及失败邮件重投。真实收件待验 | M3 服务、集成 |
+| A19 · R-D-01 / R-INT-01 | D4 按工单号核对开工、资源下架、预约或整室取消，追到申请和通知结果。无审计权限不得读取明细。统一视图须标识缺失来源，不得展示凭据 | [图 16](common/16-audit.svg) · M1 资源审计和 M3 的 `GET /api/v1/admin/audit-events` 可分查，M2 有申请审计记录。统一追溯、缺失来源及停服降级已在本地检查 | 三个服务、集成 |
 
 **A11 的故障注入点**　M3 开工需要调用 M2 鉴权。完整联调时仅阻断 M1 到 M2 的取消回调，保持鉴权可用。现有专项脚本停掉整个 M2 后，直接以两个维修来源请求 M1，验证资源与回调恢复。这一步没有经过 M3 开工页面，需与 A10 的真实工单流程分别验收。
 
@@ -148,7 +148,21 @@
 
 ## 代码与复验入口
 
-- M1 资源规则见 [Resources](../../backend/m1/src/main/java/cn/edu/fudan/campus/m1/Resources.java)、[RoomRules](../../backend/m1/src/main/java/cn/edu/fudan/campus/m1/RoomRules.java)、[ReservationPolicy](../../backend/m1/src/main/java/cn/edu/fudan/campus/m1/ReservationPolicy.java)。业务和异步处理见 [Reservations](../../backend/m1/src/main/java/cn/edu/fudan/campus/m1/Reservations.java)、[ReservationWorker](../../backend/m1/src/main/java/cn/edu/fudan/campus/m1/ReservationWorker.java)、[ResourceCancellationWorker](../../backend/m1/src/main/java/cn/edu/fudan/campus/m1/ResourceCancellationWorker.java)、[ResourceAudit](../../backend/m1/src/main/java/cn/edu/fudan/campus/m1/ResourceAudit.java)。
+- M1 资源 HTTP 入口见 [Resources](../../backend/m1/src/main/java/cn/edu/fudan/campus/m1/Resources.java) 和 [ReservationPolicy](../../backend/m1/src/main/java/cn/edu/fudan/campus/m1/ReservationPolicy.java)。包内按[调用边界](../ARCHITECTURE.md#m1-公共资源层的调用边界)分别检查 [资源管理](../../backend/m1/src/main/java/cn/edu/fudan/campus/m1/resource/ResourceCatalog.java)、[可用性](../../backend/m1/src/main/java/cn/edu/fudan/campus/m1/resource/ResourceAvailability.java)、[占用和释放](../../backend/m1/src/main/java/cn/edu/fudan/campus/m1/resource/ResourceAllocation.java) 与 [持久任务](../../backend/m1/src/main/java/cn/edu/fudan/campus/m1/resource/ResourceOutbox.java)。
+- 业务和异步处理见 [Reservations](../../backend/m1/src/main/java/cn/edu/fudan/campus/m1/Reservations.java)、[ReservationWorker](../../backend/m1/src/main/java/cn/edu/fudan/campus/m1/ReservationWorker.java)、[ResourceCancellationWorker](../../backend/m1/src/main/java/cn/edu/fudan/campus/m1/ResourceCancellationWorker.java)、[ResourceAudit](../../backend/m1/src/main/java/cn/edu/fudan/campus/m1/ResourceAudit.java)。
 - M2 见 [审批与取消](../../backend/m2/src/main/java/cn/edu/fudan/campus/m2/RoomApplications.java)、[资源同步](../../backend/m2/src/main/java/cn/edu/fudan/campus/m2/ApplicationWorker.java)、[回调入口](../../backend/m2/src/main/java/cn/edu/fudan/campus/m2/MaintenanceCancellationController.java)。M3 见 [工单状态](../../backend/m3/src/main/java/cn/edu/fudan/campus/m3/Orders.java)、[资源与邮件投递](../../backend/m3/src/main/java/cn/edu/fudan/campus/m3/DeliveryWorker.java)。公共鉴权见 [Identity](../../backend/common/src/main/java/cn/edu/fudan/campus/common/Identity.java)。
-- 现有模块测试见 [M1 测试](../../backend/m1/src/test/java/cn/edu/fudan/campus/m1)、[M2 取消测试](../../backend/m2/src/test/java/cn/edu/fudan/campus/m2/MaintenanceCancellationTest.java)。本轮运行 `scripts/maven.sh -o -B test`，共 90 项通过。未以此替代真实服务联调。
+- 现有模块测试见 [M1 测试](../../backend/m1/src/test/java/cn/edu/fudan/campus/m1)、[M2 取消测试](../../backend/m2/src/test/java/cn/edu/fudan/campus/m2/MaintenanceCancellationTest.java)。D2 抽取阶段 `scripts/maven.sh -o -B verify` 通过 102 项。其中 [ResourceLayerTest](../../backend/m1/src/test/java/cn/edu/fudan/campus/m1/resource/ResourceLayerTest.java) 在单独的 Spring 上下文中运行 13 项，使用适配 H2 的 M1 迁移脚本，覆盖同座竞争、预约与整室竞争、按来源解除、过期版本、重复操作和写入失败回滚。
 - 按 [运行指南](../RUNNING.md) 启动隔离演示环境，确认全部健康后串行运行 [主链路](../../scripts/smoke.mjs)、[专项回归](../../scripts/m1-regression.mjs)、[恢复检查](../../scripts/resilience.mjs)。后两者会停启服务，专项还会设置测试时钟数据和预约策略。旧库按 [整合说明](../M2_RECONCILIATION.md) 核对迁移历史。
+
+### 2026-12-12 本地复验记录
+
+下表保留 D2 独立资源层的阶段验收。完整公共层最新结果见 [D-01](../COMMON_HANDOFF.md#验收记录)。当时在 `M1` 分支使用该阶段构建的三个后端 JAR、空白 MySQL 8.4 实例和 Mailpit。验证脚本副本仅调整宿主端口，服务内路径和断言保持不变。下表记录最终构建结果，轮询次数会影响脚本的 HTTP 检查总数。
+
+| 对应场景 | 执行方式 | 观察结果 |
+| --- | --- | --- |
+| A01～A11 中的后端流程 | 主链路、M1 专项与恢复检查串行执行 | 主链路 181 次检查、专项 94 次检查通过。双工单分别解除，取消回调重试后收敛，过期提醒跳过。停启服务后会话恢复，跨库访问被拒，Mailpit 收到测试邮件 |
+| A03、A09 的竞争 | 另在 10 间新教室分别向 M1 发送个人预约与 M2 整室占用请求，使用同一时段和申请前读到的资源版本 | 个人先成功 3 次，整室先成功 7 次。每间教室的有效预约与整室占用合计恰为 1，另一方收到对应业务冲突 |
+| A04、A06、A10 的交错 | 另将预约调整至签到窗口，交错发送本人签到与 M3 维修限制请求，共 6 轮 | 1 次先签到，5 次先维修。最终均为 `CANCELLED_MAINTENANCE`，每笔恰有 1 条维修取消通知任务，违约记录为 0 |
+| A11 的本库失败 | 独立包测试在保存操作结果时触发约束错误 | 个人预约及整室占用保持有效，两类待投递任务、审计和教室版本均未留下部分更新 |
+
+两组交错测试为本地额外试验，直接调用 M1 的公开及内部入口。主链路另测真实审批与工单流程。仍需团队复核 A11 的单独回调阻断、前端交互、真实邮箱接收和 Q1～Q8 的选择。

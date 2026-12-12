@@ -1,6 +1,12 @@
 # 接口与跨模块规则草案
 
+## 2026-12-12 公共层本地接口
+
+[OpenAPI 0.5.0](../contracts/foundation.openapi.json)新增 13 个公开操作和 2 个内部审计操作。[D 公共层交接](COMMON_HANDOFF.md)列出调用权限、载荷、错误和对接方。身份管理在 `/api/v1/auth/admin/`，邮件重投在 `/api/v1/admin/notifications/`，统一追溯为 `GET /api/v1/admin/audit-trails/{kind}/{id}`。原通知接收路径保留，同事件异内容返回 409。以下历史设计清单中的命名以本轮契约为准。
+
 > 2026-12-12 · 对照 `main@0231e77` 的 [M1 公共资源接口清单](review/CONTRACTS.md) 与 [跨模块时序图](review/integration/FLOWS.md)，核对请求权限、三种版本、审批冲突、维修取消和重试。以下历史提案的冻结状态见 [DECISIONS](DECISIONS.md)。
+
+M1 的[公共资源包](ARCHITECTURE.md#m1-公共资源层的调用边界)只调整服务内调用。资源包沿用原 0.4.0 的资源契约，HTTP 路径、权限、载荷、错误码和幂等字段均不变。M2、M3 和前端无需为这次抽取修改调用。
 
 ## 2026-10-31 取消接口统一说明
 

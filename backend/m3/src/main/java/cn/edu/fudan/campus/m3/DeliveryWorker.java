@@ -6,8 +6,6 @@ import java.time.Instant;
 import java.util.*;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.jdbc.core.JdbcTemplate;
-import org.springframework.mail.SimpleMailMessage;
-import org.springframework.mail.javamail.JavaMailSender;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
 import org.springframework.web.client.RestClient;
@@ -18,18 +16,15 @@ public class DeliveryWorker {
   private final Orders orders;
   private final Identity identity;
   private final RestClient client;
-  private final JavaMailSender mail;
 
   public DeliveryWorker(
       JdbcTemplate db,
       Orders orders,
       Identity identity,
-      JavaMailSender mail,
       @Value("${campus.resource-url}") String url) {
     this.db = db;
     this.orders = orders;
     this.identity = identity;
-    this.mail = mail;
     client =
         RestClient.builder()
             .baseUrl(url)
@@ -85,31 +80,4 @@ public class DeliveryWorker {
       }
     }
   }
-
-  @Scheduled(fixedDelay = 3000)
-  public void emails() {
-    for (var n :
-        db.queryForList(
-            "SELECT * FROM notifications WHERE mail_state='PENDING' AND"
-                + " next_attempt<=CURRENT_TIMESTAMP LIMIT 20")) {
-      try {
-        var message = new SimpleMailMessage();
-        message.setFrom("noreply@campus.test");
-        message.setTo((String) n.get("email"));
-        message.setSubject("校园资源平台工单通知");
-        message.setText((String) n.get("message"));
-        mail.send(message);
-        db.update("UPDATE notifications SET mail_state='SENT' WHERE id=?", n.get("id"));
-      } catch (Exception e) {
-        int tries = ((Number) n.get("mail_attempts")).intValue() + 1;
-        db.update(
-            "UPDATE notifications SET mail_attempts=?,mail_state=?,next_attempt=? WHERE id=?",
-            tries,
-            tries >= 10 ? "FAILED" : "PENDING",
-            Timestamp.from(Instant.now().plusSeconds(30)),
-            n.get("id"));
-      }
-    }
-  }
-
 }

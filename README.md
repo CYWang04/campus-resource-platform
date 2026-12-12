@@ -2,7 +2,7 @@
 
 软件过程管理与工程伦理课程 PJ：自习座位预约、整教室申请与审批、物业报修，以及后续自然语言业务 Agent。
 
-> 2026-12-12 · [M1 与 D 需求评审](docs/review/m1/README.md)覆盖座位预约、身份与权限、空间与座位、通知服务、操作审计。汇报可用[14 页评审图](docs/review/m1/M1-REVIEW.pdf)，开发时对照[接口与验收矩阵](docs/review/m1/CONTRACTS.md)。
+> 2026-12-12 · [需求评审](docs/review/README.md)按场景串起[公共层](docs/review/common/README.md)、[M1 预约](docs/review/m1/README.md)和[跨模块协作](docs/review/integration/README.md)。汇报用[17 页投屏版](docs/review/REVIEW.pdf)，开发和联调对照[接口与验收矩阵](docs/review/CONTRACTS.md)。
 
 ## 新成员 / Agent 从这里开始
 

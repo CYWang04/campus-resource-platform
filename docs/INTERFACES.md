@@ -1,6 +1,6 @@
 # 接口与跨模块规则草案
 
-> 2026-12-12 · 对照 `main@0231e77` 的 [M1 公共资源接口清单](review/m1/CONTRACTS.md) 与 [跨模块时序图](review/m1/FLOWS.md)，核对请求权限、三种版本、审批冲突、维修取消和重试。以下历史提案的冻结状态见 [DECISIONS](DECISIONS.md)。
+> 2026-12-12 · 对照 `main@0231e77` 的 [M1 公共资源接口清单](review/CONTRACTS.md) 与 [跨模块时序图](review/integration/FLOWS.md)，核对请求权限、三种版本、审批冲突、维修取消和重试。以下历史提案的冻结状态见 [DECISIONS](DECISIONS.md)。
 
 ## 2026-10-31 取消接口统一说明
 

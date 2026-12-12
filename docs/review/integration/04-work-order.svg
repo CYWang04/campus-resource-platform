@@ -1,0 +1,153 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 810" width="1440" height="810" role="img" aria-labelledby="title desc" stroke-linejoin="round" stroke-linecap="round">
+<title id="title">从报修到验收，什么时候下架和恢复？</title><desc id="desc">一间教室有两张工单时，完成一张仍可能无法预约。下面按单张工单检查操作权限、资源结果和失败反馈。</desc>
+<rect x="0" y="0" width="1440" height="810" rx="0" fill="#F7F9FB" stroke="none" stroke-width="1.5"/>
+<rect x="50" y="31" width="9" height="19" rx="1" fill="#006C60" stroke="none" stroke-width="1.5"/>
+<text x="71" y="47" font-size="18.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="start" fill="#006C60" textLength="250.9" lengthAdjust="spacingAndGlyphs">校园资源服务平台   /   需求评审</text>
+<text x="360" y="47" font-size="18.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="start" fill="#506477" textLength="160.9" lengthAdjust="spacingAndGlyphs">跨模块   /   报修链路</text>
+<text x="1285" y="47" font-size="16.00" font-weight="600" font-family="Arial, sans-serif" text-anchor="end" fill="#506477" textLength="219.6" lengthAdjust="spacingAndGlyphs">R-M3-01   /   R-INT-02   /   A10</text>
+<text x="1390" y="49" font-size="24.00" font-weight="600" font-family="DIN Alternate,Arial,sans-serif" text-anchor="end" fill="#172C41" textLength="65.6" lengthAdjust="spacingAndGlyphs">04 / 17</text>
+<text x="50" y="105" font-size="42.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="start" fill="#172C41" textLength="714.0" lengthAdjust="spacingAndGlyphs">从报修到验收，什么时候下架和恢复？</text>
+<text x="52" y="143" font-size="22.00" font-weight="400" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="start" fill="#506477" textLength="1034.0" lengthAdjust="spacingAndGlyphs">一间教室有两张工单时，完成一张仍可能无法预约。下面按单张工单检查操作权限、资源结果和失败反馈。</text>
+<polyline points="50.0,166.0 1390.0,166.0" fill="none" stroke="#D6E0E7" stroke-width="1.7"/>
+<text x="52" y="207" font-size="20.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="start" fill="#506477" textLength="100.0" lengthAdjust="spacingAndGlyphs">谁发起操作</text>
+<text x="370" y="207" font-size="20.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="start" fill="#506477" textLength="80.0" lengthAdjust="spacingAndGlyphs">系统检查</text>
+<text x="744" y="207" font-size="20.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="start" fill="#506477" textLength="120.0" lengthAdjust="spacingAndGlyphs">成功后的变化</text>
+<text x="1083" y="207" font-size="20.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="start" fill="#506477" textLength="140.0" lengthAdjust="spacingAndGlyphs">失败时建议提示</text>
+<g aria-label="报修人提交故障">
+<rect x="52" y="227" width="263" height="82" rx="12" fill="#FFFFFF" stroke="#2351A2" stroke-width="1.8"/>
+<text x="183.5" y="263.0" font-size="20.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#2351A2" textLength="140.0" lengthAdjust="spacingAndGlyphs">报修人提交故障</text>
+<text x="183.5" y="292.0" font-size="16.00" font-weight="400" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#506477" textLength="96.0" lengthAdjust="spacingAndGlyphs">需有报修权限</text>
+</g>
+<g aria-label="核验身份、教室与故障描述">
+<rect x="365" y="227" width="324" height="82" rx="12" fill="#ECF1F5" stroke="none" stroke-width="1.8"/>
+<text x="527.0" y="263.0" font-size="20.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#44596D" textLength="240.0" lengthAdjust="spacingAndGlyphs">核验身份、教室与故障描述</text>
+<text x="527.0" y="292.0" font-size="16.00" font-weight="400" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#506477" textLength="128.0" lengthAdjust="spacingAndGlyphs">工单关联具体教室</text>
+</g>
+<g aria-label="已上报">
+<rect x="739" y="227" width="290" height="82" rx="12" fill="#E2F5EF" stroke="none" stroke-width="1.8"/>
+<text x="884.0" y="263.0" font-size="20.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#006C60" textLength="60.0" lengthAdjust="spacingAndGlyphs">已上报</text>
+<text x="884.0" y="292.0" font-size="16.00" font-weight="400" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#506477" textLength="64.0" lengthAdjust="spacingAndGlyphs">尚未下架</text>
+</g>
+<g aria-label="无权限或教室无效">
+<rect x="1079" y="227" width="309" height="82" rx="12" fill="#FDEAE6" stroke="none" stroke-width="1.8"/>
+<text x="1233.5" y="263.0" font-size="20.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#AA392F" textLength="160.0" lengthAdjust="spacingAndGlyphs">无权限或教室无效</text>
+<text x="1233.5" y="292.0" font-size="16.00" font-weight="400" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#506477" textLength="176.0" lengthAdjust="spacingAndGlyphs">提示核对教室及本人权限</text>
+</g>
+<polyline points="315.0,268.0 355.0,268.0" fill="none" stroke="#44596D" stroke-width="2.6"/>
+<polygon points="365.0,268.0 354.0,273.2 354.0,262.8" fill="#44596D" stroke="none" stroke-width="0"/>
+<polyline points="689.0,268.0 729.0,268.0" fill="none" stroke="#006C60" stroke-width="2.6"/>
+<polygon points="739.0,268.0 728.0,273.2 728.0,262.8" fill="#006C60" stroke="none" stroke-width="0"/>
+<text x="1054" y="275" font-size="17.00" font-weight="400" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#506477" textLength="17.0" lengthAdjust="spacingAndGlyphs">或</text>
+<polyline points="183.0,309.0 183.0,317.0" fill="none" stroke="#2351A2" stroke-width="1.7"/>
+<polygon points="183.0,324.0 179.2,316.0 186.8,316.0" fill="#2351A2" stroke="none" stroke-width="0"/>
+<g aria-label="管理员派单">
+<rect x="52" y="324" width="263" height="82" rx="12" fill="#FFFFFF" stroke="#2351A2" stroke-width="1.8"/>
+<text x="183.5" y="360.0" font-size="20.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#2351A2" textLength="100.0" lengthAdjust="spacingAndGlyphs">管理员派单</text>
+<text x="183.5" y="389.0" font-size="16.00" font-weight="400" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#506477" textLength="96.0" lengthAdjust="spacingAndGlyphs">需有派单权限</text>
+</g>
+<g aria-label="工单可派单，接单人具备维修资格">
+<rect x="365" y="324" width="324" height="82" rx="12" fill="#ECF1F5" stroke="none" stroke-width="1.8"/>
+<text x="527.0" y="360.0" font-size="20.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#44596D" textLength="300.0" lengthAdjust="spacingAndGlyphs">工单可派单，接单人具备维修资格</text>
+<text x="527.0" y="389.0" font-size="16.00" font-weight="400" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#506477" textLength="208.0" lengthAdjust="spacingAndGlyphs">已上报或已派单时本人可撤单</text>
+</g>
+<g aria-label="等待指定人员开工">
+<rect x="739" y="324" width="290" height="82" rx="12" fill="#E2F5EF" stroke="none" stroke-width="1.8"/>
+<text x="884.0" y="360.0" font-size="20.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#006C60" textLength="160.0" lengthAdjust="spacingAndGlyphs">等待指定人员开工</text>
+<text x="884.0" y="389.0" font-size="16.00" font-weight="400" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#506477" textLength="144.0" lengthAdjust="spacingAndGlyphs">此时仍不影响可用性</text>
+</g>
+<g aria-label="接单人不可用">
+<rect x="1079" y="324" width="309" height="82" rx="12" fill="#FDEAE6" stroke="none" stroke-width="1.8"/>
+<text x="1233.5" y="360.0" font-size="20.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#AA392F" textLength="120.0" lengthAdjust="spacingAndGlyphs">接单人不可用</text>
+<text x="1233.5" y="389.0" font-size="16.00" font-weight="400" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#506477" textLength="192.0" lengthAdjust="spacingAndGlyphs">重新选择有资格的维修人员</text>
+</g>
+<polyline points="315.0,365.0 355.0,365.0" fill="none" stroke="#44596D" stroke-width="2.6"/>
+<polygon points="365.0,365.0 354.0,370.2 354.0,359.8" fill="#44596D" stroke="none" stroke-width="0"/>
+<polyline points="689.0,365.0 729.0,365.0" fill="none" stroke="#006C60" stroke-width="2.6"/>
+<polygon points="739.0,365.0 728.0,370.2 728.0,359.8" fill="#006C60" stroke="none" stroke-width="0"/>
+<text x="1054" y="372" font-size="17.00" font-weight="400" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#506477" textLength="17.0" lengthAdjust="spacingAndGlyphs">或</text>
+<polyline points="183.0,406.0 183.0,414.0" fill="none" stroke="#2351A2" stroke-width="1.7"/>
+<polygon points="183.0,421.0 179.2,413.0 186.8,413.0" fill="#2351A2" stroke="none" stroke-width="0"/>
+<g aria-label="指定维修人员开工">
+<rect x="52" y="421" width="263" height="82" rx="12" fill="#FFFFFF" stroke="#2351A2" stroke-width="1.8"/>
+<text x="183.5" y="457.0" font-size="20.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#2351A2" textLength="160.0" lengthAdjust="spacingAndGlyphs">指定维修人员开工</text>
+<text x="183.5" y="486.0" font-size="16.00" font-weight="400" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#506477" textLength="96.0" lengthAdjust="spacingAndGlyphs">需有维修权限</text>
+</g>
+<g aria-label="M3 请求 D2 添加本工单限制">
+<rect x="365" y="421" width="324" height="82" rx="12" fill="#ECF1F5" stroke="none" stroke-width="1.8"/>
+<text x="527.0" y="457.0" font-size="20.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#44596D" textLength="250.4" lengthAdjust="spacingAndGlyphs">M3 请求 D2 添加本工单限制</text>
+<text x="527.0" y="486.0" font-size="16.00" font-weight="400" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#506477" textLength="176.0" lengthAdjust="spacingAndGlyphs">同步期间显示开工处理中</text>
+</g>
+<g aria-label="D2 确认下架">
+<rect x="739" y="421" width="290" height="82" rx="12" fill="#E2F5EF" stroke="none" stroke-width="1.8"/>
+<text x="884.0" y="457.0" font-size="20.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#006C60" textLength="111.0" lengthAdjust="spacingAndGlyphs">D2 确认下架</text>
+<text x="884.0" y="486.0" font-size="16.00" font-weight="400" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#506477" textLength="208.0" lengthAdjust="spacingAndGlyphs">工单转为维修中，按范围取消</text>
+</g>
+<g aria-label="非本人接单或同步失败">
+<rect x="1079" y="421" width="309" height="82" rx="12" fill="#FDEAE6" stroke="none" stroke-width="1.8"/>
+<text x="1233.5" y="457.0" font-size="20.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#AA392F" textLength="200.0" lengthAdjust="spacingAndGlyphs">非本人接单或同步失败</text>
+<text x="1233.5" y="486.0" font-size="16.00" font-weight="400" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#506477" textLength="208.0" lengthAdjust="spacingAndGlyphs">拒绝代开工，未确认时查任务</text>
+</g>
+<polyline points="315.0,462.0 355.0,462.0" fill="none" stroke="#44596D" stroke-width="2.6"/>
+<polygon points="365.0,462.0 354.0,467.2 354.0,456.8" fill="#44596D" stroke="none" stroke-width="0"/>
+<polyline points="689.0,462.0 729.0,462.0" fill="none" stroke="#006C60" stroke-width="2.6"/>
+<polygon points="739.0,462.0 728.0,467.2 728.0,456.8" fill="#006C60" stroke="none" stroke-width="0"/>
+<text x="1054" y="469" font-size="17.00" font-weight="400" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#506477" textLength="17.0" lengthAdjust="spacingAndGlyphs">或</text>
+<polyline points="183.0,503.0 183.0,511.0" fill="none" stroke="#2351A2" stroke-width="1.7"/>
+<polygon points="183.0,518.0 179.2,510.0 186.8,510.0" fill="#2351A2" stroke="none" stroke-width="0"/>
+<g aria-label="维修人员提交完工">
+<rect x="52" y="518" width="263" height="82" rx="12" fill="#FFFFFF" stroke="#2351A2" stroke-width="1.8"/>
+<text x="183.5" y="554.0" font-size="20.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#2351A2" textLength="160.0" lengthAdjust="spacingAndGlyphs">维修人员提交完工</text>
+<text x="183.5" y="583.0" font-size="16.00" font-weight="400" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#506477" textLength="144.0" lengthAdjust="spacingAndGlyphs">由本单维修人员操作</text>
+</g>
+<g aria-label="维修中才可完工，待管理员验收">
+<rect x="365" y="518" width="324" height="82" rx="12" fill="#ECF1F5" stroke="none" stroke-width="1.8"/>
+<text x="527.0" y="554.0" font-size="20.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#44596D" textLength="280.0" lengthAdjust="spacingAndGlyphs">维修中才可完工，待管理员验收</text>
+<text x="527.0" y="583.0" font-size="16.00" font-weight="400" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#506477" textLength="160.0" lengthAdjust="spacingAndGlyphs">维修人员不能自行验收</text>
+</g>
+<g aria-label="等待验收">
+<rect x="739" y="518" width="290" height="82" rx="12" fill="#E2F5EF" stroke="none" stroke-width="1.8"/>
+<text x="884.0" y="554.0" font-size="20.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#006C60" textLength="80.0" lengthAdjust="spacingAndGlyphs">等待验收</text>
+<text x="884.0" y="583.0" font-size="16.00" font-weight="400" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#506477" textLength="192.0" lengthAdjust="spacingAndGlyphs">继续下架，退回则继续维修</text>
+</g>
+<g aria-label="验收退回">
+<rect x="1079" y="518" width="309" height="82" rx="12" fill="#FDEAE6" stroke="none" stroke-width="1.8"/>
+<text x="1233.5" y="554.0" font-size="20.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#AA392F" textLength="80.0" lengthAdjust="spacingAndGlyphs">验收退回</text>
+<text x="1233.5" y="583.0" font-size="16.00" font-weight="400" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#506477" textLength="208.0" lengthAdjust="spacingAndGlyphs">说明退回原因，保留本单限制</text>
+</g>
+<polyline points="315.0,559.0 355.0,559.0" fill="none" stroke="#44596D" stroke-width="2.6"/>
+<polygon points="365.0,559.0 354.0,564.2 354.0,553.8" fill="#44596D" stroke="none" stroke-width="0"/>
+<polyline points="689.0,559.0 729.0,559.0" fill="none" stroke="#006C60" stroke-width="2.6"/>
+<polygon points="739.0,559.0 728.0,564.2 728.0,553.8" fill="#006C60" stroke="none" stroke-width="0"/>
+<text x="1054" y="566" font-size="17.00" font-weight="400" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#506477" textLength="17.0" lengthAdjust="spacingAndGlyphs">或</text>
+<polyline points="183.0,600.0 183.0,608.0" fill="none" stroke="#2351A2" stroke-width="1.7"/>
+<polygon points="183.0,615.0 179.2,607.0 186.8,607.0" fill="#2351A2" stroke="none" stroke-width="0"/>
+<g aria-label="管理员验收通过">
+<rect x="52" y="615" width="263" height="82" rx="12" fill="#FFFFFF" stroke="#2351A2" stroke-width="1.8"/>
+<text x="183.5" y="651.0" font-size="20.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#2351A2" textLength="140.0" lengthAdjust="spacingAndGlyphs">管理员验收通过</text>
+<text x="183.5" y="680.0" font-size="16.00" font-weight="400" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#506477" textLength="96.0" lengthAdjust="spacingAndGlyphs">需有验收权限</text>
+</g>
+<g aria-label="D2 仅解除本工单来源">
+<rect x="365" y="615" width="324" height="82" rx="12" fill="#ECF1F5" stroke="none" stroke-width="1.8"/>
+<text x="527.0" y="651.0" font-size="20.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#44596D" textLength="191.0" lengthAdjust="spacingAndGlyphs">D2 仅解除本工单来源</text>
+<text x="527.0" y="680.0" font-size="16.00" font-weight="400" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#506477" textLength="208.0" lengthAdjust="spacingAndGlyphs">重新计算其他限制与开放规则</text>
+</g>
+<g aria-label="确认后关闭工单">
+<rect x="739" y="615" width="290" height="82" rx="12" fill="#E2F5EF" stroke="none" stroke-width="1.8"/>
+<text x="884.0" y="651.0" font-size="20.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#006C60" textLength="140.0" lengthAdjust="spacingAndGlyphs">确认后关闭工单</text>
+<text x="884.0" y="680.0" font-size="16.00" font-weight="400" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#506477" textLength="208.0" lengthAdjust="spacingAndGlyphs">报修人可评价，旧预约不恢复</text>
+</g>
+<g aria-label="解除尚未确认">
+<rect x="1079" y="615" width="309" height="82" rx="12" fill="#FDEAE6" stroke="none" stroke-width="1.8"/>
+<text x="1233.5" y="651.0" font-size="20.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#AA392F" textLength="120.0" lengthAdjust="spacingAndGlyphs">解除尚未确认</text>
+<text x="1233.5" y="680.0" font-size="16.00" font-weight="400" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#506477" textLength="192.0" lengthAdjust="spacingAndGlyphs">显示正在恢复，不承诺可约</text>
+</g>
+<polyline points="315.0,656.0 355.0,656.0" fill="none" stroke="#44596D" stroke-width="2.6"/>
+<polygon points="365.0,656.0 354.0,661.2 354.0,650.8" fill="#44596D" stroke="none" stroke-width="0"/>
+<polyline points="689.0,656.0 729.0,656.0" fill="none" stroke="#006C60" stroke-width="2.6"/>
+<polygon points="739.0,656.0 728.0,661.2 728.0,650.8" fill="#006C60" stroke="none" stroke-width="0"/>
+<text x="1054" y="663" font-size="17.00" font-weight="400" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#506477" textLength="17.0" lengthAdjust="spacingAndGlyphs">或</text>
+<polyline points="50.0,728.0 1390.0,728.0" fill="none" stroke="#D6E0E7" stroke-width="1.5"/>
+<text x="51" y="769" font-size="20.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="start" fill="#006C60" textLength="80.0" lengthAdjust="spacingAndGlyphs">异常处理</text>
+<text x="157" y="769" font-size="20.00" font-weight="400" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="start" fill="#172C41" textLength="800.0" lengthAdjust="spacingAndGlyphs">网络错误重试同一操作。资源接口拒绝时查失败任务。若另一工单仍有效，该室继续下架。</text>
+<text x="1390" y="768" font-size="16.00" font-weight="600" font-family="Arial, sans-serif" text-anchor="end" fill="#506477" textLength="231.3" lengthAdjust="spacingAndGlyphs">BASE 0231e77    /    2026.12.12</text>
+</svg>

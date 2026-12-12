@@ -1,16 +1,16 @@
 # 总体架构与公共层设计草案
 
-2026-12-12 更新运行结构图，基线 `main@0231e77`。后续章节保留 2026-10-21 目标架构。实现范围和待定事项见 [M1 评审说明](review/m1/README.md) 与 [DECISIONS](DECISIONS.md)。
+2026-12-12 更新运行结构图，基线 `main@0231e77`。后续章节保留 2026-10-21 目标架构。实现范围和待定事项见 [公共层与 M1 评审说明](review/README.md) 与 [DECISIONS](DECISIONS.md)。
 
 ## 目标与运行结构
 
 一个仓库、一个 Vue 前端、三个 Spring Boot 应用。M1 负责人认领座位预约与完整 D 公共层，M2、M3 分别承担整教室申请和工单业务。公共层沿用现有运行位置，不增加第四个服务。
 
-![M1 负责人承担 M1 和 D1～D4，三服务按需使用公共能力](review/m1/01-resource-layer.svg)
+![三个业务入口共用 M1 承载的 D2，整室占用、维修限制和取消回调通过内部接口协作](review/common/01-resource-layer.svg)
 
 D2 公共资源层表示 M1 内部的职责边界。个人预约和外部占用在 M1 的教室锁下检查冲突。M2 和 M3 经服务接口改变各自来源，各服务只访问自己的数据库。三个库在同一 MySQL 实例，账号隔离。`backend/common` 随服务构建，不存储资源状态。
 
-[D1 身份与权限](review/m1/12-identity.svg)运行在 M2 服务，[D3 通知](review/m1/13-notifications.svg)运行在 M3 服务。[D4 操作审计](review/m1/14-audit.svg)由各模块本库留痕。自定义角色和跨服务统一追溯查询仍待补充。后续 Agent 也只能以当前用户权限访问公开 API。详见[可编辑交互图](review/m1/FLOWS.md)与[接口、失败处理和验收](review/m1/CONTRACTS.md)。
+[D1 身份与权限](review/common/14-identity.svg)运行在 M2 服务，[D3 通知](review/common/15-notifications.svg)运行在 M3 服务。[D4 操作审计](review/common/16-audit.svg)由各模块本库留痕。自定义角色和跨服务统一追溯查询仍待补充。后续 Agent 也只能以当前用户权限访问公开 API。详见[公共层流程](review/common/FLOWS.md)、[跨模块交互](review/integration/FLOWS.md)与[接口、失败处理和验收](review/CONTRACTS.md)。
 
 ## 统一技术方案
 

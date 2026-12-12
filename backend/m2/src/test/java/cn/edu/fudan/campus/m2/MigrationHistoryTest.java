@@ -72,7 +72,7 @@ class MigrationHistoryTest {
       var flyway = database.flyway(lineage, null);
       flyway.migrate();
       flyway.validate();
-      assertEquals("4", flyway.info().current().getVersion().toString());
+      assertEquals("5", flyway.info().current().getVersion().toString());
       assertEquals(0, flyway.migrate().migrationsExecuted);
       assertEquals(1, database.db.queryForObject("SELECT COUNT(*) FROM flyway_schema_history WHERE version='3'", Integer.class));
     }

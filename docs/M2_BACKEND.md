@@ -2,7 +2,7 @@
 
 日期：2026-10-29。分支：`m2-maintenance-cancellation`。关联：B02、B05、U08。
 
-2026-10-31 集成补充：本记录保留 M2 原始 16 项测试及单模块边界的历史含义；PR #5 已沿用本接口、迁移、独立通知 Worker 和 SUPERSEDED 状态，与 M1 生产端整合。当前 applied(taskId,currentSourceState) 显式接收来源状态，回调与同步取消共用事务；23 项 M2 测试包含原有 16 项及新增 7 项。真实库升级与跨模块结果见 [PR5_COMPATIBILITY](PR5_COMPATIBILITY.md)，页面及受影响组评审仍待完成。
+2026-10-31 已在本地整合 M1/M2 两分支并完成后端/真实 MySQL/HTTP 检查，当前契约、双历史迁移、验证结果和剩余验收以 [整合说明](M2_RECONCILIATION.md) 为准。下文的 16 项测试及“仅接收端”范围保留原始迭代记录含义。
 
 ## 范围、约束与方案
 
@@ -28,7 +28,7 @@
 
 ## 交给 M1 的接口约定
 
-`POST /internal/v1/room-applications/{id}/maintenance-cancellation`，仅服务网络可访问。请求使用现有 `X-Service-Key`；`id` 为 M2 申请 UUID。
+当前主路径为 `POST /internal/v1/room-applications/{id}/maintenance-cancellations`，原单数路径为兼容别名，仅服务网络可访问。请求使用现有 `X-Service-Key`；`id` 为 M2 申请 UUID。
 
 ```json
 {
@@ -43,7 +43,7 @@
 - `eventId`：M1 事务内生成并持久化；重试使用相同 ID 和相同内容。
 - `sourceVersion`：失效的 `M2_ROOM_APPLICATION` 来源版本，不能大于 M2 当前已知版本。撤销与维修交错时，允许较早的已生效来源版本取消仍在释放中的申请。
 - `maintenanceSourceId`：导致失效的 M3 工单来源 ID，作为追溯证据。
-- `reason`：非空，最多 500 字符，不包含凭证或个人敏感信息。
+- `reason`：可省略，归一为“教室紧急维修”；提供时非空且最多 500 字符，不包含凭证或个人敏感信息。
 
 200 返回 `{data:{eventId,applicationId,state},requestId}`，表示本地事务已确认；不表示通知或邮件已送达。同事件内容冲突、教室不匹配或未知来源版本返回 409；申请不存在返回 404；无服务凭证返回 403；格式错误返回 400。发送方对网络失败、5xx 使用相同事件重试；明确 4xx 保留失败证据，核对契约后处理，不盲目更换事件 ID。
 

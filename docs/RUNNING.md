@@ -6,6 +6,10 @@ macOS/Apple Silicon 用户请先阅读 [macOS 开发与运行](MACOS.md)，使�
 
 2026-10-30：按用户要求恢复原前端，后端新增能力保留。策略管理、管理员展示码、分页及维护等新入口尚待前端接入；旧学生取码会返回 403。具体接口和兼容项见 [M1_FRONTEND_HANDOFF](M1_FRONTEND_HANDOFF.md)，不要把下文目标验收步骤当作当前页面已经具备这些控件。
 
+## M2 已有数据库升级注意
+
+本次 M1/M2 整合保留两种已执行过的 V3。启动前按 M2 的 flyway_schema_history.script 选择本地 .env 或环境变量 M2_MIGRATION_LINEAGE：单数 V3__maintenance_cancellation.sql 使用 m1，复数 V3__maintenance_cancellations.sql 使用 m2；空库或无 V3 默认 m2。不要按服务名称猜测，已有 .env 不会自动更新。V4 前向兼容旧收据和通知数据，选择错误会拒绝迁移，不自动 repair 或重建数据库。查询步骤、边界和验证结果见 [M1/M2 整合说明](M2_RECONCILIATION.md#部署前选择已有迁移历史)。
+
 ## 全套启动
 
 ```powershell

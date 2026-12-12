@@ -2,7 +2,7 @@
   "openapi": "3.0.3",
   "info": {
     "title": "Campus Resource Foundation",
-    "version": "0.5.0",
+    "version": "0.4.0",
     "description": "已实现 M1 资源管理、条件筛选、预约、每日动态码签到、提醒、爽约违约、历史复用和统计，M2 整教室审批，以及 M3 派单维修验收评价。真实 SMTP 和 Agent 不在本增量范围。内部路由仅服务网络开放；命令使用 Idempotency-Key，同键异内容返回 409。"
   },
   "paths": {
@@ -5471,10 +5471,10 @@
         "x-required-permission": "resources:manage"
       }
     },
-    "/internal/v1/room-applications/{id}/maintenance-cancellation": {
+    "/internal/v1/room-applications/{id}/maintenance-cancellations": {
       "post": {
         "summary": "M1 通知 M2：整教室申请已因维修失效",
-        "description": "内部接收端已实现，M1 事务内失效来源、事件生产及可靠投递仍待接入。禁止向公网开放。事件、申请状态、审计和通知任务在同一事务内落库；不代表邮件已送达。",
+        "description": "M1/M2 统一维修取消接收端；事件、状态、审计与通知任务同事务。reason 可省略；重复事件不重复通知。单数路径为兼容别名。",
         "tags": [
           "Internal"
         ],
@@ -5611,7 +5611,153 @@
               }
             }
           }
-        }
+        },
+        "operationId": "receiveMaintenanceCancellation"
+      }
+    },
+    "/internal/v1/room-applications/{id}/maintenance-cancellation": {
+      "post": {
+        "summary": "维修取消接收端的单数兼容别名",
+        "description": "M1/M2 统一维修取消接收端；事件、状态、审计与通知任务同事务。reason 可省略；重复事件不重复通知。单数路径为兼容别名。",
+        "tags": [
+          "Internal"
+        ],
+        "security": [
+          {
+            "serviceKey": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MaintenanceCancellation"
+              },
+              "example": {
+                "eventId": "60000000-0000-0000-0000-000000000001",
+                "roomId": "10000000-0000-0000-0000-000000000001",
+                "sourceVersion": 1,
+                "maintenanceSourceId": "50000000-0000-0000-0000-000000000001",
+                "reason": "教室紧急维修"
+              }
+            }
+          }
+        },
+        "responses": {
+          "400": {
+            "description": "输入错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "权限不足",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "资源不存在",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "状态、版本或幂等冲突",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "取消事件已在 M2 事务中处理。重复事件返回当前状态；CANCELLED_MAINTENANCE 为终态，通知异步投递。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data",
+                    "requestId"
+                  ],
+                  "properties": {
+                    "requestId": {
+                      "type": "string"
+                    },
+                    "data": {
+                      "type": "object",
+                      "required": [
+                        "eventId",
+                        "applicationId",
+                        "state"
+                      ],
+                      "properties": {
+                        "eventId": {
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        "applicationId": {
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        "state": {
+                          "type": "string",
+                          "description": "申请当前状态；已有其他终态不改写"
+                        }
+                      }
+                    }
+                  }
+                },
+                "example": {
+                  "data": {
+                    "eventId": "60000000-0000-0000-0000-000000000001",
+                    "applicationId": "20000000-0000-0000-0000-000000000001",
+                    "state": "CANCELLED_MAINTENANCE"
+                  },
+                  "requestId": "example-request"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "处理未确认；发送方使用相同事件内容重试。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "receiveMaintenanceCancellationLegacy",
+        "deprecated": true
       }
     }
   },
@@ -6051,8 +6197,7 @@
           "eventId",
           "roomId",
           "sourceVersion",
-          "maintenanceSourceId",
-          "reason"
+          "maintenanceSourceId"
         ],
         "properties": {
           "eventId": {
@@ -6078,7 +6223,10 @@
           "reason": {
             "type": "string",
             "minLength": 1,
-            "maxLength": 500
+            "maxLength": 500,
+            "default": "教室紧急维修",
+            "description": "可省略或为 null 以兼容原 M1 四字段事件；统一使用固定默认原因，显式空白仍拒绝。",
+            "nullable": true
           }
         }
       },

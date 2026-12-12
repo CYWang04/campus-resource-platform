@@ -1,6 +1,8 @@
 package cn.edu.fudan.campus.m2;
 
 import cn.edu.fudan.campus.common.Identity;
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import java.sql.Timestamp;
 import java.time.Instant;
 import java.util.*;
@@ -16,6 +18,7 @@ public class ApplicationWorker {
   private final RoomApplications applications;
   private final Identity identity;
   private final RestClient client;
+  private final ObjectMapper json = new ObjectMapper();
 
   public ApplicationWorker(JdbcTemplate db,RoomApplications applications,Identity identity,
       @Value("${campus.resource-url}")String resourceUrl){
@@ -46,9 +49,21 @@ public class ApplicationWorker {
             ||!"APPLIED".equals(data.get("status"))||!(data.get("currentSourceState") instanceof String state))
           throw new RestClientException("Invalid resource operation response");
         applications.applied(id,state);
-      }catch(HttpClientErrorException e){applications.failed(id,"RESOURCE_CONFLICT","资源冲突，申请未生效");}
+      }catch(HttpClientErrorException e){handleRejection(task,e);}
       catch(RestClientException|IllegalStateException e){retry("application_sync_tasks",task,"资源服务暂不可用，将继续重试");}
     }
+  }
+
+  private void handleRejection(Map<String,Object> task,HttpClientErrorException error){
+    int status=error.getStatusCode().value();
+    if(Set.of(401,403,408,429).contains(status)){
+      retry("application_sync_tasks",task,"资源服务暂未接受请求，将继续重试");return;
+    }
+    try{
+      String code=json.readTree(error.getResponseBodyAsString()).path("code").asText();
+      if(status==409&&"SOURCE_TERMINAL".equals(code))applications.applied((String)task.get("id"),"CANCELLED");
+      else applications.failed((String)task.get("id"),"RESOURCE_CONFLICT","资源冲突，申请未生效");
+    }catch(JsonProcessingException e){retry("application_sync_tasks",task,"资源服务响应异常，将继续重试");}
   }
 
   private void retry(String table,Map<String,Object> task,String message){

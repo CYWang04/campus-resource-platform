@@ -17,6 +17,8 @@ printf '%s\\n' "$*" >> "$CASE_DIR/args"
 case "$CASE_MODE" in
  success) exit 0;;
  rate-once) [[ "$count" != 1 ]] && exit 0; echo '[FATAL] Could not transfer artifact: HTTP Status: 429'; exit 7;;
+ fallback-test) if [[ "$count" == 1 ]]; then echo '[FATAL] HTTP Status: 429'; exit 7; fi; echo '[ERROR] There are test failures'; exit 9;;
+ fallback-compile) if [[ "$count" == 1 ]]; then echo '[FATAL] HTTP Status: 429'; exit 7; fi; echo '[ERROR] COMPILATION ERROR'; exit 8;;
  always-rate) echo '[FATAL] HTTP Status: 429'; exit 7;;
  compile) echo '[ERROR] COMPILATION ERROR'; echo 'HTTP Status: 429'; exit 8;;
  test) echo '[ERROR] There are test failures'; echo 'HTTP Status: 429'; exit 9;;
@@ -24,7 +26,9 @@ case "$CASE_MODE" in
 esac
 `,{mode:0o755});
   const result=spawnSync('bash',['scripts/ci-maven-verify.sh'],{cwd:root,encoding:'utf8',timeout:10000,env:{...process.env,PATH:folder+path.delimiter+process.env.PATH,CASE_DIR:folder,CASE_MODE:mode,CI_MAVEN_RETRY_DELAY_SECONDS:'0'}});
-  const count=Number(readFileSync(path.join(folder,'count'),'utf8'));const args=readFileSync(path.join(folder,'args'),'utf8').trim().split('\n');assert.ok(args.every(s=>s==='-U -B -f backend/pom.xml verify'));
+  const count=Number(readFileSync(path.join(folder,'count'),'utf8'));const args=readFileSync(path.join(folder,'args'),'utf8').trim().split('\n');assert.equal(args[0],'-U -B -f backend/pom.xml verify');
+  const fallback='-U -B -f backend/pom.xml verify --settings '+path.join(root,'.github/maven-central-fallback.xml');
+  assert.ok(args.slice(1).every(s=>s===fallback));
   return {status:result.status,count};
  }finally{rmSync(folder,{recursive:true,force:true});}
 }
@@ -34,3 +38,6 @@ test('persistent 429 stops after exactly three attempts with failure',()=>assert
 test('compilation failure is not retried even alongside 429',()=>assert.deepEqual(run('compile'),{status:8,count:1}));
 test('test failure is not retried even alongside 429',()=>assert.deepEqual(run('test'),{status:9,count:1}));
 test('other failures remain failures without retry',()=>assert.deepEqual(run('other'),{status:10,count:1}));
+
+test('test failure after switching mirror still blocks immediately',()=>assert.deepEqual(run('fallback-test'),{status:9,count:2}));
+test('compilation failure after switching mirror still blocks immediately',()=>assert.deepEqual(run('fallback-compile'),{status:8,count:2}));

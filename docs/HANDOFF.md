@@ -200,3 +200,7 @@ M2 离线 Maven verify 与 16 项专项测试通过；两份脚本语法检查�
 2026-10-30 提交与 PR：以用户提供的 Git 署名完成前端提交 `615f8fe`，分支 `feat/frontend-editorial` 已推送至 origin，已创建 [PR #4](https://github.com/CYWang04/campus-resource-platform/pull/4) 向 main 请求评审。未合并、未部署。GitHub CI 以 PR 最新检查结果为准，不能将本地构建通过写成远端 CI 通过。下一步为组员评审、CI 检查与真实后端联调。
 
 2026-10-31 同步 main 并更新 PR：按用户要求，将 origin/main 的 `215d152` 无冲突合入前端分支，纳入团队已合并的跨时区 smoke 与 GitHub Runner Compose 恢复命令修复。保留开放的 PR #4，推送后由同一 PR 重新执行 CI。前端严格类型检查/构建、两个集成脚本语法、刷新/签到码/批注工具检查及 diff 检查通过；完整远端 CI 仍以 GitHub 实际结果为准。未合并前端 PR、未部署。
+
+2026-12-20 前端兼容修复：基于最新 main `0231e77` 创建 `fix/frontend-update-compat`。修复开发 API 误转发，支持 Compose 网关；适配管理员取码权限与学生输入现场码；读取动态预约策略；修正过期/维修取消/可用原因展示、旧座位查询覆盖与管理时间格式。保持既有视觉，不改后端或数据库。8 项针对性回归、前端类型检查/构建、七页预览 HTTP 和写入拦截检查通过；真实三服务联调/浏览器 E2E 未执行。详情见 FRONTEND-DESIGN、MACOS；未提交推送。
+
+2026-12-20 兼容修复交付：用户授权将本轮修复提交为新的 PR。基于当前最新 main `0231e77`，分支 `fix/frontend-update-compat`；提交范围仅前端兼容、预览 fixture、回归检查与交接文档。此前「未提交推送」描述的是开发完成时的状态，后续以 Git 提交及新 PR 为准。真实后端联调和浏览器 E2E 仍待验收，CI 以 GitHub 结果为准；不自动合并或部署。

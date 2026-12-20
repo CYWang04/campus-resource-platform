@@ -20,13 +20,13 @@ const rooms = ref<Room[]>([]),
     name: "",
     building: "",
     departmentCode: "CS",
-    openTime: "07:00:00",
-    closeTime: "23:00:00",
+    openTime: "07:00",
+    closeTime: "23:00",
     active: true,
   }),
   seat = ref({ roomId: "", code: "", powerType: "FIXED", active: true });
 async function load() {
-  rooms.value = (await read<{ items: Room[] }>("/rooms")).items;
+  rooms.value = (await read<{ items: Room[] }>("/admin/rooms")).items;
   stats.value = await read("/admin/reservation-statistics");
 }
 async function addRoom() {
@@ -35,8 +35,8 @@ async function addRoom() {
     name: "",
     building: "",
     departmentCode: "CS",
-    openTime: "07:00:00",
-    closeTime: "23:00:00",
+    openTime: "07:00",
+    closeTime: "23:00",
     active: true,
   };
   await load();

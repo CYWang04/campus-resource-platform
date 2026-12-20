@@ -67,7 +67,15 @@ COMPOSE_PARALLEL_LIMIT=1 docker compose --env-file .env -f infra/compose.yml up 
 
 `maven.sh` 优先使用已安装 Maven；其他成员未安装时，从官方仓库下载固定 3.9.9 并验证 SHA-512 后缓存到 `.work/tools/`。
 
-前端在宿主机开发时执行 `npm --prefix web run dev -- --host 127.0.0.1`。2026-10-30 按用户要求将 Vite 配置一并恢复原版，M1 预约/管理、M2 申请/目录等完整代理仍待前端负责人按 [接口交接](M1_FRONTEND_HANDOFF.md) 接入。8081/8082/8083 适用于在宿主机启动后端；Compose 未发布这些端口，完整 Compose 直接使用 8080 入口。
+前端与三个后端都在宿主机运行时，执行 `npm --prefix web run dev -- --host 127.0.0.1`，分别代理到 8081/8082/8083。2026-12-20 已补齐 M1/M2/M3 公共接口代理。
+
+后端使用 Compose 时，内部服务端口不会发布到宿主机，请通过 8080 网关代理：
+
+```sh
+CAMPUS_API_PROXY_TARGET=http://127.0.0.1:8080 npm --prefix web run dev -- --host 127.0.0.1
+```
+
+先按上文启动 Compose；修改代理环境变量后需重启 Vite。直接使用完整 Compose 前端时仍访问 8080，无须启动 Vite。
 
 启动完成后打开 [校园资源平台](http://127.0.0.1:8080) 和 [开发邮件捕获](http://127.0.0.1:8025)。公开演示账号 `student`、`technician`、`manager` 的密码为 `CampusDemo2026!`。
 

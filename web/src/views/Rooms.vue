@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { availabilityLabel } from "../domain/availability";
 import RefreshButton from "../components/RefreshButton.vue";
 import { ref, onMounted } from "vue";
 import { read } from "../api";
@@ -9,6 +10,7 @@ interface Room {
   name: string;
   building: string;
   available: boolean;
+  availabilityReason?: string;
 }
 interface Seat {
   id: string;
@@ -67,17 +69,19 @@ onMounted(load);
         }}</span>
         <div>
           <div class="room-top">
-            <span>{{ r.building }}</span
-            ><el-tag :type="r.available ? 'success' : 'warning'">{{
-              r.available ? "当前可用" : "维修限制中"
-            }}</el-tag>
+            <span>{{ r.building }}</span><el-tag
+              :type="r.available ? 'success' : 'warning'"
+              >{{
+                availabilityLabel(r.available, r.availabilityReason)
+              }}</el-tag
+            >
           </div>
           <h2>{{ r.name }}</h2>
           <p>
             {{
               r.available
                 ? "选择空间，进一步查看座位与预约时段。"
-                : "该空间正在维修，预约前请留意最新状态。"
+                : `${availabilityLabel(r.available, r.availabilityReason)}，请调整时段或选择其他空间。`
             }}
           </p>
         </div>

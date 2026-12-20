@@ -4,11 +4,11 @@ import vue from '../web/node_modules/@vitejs/plugin-vue/dist/index.mjs';
 import { fileURLToPath } from 'node:url';
 import { readFileSync } from 'node:fs';
 const root = fileURLToPath(new URL('../web', import.meta.url));
-const permissions = ['reservations:read','resources:manage','roomapplications:create','roomapplications:approve:department','roomapplications:approve:resource','workorders:create','workorders:assign','workorders:accept'];
+const permissions = ['resources:read','reservations:read','resources:manage','roomapplications:create','roomapplications:approve:department','roomapplications:approve:resource','workorders:create','workorders:assign','workorders:accept'];
 const user = {id:'preview-user',username:'preview',displayName:'界面预览',departmentCode:'CS',permissions};
 const rooms = [
  {id:'room-a',name:'第一自习室',building:'教学楼 A',available:true,availabilityVersion:1,openTime:'07:00:00',closeTime:'23:00:00'},
- {id:'room-b',name:'阅览空间',building:'图书馆',available:false,availabilityVersion:2,openTime:'08:00:00',closeTime:'22:00:00'},
+ {id:'room-b',name:'阅览空间',building:'图书馆',available:false,availabilityReason:'MAINTENANCE',availabilityVersion:2,openTime:'08:00:00',closeTime:'22:00:00'},
  {id:'room-c',name:'小组讨论室',building:'教学楼 B',available:true,availabilityVersion:1,openTime:'07:00:00',closeTime:'23:00:00'},
 ];
 const start = new Date(); start.setMinutes(0,0,0);start.setHours(start.getHours()+2);
@@ -19,7 +19,7 @@ const applications=['DEPARTMENT_PENDING','RESOURCE_PENDING','APPROVED','REJECTED
 const orders=['REPORTED','ASSIGNED','REPAIRING','AWAITING_ACCEPTANCE','CLOSED'].map((state,i)=>({id:'order-'+i,title:['A03 座位插座接触不良','教室照明需要检修','窗户锁扣松动','空调制冷异常','投影设备无法连接'][i],reporterId:'preview-user',repairerId:'preview-user',repairerName:i?'维修人员（示例）':'',state,escalationLevel:i===2?1:0}));
 const notices=[{id:'notice-1',message:'你的第一自习室座位预约已确认，请在预约开始后按时签到。',mailState:'SENT'},{id:'notice-2',message:'小组讨论室申请已进入资源审批阶段，可在教室申请页面查看处理结果。',mailState:'SENT'},{id:'notice-3',message:'阅览空间当前处于维修限制中。维修验收通过后，空间可用状态将更新。',mailState:'PENDING'}];
 const fixtures={
- '/rooms':{items:rooms},'/reservations':{items:reservations},'/reservations/violations':[],
+ '/reservation-policy':{maxDurationHours:4,maxAdvanceDays:7,version:1},'/admin/rooms':{items:rooms.map(r=>({...r,active:true})),total:rooms.length},'/rooms':{items:rooms},'/reservations':{items:reservations},'/reservations/violations':[],
  '/room-applications':applications,'/work-orders':orders,'/notifications':notices,
  '/directory/maintenance-workers':[{id:'preview-user',displayName:'维修人员（示例）',email:'preview@example.invalid'}],
  '/admin/reservation-statistics':{byStatus:[{status:'CONFIRMED',count:12},{status:'CHECKED_IN',count:28},{status:'CANCELLED',count:3}],byRoom:rooms.map((r,i)=>({roomName:r.name,count:[24,8,11][i]})),violations:0},

@@ -1,8 +1,18 @@
 <script setup lang="ts">
+import { availabilityLabel } from "../domain/availability";
+import { useSession } from "../session";
+import { ElMessageBox } from "element-plus";
 import RefreshButton from "../components/RefreshButton.vue";
 import { computed, onMounted, ref } from "vue";
 import { command, read } from "../api";
 
+const session = useSession();
+interface ReservationPolicy {
+  maxDurationHours: number;
+  maxAdvanceDays: number;
+  version: number;
+}
+const policy = ref<ReservationPolicy | null>(null);
 interface Room {
   id: string;
   name: string;
@@ -13,6 +23,7 @@ interface Seat {
   code: string;
   powerType: string;
   available: boolean;
+  unavailableReason?: string;
 }
 interface Reservation {
   id: string;
@@ -30,6 +41,7 @@ interface Reservation {
     | "NO_SHOW"
     | "CANCELLED_MAINTENANCE";
   purpose: string;
+  displayStatus?: string;
 }
 
 function nextWholeHour() {
@@ -64,14 +76,22 @@ const endAt = computed(
 );
 const canSubmit = computed(
   () =>
+    !!policy.value &&
+    form.value.durationHours <= policy.value.maxDurationHours &&
+    !!form.value.startAt &&
     !!form.value.roomId &&
     !!form.value.seatId &&
     !!form.value.purpose.trim() &&
-    form.value.startAt.getMinutes() === 0,
+    form.value.startAt.getTime() % 3600000 === 0 &&
+    form.value.startAt.getTime() > Date.now() &&
+    form.value.startAt.getTime() <=
+      Date.now() + policy.value.maxAdvanceDays * 86400000 &&
+    seats.value.some((seat) => seat.id === form.value.seatId && seat.available),
 );
 const labels: Record<string, string> = {
   CONFIRMED: "待签到",
   CHECKED_IN: "已签到",
+  COMPLETED: "已结束",
   CANCELLED: "已取消",
   NO_SHOW: "未签到违约",
   CANCELLED_MAINTENANCE: "维修取消",
@@ -102,13 +122,21 @@ function canCancel(item: Reservation) {
 }
 function disableDate(value: Date) {
   const now = new Date();
-  const last = new Date(now.getTime() + 7 * 86400000);
-  return value.getTime() < now.setMinutes(0, 0, 0) || value > last;
+  const last = new Date(
+    now.getTime() + (policy.value?.maxAdvanceDays ?? 0) * 86400000,
+  );
+  return value.getTime() < now.setHours(0, 0, 0, 0) || value > last;
 }
 
 async function load() {
   busy.value = true;
   try {
+    const settings = await read<ReservationPolicy>("/reservation-policy");
+    policy.value = settings;
+    form.value.durationHours = Math.min(
+      form.value.durationHours,
+      settings.maxDurationHours,
+    );
     const [roomData, reservationData, violationData] = await Promise.all([
       read<{ items: Room[] }>("/rooms"),
       read<{ items: Reservation[] }>("/reservations?page=1&pageSize=100"),
@@ -120,12 +148,14 @@ async function load() {
     reservations.value = reservationData.items;
     violations.value = violationData;
   } catch {
+    policy.value = null;
   } finally {
     busy.value = false;
   }
 }
 
 async function showCode(item: Reservation) {
+  if (!session.user?.permissions.includes("resources:manage")) return;
   if (codeVisible.value[item.id]) {
     codeVisible.value[item.id] = false;
     return;
@@ -133,7 +163,9 @@ async function showCode(item: Reservation) {
   if (codeLoading.value[item.id]) return;
   codeLoading.value[item.id] = true;
   try {
-    const value = await read<{ code: string }>(`/rooms/${item.roomId}/check-in-code`);
+    const value = await read<{ code: string }>(
+      `/rooms/${item.roomId}/check-in-code`,
+    );
     codes.value[item.roomId] = value.code;
     codeVisible.value[item.id] = true;
   } catch {
@@ -143,9 +175,22 @@ async function showCode(item: Reservation) {
   }
 }
 async function checkIn(item: Reservation) {
-  const code =
-    codes.value[item.roomId] ?? prompt("请输入教室屏幕上的6位签到码") ?? "";
-  if (!code) return;
+  let code: string;
+  try {
+    const result = await ElMessageBox.prompt(
+      "请输入教室现场屏幕显示的六位签到码",
+      "座位签到",
+      {
+        inputPattern: /^\d{6}$/,
+        inputErrorMessage: "请输入六位数字，保留开头的 0",
+        confirmButtonText: "签到",
+        cancelButtonText: "取消",
+      },
+    );
+    code = result.value;
+  } catch {
+    return;
+  }
   await command(
     `/reservations/${item.id}/check-in`,
     { code },
@@ -154,38 +199,54 @@ async function checkIn(item: Reservation) {
   await load();
 }
 async function repeat(item: Reservation) {
+  const settings = await read<ReservationPolicy>("/reservation-policy");
+  policy.value = settings;
   form.value.roomId = item.roomId;
   form.value.seatId = item.seatId;
   form.value.startAt = nextWholeHour();
   form.value.durationHours = Math.max(
     1,
     Math.min(
-      4,
+      settings.maxDurationHours,
       (new Date(item.endAt).getTime() - new Date(item.startAt).getTime()) /
         3600000,
     ),
   );
   form.value.purpose = item.purpose;
   await loadSeats();
-  form.value.seatId = item.seatId;
+  form.value.seatId = seats.value.some(
+    (seat) => seat.id === item.seatId && seat.available,
+  )
+    ? item.seatId
+    : "";
 }
 
+let seatsRequest = 0;
 async function loadSeats() {
+  const request = ++seatsRequest;
+  checking.value = false;
   form.value.seatId = "";
   seats.value = [];
-  if (!form.value.roomId || form.value.startAt.getMinutes() !== 0) return;
+  if (
+    !form.value.roomId ||
+    !form.value.startAt ||
+    form.value.startAt.getTime() % 3600000 !== 0
+  )
+    return;
   checking.value = true;
   try {
-    seats.value = await read<Seat[]>(
+    const result = await read<Seat[]>(
       `/rooms/${form.value.roomId}/seats?startAt=${encodeURIComponent(iso(form.value.startAt))}&endAt=${encodeURIComponent(iso(endAt.value))}`,
     );
+    if (request === seatsRequest) seats.value = result;
   } catch {
   } finally {
-    checking.value = false;
+    if (request === seatsRequest) checking.value = false;
   }
 }
 
 async function submit() {
+  if (!canSubmit.value) return;
   busy.value = true;
   try {
     await command(
@@ -232,7 +293,13 @@ onMounted(load);
       <div>
         <span class="eyebrow">02 / RESERVATIONS</span>
         <h1>给专注，安排一个座位。</h1>
-        <p>可预约未来 7 天内的整点时段，每次 1～4 小时。</p>
+        <p v-if="policy">
+          可预约未来 {{ policy.maxAdvanceDays }} 天内的整点时段，每次 1～{{
+            policy.maxDurationHours
+          }}
+          小时。
+        </p>
+        <p v-else>正在读取预约规则；读取失败时请刷新后重试。</p>
       </div>
       <RefreshButton :refresh="load">刷新预约</RefreshButton>
     </div>
@@ -259,7 +326,7 @@ onMounted(load);
             <el-date-picker
               v-model="form.startAt"
               type="datetime"
-              format="YYYY-MM-DD HH:00"
+              format="YYYY-MM-DD HH:mm"
               :disabled-date="disableDate"
               :clearable="false"
               @change="loadSeats"
@@ -268,7 +335,7 @@ onMounted(load);
           <el-form-item label="时长">
             <el-select v-model="form.durationHours" @change="loadSeats">
               <el-option
-                v-for="n in 4"
+                v-for="n in policy?.maxDurationHours ?? 0"
                 :key="n"
                 :value="n"
                 :label="`${n} 小时`"
@@ -286,7 +353,7 @@ onMounted(load);
                 :key="seat.id"
                 :value="seat.id"
                 :disabled="!seat.available"
-                :label="`${seat.code} · ${powerLabels[seat.powerType] ?? seat.powerType}${seat.available ? '' : ' · 已占用'}`"
+                :label="`${seat.code} · ${powerLabels[seat.powerType] ?? seat.powerType}${seat.available ? '' : ' · ' + availabilityLabel(false, seat.unavailableReason)}`"
               />
             </el-select>
           </el-form-item>
@@ -339,7 +406,11 @@ onMounted(load);
                     ? 'danger'
                     : 'info'
               "
-              >{{ labels[row.status] }}</el-tag
+              >{{
+                labels[row.displayStatus ?? row.status] ??
+                row.displayStatus ??
+                row.status
+              }}</el-tag
             >
           </template>
         </el-table-column>
@@ -358,14 +429,23 @@ onMounted(load);
                 >再次预约</el-button
               >
               <el-button
-                v-if="row.status === 'CONFIRMED'"
+                v-if="
+                  row.status === 'CONFIRMED' &&
+                  session.user?.permissions.includes('resources:manage')
+                "
                 text
                 size="small"
                 :disabled="busy || codeLoading[row.id]"
                 :aria-expanded="!!codeVisible[row.id]"
                 :aria-controls="`check-in-code-${row.id}`"
                 @click="showCode(row)"
-                >{{ codeLoading[row.id] ? "读取中…" : codeVisible[row.id] ? "收起签到码" : "查看签到码" }}</el-button
+                >{{
+                  codeLoading[row.id]
+                    ? "读取中…"
+                    : codeVisible[row.id]
+                      ? "收起签到码"
+                      : "查看签到码"
+                }}</el-button
               >
               <el-button
                 v-if="canCancel(row)"

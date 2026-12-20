@@ -41,3 +41,13 @@ test('other failures remain failures without retry',()=>assert.deepEqual(run('ot
 
 test('test failure after switching mirror still blocks immediately',()=>assert.deepEqual(run('fallback-test'),{status:9,count:2}));
 test('compilation failure after switching mirror still blocks immediately',()=>assert.deepEqual(run('fallback-compile'),{status:8,count:2}));
+
+test('Docker build packages the selected module with the shared verified fallback path',()=>{
+ const docker=readFileSync(path.join(root,'infra/backend.Dockerfile'),'utf8');
+ assert.match(docker,/COPY backend\/ \.\/backend\//);
+ assert.match(docker,/COPY scripts\/ci-maven-verify\.sh \.\/scripts\/ci-maven-verify\.sh/);
+ assert.match(docker,/COPY \.github\/maven-central-fallback\.xml/);
+ assert.match(docker,/RUN --mount=type=cache,target=\/root\/\.m2 bash scripts\/ci-maven-verify\.sh/);
+ assert.match(docker,/cp backend\/\$\{MODULE\}\/target\/\$\{MODULE\}-0\.1\.0-SNAPSHOT\.jar \/app\.jar/);
+ assert.doesNotMatch(docker,/-DskipTests|-Dmaven\.test\.skip/);
+});

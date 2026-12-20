@@ -124,3 +124,7 @@
 ### 持续429后的镜像回退（2026-12-20）
 
 `ad5855a` 的 push CI（50626099648）完整通过，但 PR CI（50626104310）在三次重试中持续遭遇 Maven Central 429，因此原地址重试不足以解决该 runner 的限流。调整为第一次使用 Central，遇到429后用 `.github/maven-central-fallback.xml` 切换至 Google Cloud 文档列出的 Central 镜像；只镜像 central，依赖版本与校验设置不变。来源：https://docs.cloud.google.com/docs/buildpacks/java 。已确认失败的 Spring Boot 3.5.0 父POM在该镜像返回 HTTP 200。编译/测试错误仍立即失败，最多三次完整verify。8项重试回归通过，包括切换镜像后的编译/测试失败仍阻断；最终远端结果待实际执行确认。
+
+### Docker 构建内的限流（2026-12-20）
+
+03a1410 的两条CI均已通过宿主Maven、前端及回归，但push运行50630760697在Dockerfile内部独立执行 `mvn package` 时仍遭429。后端Docker构建改为复制backend/scripts/镜像配置并复用同一完整verify脚本，修正对应jar复制路径；不跳过测试。脚本的root始终包含backend目录，宿主与容器目录结构保持一致。本地脚本行为与Docker接线检查9项通过，镜像实际构建由新CI验证。

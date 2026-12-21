@@ -1,6 +1,10 @@
 # 交接与当前状态
 
-## 2026-10-31 提交 PR #7 后同步最新 main（当前）
+## CI/CD 已获授权提交，待组员评审和实机验收
+
+feat/ci-cd 基于 main 0231e77，新增自动测试发布、SWR 摘要清单、Ubuntu 22.04/24.04 初始化和生产回退。[本地验证与交接](CI_CD_HANDOFF.md)记录了 90 项后端测试、业务联调和备份恢复。未连接云端 ECS，也未合入 #8。先查看 PR 的 build 检查。合并前按[部署手册](DEPLOYMENT.md)配置 GitHub 环境、SWR 和 SSH 网络。首轮只验收 test。
+
+## 2026-10-31 提交 PR #7 后同步最新 main（历史）
 
 用户授权的 M1/M2 整合已提交为 76a8534 并推送功能分支，新建 [PR #7](https://github.com/CYWang04/campus-resource-platform/pull/7) 承接已合并的 #2。提交期间组员又合入 #3（M3），main 更新至 d99137e；随后将该版本无冲突合入当前功能分支，保留 #4 前端及 #3 M3 的全部有效变更。web/ 与 backend/m3/ 与该 main 逐字节一致，未额外修改这些实现。
 

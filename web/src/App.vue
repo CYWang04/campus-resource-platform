@@ -78,7 +78,7 @@ async function login() {
         <details class="demo-help">
           <summary>演示账号与使用说明</summary>
           <p>
-            账号：student / technician / manager<br />共同测试密码：CampusDemo2026!<br />为保护会话，刷新页面后需重新登录。
+            账号：student / technician / manager<br />测试密码请向管理员获取<br />为保护会话，刷新页面后需重新登录。
           </p>
         </details>
       </div>

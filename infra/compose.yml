@@ -11,7 +11,7 @@ services:
       - mysql-data:/var/lib/mysql
       - ./mysql/init.sh:/docker-entrypoint-initdb.d/01-init.sh:ro
     healthcheck:
-      test: [CMD-SHELL, 'MYSQL_PWD="$$MYSQL_ROOT_PASSWORD" mysql -uroot -e "SELECT 1"']
+      test: [CMD-SHELL, 'MYSQL_PWD="$$MYSQL_ROOT_PASSWORD" mysql -uroot --protocol=tcp -h127.0.0.1 -e "SELECT 1"']
       interval: 5s
       timeout: 5s
       retries: 40

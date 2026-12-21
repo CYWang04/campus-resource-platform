@@ -1,0 +1,92 @@
+name: Deploy one environment
+on:
+  workflow_call:
+    inputs:
+      target: {required: true, type: string}
+      operation: {required: true, type: string}
+      sha: {required: true, type: string}
+      run: {required: true, type: string}
+      attempt: {required: true, type: string}
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  rollout:
+    if: >-
+      github.ref == 'refs/heads/main' &&
+      ((inputs.target == 'test' && inputs.operation == 'deploy' && github.event_name == 'push') ||
+       (inputs.target == 'production' && github.event_name == 'workflow_dispatch'))
+    environment: ${{ inputs.target }}
+    concurrency:
+      group: campus-ecs-${{ inputs.target }}
+      cancel-in-progress: false
+    runs-on: ${{ vars.DEPLOY_RUNNER || 'ubuntu-24.04' }}
+    timeout-minutes: 50
+    env:
+      TARGET: ${{ inputs.target }}
+      OPERATION: ${{ inputs.operation }}
+      RELEASE_SHA: ${{ inputs.sha }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Prevent an older build overwriting the latest test deployment
+        if: inputs.target == 'test'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test "$RELEASE_SHA" = "$GITHUB_SHA"
+          test "$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)" = "$GITHUB_SHA"
+      - name: Require a separate human approval even if environment rules are missing
+        if: inputs.target == 'production'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/approvals" |
+            jq -e --arg actor "$GITHUB_ACTOR" --arg trigger "$GITHUB_TRIGGERING_ACTOR" '
+              any(.[]; .state == "approved" and .user.type == "User" and
+                  .user.login != $actor and .user.login != $trigger and
+                  any(.environments[]; .name == "production"))'
+      - uses: actions/download-artifact@v4
+        if: inputs.operation == 'deploy'
+        with:
+          name: ${{ inputs.target == 'test' && 'release' || 'accepted' }}-${{ inputs.attempt }}
+          run-id: ${{ inputs.run }}
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/manifest
+      - name: Use the tested revision's deployment files, never rebuild
+        if: inputs.operation == 'deploy'
+        run: |
+          [[ "$RELEASE_SHA" =~ ^[0-9a-f]{40}$ ]]
+          cp "$RUNNER_TEMP/manifest/release.json" .
+          git show "$RELEASE_SHA:infra/compose.deploy.yml" > infra/compose.deploy.yml
+          git show "$RELEASE_SHA:infra/mysql/init.sh" > infra/mysql/init.sh
+      - name: Install controller
+        run: |
+          python3 -m venv "$RUNNER_TEMP/ansible"
+          "$RUNNER_TEMP/ansible/bin/pip" install ansible-core==2.18.20
+          echo "$RUNNER_TEMP/ansible/bin" >> "$GITHUB_PATH"
+      - name: Bootstrap and deploy
+        run: python3 scripts/cd/connect.py
+        env:
+          SWR_REGISTRY: ${{ vars.SWR_REGISTRY }}
+          SWR_NAMESPACE: ${{ vars.SWR_NAMESPACE }}
+          SWR_PULL_USER: ${{ secrets.SWR_PULL_USER }}
+          SWR_PULL_PASSWORD: ${{ secrets.SWR_PULL_PASSWORD }}
+          ECS_HOST: ${{ secrets.ECS_HOST }}
+          ECS_USER: ${{ secrets.ECS_USER }}
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          SSH_KNOWN_HOSTS: ${{ secrets.SSH_KNOWN_HOSTS }}
+          MYSQL_ROOT_PASSWORD: ${{ secrets.MYSQL_ROOT_PASSWORD }}
+          M1_DB_PASSWORD: ${{ secrets.M1_DB_PASSWORD }}
+          M2_DB_PASSWORD: ${{ secrets.M2_DB_PASSWORD }}
+          M3_DB_PASSWORD: ${{ secrets.M3_DB_PASSWORD }}
+          SERVICE_KEY: ${{ secrets.SERVICE_KEY }}
+          DEMO_PASSWORD: ${{ secrets.DEMO_PASSWORD }}
+          WEB_PORT: ${{ vars.WEB_PORT }}
+          WEB_BIND: ${{ vars.WEB_BIND }}
+          M2_MIGRATION_LINEAGE: ${{ vars.M2_MIGRATION_LINEAGE }}
+      - run: echo "$TARGET · $OPERATION · $RELEASE_SHA" >> "$GITHUB_STEP_SUMMARY"

@@ -1,0 +1,94 @@
+---
+- name: Prepare and deploy campus
+  hosts: ecs
+  become: true
+  gather_facts: false
+  vars:
+    target: "{{ lookup('env', 'TARGET') }}"
+    base: "/opt/campus/{{ target }}"
+    stage: "{{ base }}/staging-{{ lookup('env', 'GITHUB_RUN_ID') }}-{{ lookup('env', 'GITHUB_RUN_ATTEMPT') }}"
+  tasks:
+    - name: Install Python if the base image is minimal
+      ansible.builtin.raw: |
+        set -e
+        if ! command -v python3 >/dev/null || ! python3 -c 'import apt' 2>/dev/null; then
+          apt-get update
+          DEBIAN_FRONTEND=noninteractive apt-get install -y python3 python3-apt
+          echo BOOTSTRAPPED
+        fi
+      register: bootstrap
+      changed_when: "'BOOTSTRAPPED' in bootstrap.stdout"
+    - name: Identify OS
+      ansible.builtin.setup:
+        gather_subset: [min]
+    - name: Check supported host
+      ansible.builtin.assert:
+        that:
+          - target in ['test', 'production']
+          - ansible_distribution == 'Ubuntu'
+          - ansible_distribution_version in ['22.04', '24.04']
+          - ansible_architecture == 'x86_64'
+    - name: Install Ubuntu packaged Docker engine and Compose v2
+      ansible.builtin.apt:
+        name: [docker.io, docker-compose-v2, ca-certificates, curl, gzip]
+        state: present
+        update_cache: true
+        cache_valid_time: 3600
+        lock_timeout: 240
+    - name: Start Docker at boot
+      ansible.builtin.systemd_service:
+        name: docker
+        enabled: true
+        state: started
+    - name: Verify Compose supports health waits
+      ansible.builtin.command: docker compose up --help
+      register: compose_help
+      changed_when: false
+      failed_when: compose_help.rc != 0 or '--wait-timeout' not in compose_help.stdout
+    - name: Create protected data directories
+      ansible.builtin.file:
+        path: "{{ item }}"
+        state: directory
+        mode: '0700'
+      loop:
+        - "{{ base }}"
+        - "{{ base }}/backups"
+        - "{{ base }}/releases"
+        - "{{ stage }}"
+    - name: Stage this run without touching the running release
+      block:
+        - name: Copy reviewed deploy tools
+          ansible.builtin.copy:
+            src: "../../scripts/cd/{{ item }}"
+            dest: "{{ stage }}/{{ item }}"
+            mode: '0600'
+          loop: [deploy.py, manifest.py, probe.py]
+        - name: Transfer only versioned application inputs
+          ansible.builtin.copy:
+            src: "{{ item }}"
+            dest: "{{ stage }}/"
+            mode: '0644'
+          loop:
+            - "../../release.json"
+            - "../compose.deploy.yml"
+            - "../mysql/init.sh"
+          when: lookup('env', 'OPERATION') == 'deploy'
+        - name: Install ephemeral input file
+          ansible.builtin.copy:
+            src: "{{ lookup('env', 'INPUT_FILE') }}"
+            dest: "{{ stage }}/input.json"
+            mode: '0600'
+          no_log: true
+        - name: Run locked deployment with backup and service checks
+          ansible.builtin.command:
+            argv: [python3, "{{ stage }}/deploy.py"]
+          register: result
+          changed_when: true
+        - name: Show version evidence
+          ansible.builtin.debug:
+            var: result.stdout_lines
+      always:
+        - name: Delete staged credentials and transient files
+          ansible.builtin.file:
+            path: "{{ stage }}"
+            state: absent

@@ -1,9 +1,11 @@
 # 交接与当前状态
 
 
-## CI/CD 已获授权提交，待组员评审和实机验收
+## 2026-12-22 首次测试部署
 
-feat/ci-cd 基于 main 0231e77，新增自动测试发布、SWR 摘要清单、Ubuntu 22.04/24.04 初始化和生产回退。[本地验证与交接](CI_CD_HANDOFF.md)记录了 90 项后端测试、业务联调和备份恢复。ECS 访问 Docker Hub 超时，六镜像改走 SWR，已通过本地临时仓库核验。#8 已合入 main，当前任务分支需人工处理文档冲突后同步。未连接 ECS。先查看 PR 的 build 检查。合并前按[部署手册](DEPLOYMENT.md)配置 GitHub 环境、SWR 和 SSH 网络。首轮只验收 test。
+#10 已合入 main。[首次运行](https://github.com/CYWang04/campus-resource-platform/actions/runs/51074340820)的 build 和 publish 成功。111 项后端测试、13 项部署测试及公共层回归通过，六个 SWR 标签均回读匹配。test 在 SSH 前停止，ECS 未初始化，未生成 tested 标签。没有发布生产。
+
+可复用工作流调用方漏传部署 Secrets，12 个输入均为空。修复分支 `fix/deploy-environment-secrets` 在调用处按名映射，接收端声明必填，连接前仅列出缺项名称。工作区 14 项测试、actionlint、两个调用方名称对照与两套 Compose 渲染通过。独立副本删掉 ECS_HOST 后 actionlint 如期报错。需用修复后的 main 运行验证 GitHub 的实际注入、SWR 拉取、空机初始化与服务版本。见[部署手册](DEPLOYMENT.md)。
 
 ## 2026-12-13 D 公共层后端（M1 分支，待跨组评审）
 

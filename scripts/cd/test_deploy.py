@@ -19,6 +19,21 @@ def fixture(sha):
         for app in manifest.APPS}, "schema": manifest.migrations()}
 
 
+class DeploymentInputsTest(unittest.TestCase):
+    def test_missing_inputs_report_names_only_before_ssh(self):
+        with patch.dict(os.environ, {}, clear=True), patch.object(connect.subprocess, "run") as run:
+            with self.assertRaisesRegex(ValueError, "Missing deployment secrets: .*ECS_HOST"):
+                connect.main()
+            os.environ.update(dict.fromkeys(connect.DEPLOY_SECRETS, "private-fixture"))
+            os.environ["SSH_PRIVATE_KEY"] = "  "
+            with self.assertRaises(ValueError) as err:
+                connect.main()
+            self.assertEqual(str(err.exception), "Missing deployment secrets: SSH_PRIVATE_KEY")
+            run.assert_not_called()
+            os.environ["SSH_PRIVATE_KEY"] = "private-fixture"
+            connect.check_secrets()
+
+
 class ReleaseTest(unittest.TestCase):
     def setUp(self):
         tmp = tempfile.TemporaryDirectory()

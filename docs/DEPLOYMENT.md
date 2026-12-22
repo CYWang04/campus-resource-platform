@@ -89,6 +89,8 @@ ssh -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$known" -o IdentitiesOnl
 
 运行版本可在网页根路径 /build-sha.txt、已登录的 /api/v1/system/m1/version 等接口的 buildSha 字段，以及 ECS 上 /opt/campus/test/current.json 查看。保留原 version 字段。探针会经 Nginx 登录、查询三个服务实际版本再退出。未使用发布打包脚本的本地开发版本显示 local。
 
+若出现 `Missing deployment secrets`，只核对缺项名称和所在环境。两个调用方必须显式传递部署密钥，部署作业再从对应环境取值。不要把凭据挪到仓库变量中。修复工作流代码后需用新提交发起运行，重跑旧 SHA 仍使用原工作流。详见 [GitHub 可复用工作流文档](https://docs.github.com/en/actions/how-tos/reuse-automations/reuse-workflows#using-inputs-and-secrets-in-a-reusable-workflow)。
+
 ## 4. 生产和回退
 
 1. 完成测试验收，保存 main 运行的完整 SHA 和 Actions URL 中 runs/ 后的数字 ID。整理本次 PR、变更说明、迁移影响和回退目标。

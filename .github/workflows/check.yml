@@ -119,6 +119,19 @@ jobs:
       contents: read
       actions: read
     uses: ./.github/workflows/deploy.yml
+    secrets:
+      SWR_PULL_USER: ${{ secrets.SWR_PULL_USER }}
+      SWR_PULL_PASSWORD: ${{ secrets.SWR_PULL_PASSWORD }}
+      ECS_HOST: ${{ secrets.ECS_HOST }}
+      ECS_USER: ${{ secrets.ECS_USER }}
+      SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+      SSH_KNOWN_HOSTS: ${{ secrets.SSH_KNOWN_HOSTS }}
+      MYSQL_ROOT_PASSWORD: ${{ secrets.MYSQL_ROOT_PASSWORD }}
+      M1_DB_PASSWORD: ${{ secrets.M1_DB_PASSWORD }}
+      M2_DB_PASSWORD: ${{ secrets.M2_DB_PASSWORD }}
+      M3_DB_PASSWORD: ${{ secrets.M3_DB_PASSWORD }}
+      SERVICE_KEY: ${{ secrets.SERVICE_KEY }}
+      DEMO_PASSWORD: ${{ secrets.DEMO_PASSWORD }}
     with:
       target: test
       operation: deploy

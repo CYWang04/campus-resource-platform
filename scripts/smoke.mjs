@@ -52,6 +52,7 @@ try {
 for (const service of ['m1', 'm2', 'm3']) {
   const version = await request('/system/' + service + '/version', student);
   assert.equal(version.service, service); assert.equal(version.version, '0.1.0-SNAPSHOT'); checks += 2;
+  if (process.env.BUILD_SHA) assert.equal(version.buildSha, process.env.BUILD_SHA);
 }
 const room = (await request('/rooms', student)).items.find(item => item.id === '10000000-0000-0000-0000-000000000001');
 assert.ok(room); const roomId = room.id;

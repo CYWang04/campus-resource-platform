@@ -20,6 +20,7 @@ public class SystemController {
       @RequestHeader(value = "Authorization", required = false) String auth) {
     identity.require(auth, null);
     if (!service.equals(name)) throw Api.fail(404, "SERVICE_NOT_FOUND", "服务不存在");
-    return Api.ok(Map.of("service", name, "version", "0.1.0-SNAPSHOT"));
+    return Api.ok(Map.of("service", name, "version", "0.1.0-SNAPSHOT",
+        "buildSha", System.getenv().getOrDefault("BUILD_SHA", "local")));
   }
 }

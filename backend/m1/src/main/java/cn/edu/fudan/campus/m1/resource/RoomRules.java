@@ -1,4 +1,4 @@
-package cn.edu.fudan.campus.m1;
+package cn.edu.fudan.campus.m1.resource;
 
 import cn.edu.fudan.campus.common.*;
 import java.sql.Time;
@@ -6,7 +6,7 @@ import java.time.*;
 import java.util.*;
 
 final class RoomRules {
-  static final ZoneId ZONE = ZoneId.of("Asia/Shanghai");
+  static final ZoneId ZONE = BookingPolicy.ZONE;
   private RoomRules() {}
 
   static void access(Map<String,Object> room, Identity.Actor actor) {

@@ -1,4 +1,4 @@
-package cn.edu.fudan.campus.m1;
+package cn.edu.fudan.campus.m1.resource;
 
 import static org.junit.jupiter.api.Assertions.*;
 import cn.edu.fudan.campus.common.*;

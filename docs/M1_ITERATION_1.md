@@ -35,7 +35,7 @@
 | 范围 | 代码与行为 |
 | --- | --- |
 | 时间与幂等 | [时间夹具](../scripts/test-slots.mjs) 固定生成上海次日 08:00，所有偏移保持开放；创建重放先于时间验证，资源重放先于新版本检查；签到半开窗口及整点纳秒校验 |
-| 策略与可用性 | [ReservationPolicy](../backend/m1/src/main/java/cn/edu/fudan/campus/m1/ReservationPolicy.java)、[RoomRules](../backend/m1/src/main/java/cn/edu/fudan/campus/m1/RoomRules.java)：默认 4 小时/7 天、版本化更新、院系/开放/启用共用规则 |
+| 策略与可用性 | [ReservationPolicy](../backend/m1/src/main/java/cn/edu/fudan/campus/m1/ReservationPolicy.java)、[RoomRules](../backend/m1/src/main/java/cn/edu/fudan/campus/m1/resource/RoomRules.java)：默认 4 小时/7 天、版本化更新、院系/开放/启用共用规则 |
 | 资源保护 | [Resources](../backend/m1/src/main/java/cn/edu/fudan/campus/m1/Resources.java)：同室事务锁、READ COMMITTED、有效预约/整室占用变更保护、空院系 NULL、座位教室不可移动 |
 | 维修取消 | M1 同事务取消个人/整室占用和落库事件；[回调 Worker](../backend/m1/src/main/java/cn/edu/fudan/campus/m1/ResourceCancellationWorker.java) 持久化重试；M2 去重、终态保护和通知任务 |
 | 提醒与审计 | 投递超时、恢复时跳过已失效提醒；M1 资源/预约/签到/违约审计及取消同步任务查询；日志不含密钥 |

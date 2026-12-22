@@ -96,6 +96,20 @@ class ReleaseTest(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "invalid " + service):
                 manifest.validate(release, "swr.example", "course")
 
+    def test_missing_pulled_image_leaves_active_services_untouched(self):
+        self.apply(self.a)
+        self.calls.clear()
+        def missing(*args, **kwargs):
+            if args[:3] == ("docker", "image", "inspect") and "campus-mailpit@" in args[3]:
+                raise subprocess.CalledProcessError(1, args)
+            return self.run_command(*args, **kwargs)
+        with patch.object(deploy, "run", missing), self.assertRaises(subprocess.CalledProcessError):
+            self.apply(self.b)
+        self.assertEqual(json.loads(self.state.read_text())["sha"], self.a)
+        self.assertTrue(any("pull" in call for call in self.calls))
+        self.assertFalse(any("stop" in call or "up" in call for call in self.calls))
+        self.assertFalse((self.base / "needs-inspection").exists())
+
     def test_failed_probe_restores_known_good(self):
         self.apply(self.a)
         self.fail = self.b

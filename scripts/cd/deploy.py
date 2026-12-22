@@ -115,7 +115,11 @@ def deploy(stage, cfg):
     dc("config", "-q")
     run("docker", "login", cfg["registry"], "-u", cfg["username"], "--password-stdin",
         input=cfg["password"], text=True)
-    dc("pull")
+    dc("pull", "--policy", "always")
+    for service, image in new["images"].items():
+        run("docker", "image", "inspect", image, "--format", "{{.Id}}",
+            stdout=subprocess.DEVNULL)
+        print(f"Verified ECS pull {service} {image.split('@')[1]}", flush=True)
     require(shutil.disk_usage(base).free > 1024**3, "less than 1 GiB free after pull")
     prev = compose_for(previous) if current else None
     changing = False

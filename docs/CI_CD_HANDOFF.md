@@ -32,7 +32,7 @@ git diff --stat origin/main...HEAD
 
 ## 12 月 22 日补充验证
 
-针对 ECS 连接 Docker Hub 超时，部署清单改为六个 SWR 摘要。12 项单测、actionlint、两套 Compose 渲染通过。使用六个临时容器验证取镜像 ID 的流程，停掉一项后能拦截。用已有本地应用镜像和精简版 MySQL 跑过六镜像导出、加载和临时 Registry 推送，逐项确认清单摘要对应的配置 ID 与本地一致。未访问真实 SWR 或 ECS。
+针对 ECS 连接 Docker Hub 超时，部署清单改为六个 SWR 摘要。13 项单测、actionlint、两套 Compose 渲染通过。使用六个临时容器验证取镜像 ID 的流程，停掉一项后能拦截。用已有本地应用镜像和精简版 MySQL 跑过六镜像导出、加载和临时 Registry 推送，逐项确认清单摘要对应的配置 ID 与本地一致。临时仓库另用 Skopeo 按 Docker Schema 2 逐项推送并回读标签，六项均匹配。单测模拟 Mailpit 摘要在本机缺失，验证旧服务未被停止。未访问真实 SWR 或 ECS。
 
 #8 已合并。保留 M2 评审中的旧 M1 路径历史回执问题，需在不重放时也显示 CANCELLATION_RECEIVED，重放后按事件去重并保留首次接收时间。首次演示使用全新测试库。同步 main 时三份文档冲突由人处理，保留双方记录。
 

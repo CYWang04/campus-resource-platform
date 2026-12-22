@@ -21,8 +21,8 @@ ssh -N -L 18080:127.0.0.1:18080 用户名@服务器地址
 路径格式为 `swr.cn-east-3.myhuaweicloud.com/campus-platform/<镜像名>:<Git SHA>`。镜像名依次为 `campus-m1`、`campus-m2`、`campus-m3`、`campus-web`、`campus-mysql`、`campus-mailpit`。标签使用 main 本次提交的完整 40 位 SHA。工作流从仓库变量读取域名和组织，保留跨区域迁移能力。
 
 1. 配好下文的 swr 与 test 环境，分支检查和评审通过后再合并。仅配置凭据或推送 PR 不会触发发布。
-2. main 的 build 成功后，publish 推送六个镜像。检查 SWR「我的镜像」中的六个同名仓库、私有属性及相同 SHA 标签，与本次运行 release 制品内的 release.json 逐项对照。某一项推送失败时 SWR 可能保留部分镜像，test 不会启动。
-3. test 依赖 publish 成功，Ansible 初始化测试机后，用只读账号按清单拉取六个摘要。检查拉取成功、四个应用版本一致，再核对 record 生成的 tested 标签。首次验收保留同一次运行的链接。两步间无人工审批。
+2. main 的 build 成功后，publish 通过 Skopeo 按基础版兼容的 Docker Schema 2 格式推送六个镜像，逐个从远端回读 SHA 标签，比较清单摘要和 CI 镜像配置 ID。日志应出现六条 `Verified registry tag`，任何一项不符均阻断 test。检查 SWR「我的镜像」中的六个同名仓库、私有属性及相同 SHA 标签，与本次运行 release 制品内的 release.json 逐项对照。某一项推送失败时 SWR 可能保留部分镜像，test 不会启动。
+3. test 依赖 publish 成功，Ansible 初始化测试机后，用只读账号按清单强制拉取六个摘要并逐一检查本机镜像，全部成功后才进入停写和备份。成功运行的 Ansible 输出应有六条 `Verified ECS pull`。检查拉取成功、四个应用版本一致，再核对 record 生成的 tested 标签。首次验收保留同一次运行的链接。两步间无人工审批。
 
 ### 空机网络预检
 

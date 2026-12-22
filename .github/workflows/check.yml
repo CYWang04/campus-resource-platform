@@ -90,6 +90,13 @@ jobs:
           name: images-${{ needs.build.outputs.image_attempt }}
           path: ${{ runner.temp }}/images
       - run: docker load -i "$RUNNER_TEMP/images/apps.tar.gz"
+      - name: Prepare Docker schema 2 publisher for SWR Basic
+        run: |
+          if ! command -v skopeo >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y skopeo
+          fi
+          skopeo --version
       - run: bash scripts/cd/publish.sh
         env:
           BUILD_SHA: ${{ github.sha }}

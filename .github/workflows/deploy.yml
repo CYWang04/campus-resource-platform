@@ -1,6 +1,19 @@
 name: Deploy one environment
 on:
   workflow_call:
+    secrets:
+      SWR_PULL_USER: {required: true}
+      SWR_PULL_PASSWORD: {required: true}
+      ECS_HOST: {required: true}
+      ECS_USER: {required: true}
+      SSH_PRIVATE_KEY: {required: true}
+      SSH_KNOWN_HOSTS: {required: true}
+      MYSQL_ROOT_PASSWORD: {required: true}
+      M1_DB_PASSWORD: {required: true}
+      M2_DB_PASSWORD: {required: true}
+      M3_DB_PASSWORD: {required: true}
+      SERVICE_KEY: {required: true}
+      DEMO_PASSWORD: {required: true}
     inputs:
       target: {required: true, type: string}
       operation: {required: true, type: string}

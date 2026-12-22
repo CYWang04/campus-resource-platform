@@ -45,7 +45,20 @@ def config():
                 sha=sha, username=env["SWR_PULL_USER"], password=env["SWR_PULL_PASSWORD"])
 
 
+DEPLOY_SECRETS = (
+    "SWR_PULL_USER", "SWR_PULL_PASSWORD", "ECS_HOST", "ECS_USER",
+    "SSH_PRIVATE_KEY", "SSH_KNOWN_HOSTS", "MYSQL_ROOT_PASSWORD",
+    "M1_DB_PASSWORD", "M2_DB_PASSWORD", "M3_DB_PASSWORD", "SERVICE_KEY", "DEMO_PASSWORD",
+)
+
+
+def check_secrets():
+    missing = [key for key in DEPLOY_SECRETS if not env.get(key, "").strip()]
+    require(not missing, "Missing deployment secrets: " + ", ".join(missing))
+
+
 def main():
+    check_secrets()
     os.umask(0o077)
     host, user = env["ECS_HOST"], env["ECS_USER"]
     require(re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9.-]*", host), "bad ECS host")

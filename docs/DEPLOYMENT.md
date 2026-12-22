@@ -7,12 +7,35 @@
 1. 在华为云控制台确认 ECS 是 x86_64，系统盘建议 80 GB，单套建议 4 核 8 GB。准备允许密钥登录、有免密 sudo 权限的部署账号。默认 SSH 端口 22。空白机无需安装 JDK、Node、MySQL、Docker、Ansible 或 Codex。
 2. 确认 Ubuntu 已启用 updates 和 universe，能访问软件源。Ansible 自动检查系统、安装 Python、docker.io、docker-compose-v2，设置 Docker 开机启动，创建环境目录。每次发布都会检查，首次部署由同一流水线完成。若机器已有其他 Docker 发行包或业务，先评估兼容性，选干净机器演示。
 3. 先确定部署运行器到 ECS 的网络路径。默认 GitHub 托管 ubuntu-24.04。建议使用有固定出口的受信任运行器，或能访问 ECS 内网的隔离运行器，在仓库变量 DEPLOY_RUNNER 填对应标签。仅允许部署出口和管理员的受信任地址访问 SSH。普通托管运行器公网出口会变，单独放行自己的电脑无法让它连接。公开仓库不要把处理外部 PR 的机器接入内网，部署运行器须隔离、限制到受信任的 main 工作流并尽量一次性使用。构建始终用 GitHub 托管机。
-4. 同区域开通 SWR，创建私有组织和 campus-m1、campus-m2、campus-m3、campus-web 四个仓库。准备仅可推送本项目的身份和独立的只读身份。确认发布运行器能推、ECS 能拉。ECS 还要能拉取固定摘要的 MySQL 8.4.11 和 Mailpit v1.27.4。若地区网络限制 Docker Hub，先将这两个基础镜像同步到 SWR 并评审更新部署 Compose 中的地址与摘要。
+4. 华为云 SWR 基础版选择华东-上海一（cn-east-3）。创建组织后，由 GitHub Actions 首次推送六个镜像。组织 `campus-platform` 初始显示 0 个镜像正常，无需手动预建仓库。确认 GitHub 发布运行器能通过公网推送，ECS 使用相同域名和独立只读身份拉取。MySQL 8.4.11 和 Mailpit v1.27.4 在 GitHub 侧按固定摘要拉取并随应用一起测试，ECS 无需访问 Docker Hub。
 5. 默认 Web 只绑定回环。测试端口 18080，生产端口 28080。访问测试站可从自己电脑执行下行，再打开 http://localhost:18080 。生产同理使用 28080。需要多人访问时，优先使用受限内网入口或在云侧接入 HTTPS 负载均衡，按需将 WEB_BIND 改为 0.0.0.0，安全组仅放行负载均衡或受信任来源。不要直接公网暴露数据库、Mailpit、内部 API、管理员演示账号。当前项目使用共享演示凭据和邮件捕获，适合课程联调。
 
 ```bash
 ssh -N -L 18080:127.0.0.1:18080 用户名@服务器地址
 ```
+
+### 上海一首次推送
+
+在 SWR 控制台选择「组织管理 → campus-platform → 详情 → 用户 → 添加授权」。为 GitHub 发布身份授予组织级「编辑」（上传、读取），为 ECS 拉取身份单独授予「读取」。推送账号使用支持编程访问的 IAM 用户。已有组织无需授予管理、删除或 IAM 管理员权限。若 IAM 存在显式拒绝，先核对策略。两个账号分别使用 SWR 登录指令里的 Docker 用户名与密码，保存到对应环境。临时凭据会过期，演示前确认有效期。参考华为云[组织授权](https://support.huaweicloud.com/usermanual-swr/swr_01_0015.html)和[推送镜像](https://support.huaweicloud.com/usermanual-swr/swr_01_0011.html)。
+
+路径格式为 `swr.cn-east-3.myhuaweicloud.com/campus-platform/<镜像名>:<Git SHA>`。镜像名依次为 `campus-m1`、`campus-m2`、`campus-m3`、`campus-web`、`campus-mysql`、`campus-mailpit`。标签使用 main 本次提交的完整 40 位 SHA。工作流从仓库变量读取域名和组织，保留跨区域迁移能力。
+
+1. 配好下文的 swr 与 test 环境，分支检查和评审通过后再合并。仅配置凭据或推送 PR 不会触发发布。
+2. main 的 build 成功后，publish 推送六个镜像。检查 SWR「我的镜像」中的六个同名仓库、私有属性及相同 SHA 标签，与本次运行 release 制品内的 release.json 逐项对照。某一项推送失败时 SWR 可能保留部分镜像，test 不会启动。
+3. test 依赖 publish 成功，Ansible 初始化测试机后，用只读账号按清单拉取六个摘要。检查拉取成功、四个应用版本一致，再核对 record 生成的 tested 标签。首次验收保留同一次运行的链接。两步间无人工审批。
+
+### 空机网络预检
+
+下方使用上海一的 SWR 地址。用系统实际配置的软件源检查安装候选版本，避免仅凭某个网站首页的返回码判断。下列命令只刷新包索引，不安装运行环境。
+
+```bash
+SWR_REGISTRY=swr.cn-east-3.myhuaweicloud.com
+curl -sS --max-time 15 -o /dev/null -w 'SWR HTTP %{http_code}\n' "https://$SWR_REGISTRY/v2/"
+sudo apt-get -o APT::Update::Error-Mode=any update
+apt-cache policy docker.io docker-compose-v2
+```
+
+SWR 返回 200 或 401 表示已接通镜像服务，拉取权限仍要实测。检查 apt 更新无失败，两个软件包都有候选版本。不要把含密码的 docker login 指令贴进群或 PR。ECS 能连 SWR 和 GitHub 能连 ECS 是两项独立检查。
 
 ### 首次部署前核对 SSH
 
@@ -38,8 +61,8 @@ ssh -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$known" -o IdentitiesOnl
 
 | 位置 | 名称 | 怎么填 |
 |---|---|---|
-| 仓库 Variables | SWR_REGISTRY | 从 SWR 登录指令复制主机名，不含协议、组织、末尾斜杠 |
-| 仓库 Variables | SWR_NAMESPACE | SWR 组织名，使用小写 |
+| 仓库 Variables | SWR_REGISTRY | `swr.cn-east-3.myhuaweicloud.com`，不含协议和路径 |
+| 仓库 Variables | SWR_NAMESPACE | `campus-platform` |
 | 仓库 Variables | DEPLOY_RUNNER | 可选，默认 ubuntu-24.04。自定义 Linux 运行器需有 Python 3.11+、venv、Git、ssh、gh、jq |
 | swr Secrets | SWR_PUSH_USER、SWR_PUSH_PASSWORD | SWR 的 Docker 登录用户名和有效密码，关注有效期 |
 | test 和 production 各自的 Secrets | ECS_HOST、ECS_USER | IP 或主机名、登录用户名。单机时主机相同 |
@@ -58,8 +81,8 @@ ssh -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$known" -o IdentitiesOnl
 ## 3. 提交到测试上线
 
 - 分支 push、PR 都触发 [Foundation checks](../.github/workflows/check.yml)。Maven verify、时间测试、前端构建、部署单测、Ansible 语法、打包、全栈启动、版本探针、冒烟、公共层、M1 和故障恢复依次执行。任一失败阻断发布。故障脚本会写测试数据并停服务，只允许在隔离环境串行运行。
-- [公共层入口](../scripts/cd/common.sh) 每次都跑登录、权限、资源、通知、撤销会话回归。#8 合入后额外运行其 common-regression.mjs。检测到对应公共层实现或交接文件却缺脚本时失败。CI 不从未审核的 PR 下载执行脚本。
-- 只有 main 的 push 能导出已测的四个镜像。独立发布作业加载同一份归档，按完整提交 SHA 打标签，向 SWR 推送。release.json 保存四个不可变摘要、提交 SHA 和各服务迁移文件哈希。部署端按摘要拉取。无须在 ECS 编译。
+- [公共层入口](../scripts/cd/common.sh) 每次都跑登录、权限、资源、通知、撤销会话回归。同步已合并的 #8 后额外运行 common-regression.mjs。检测到对应公共层实现或交接文件却缺脚本时失败。CI 不从未审核的 PR 下载执行脚本。
+- CI 从六个运行中的容器取回实际镜像 ID。只有 main 的 push 会导出这六个镜像。独立发布作业加载同一份归档，按完整提交 SHA 打标签，向 SWR 推送。release.json 保存六个不可变摘要、提交 SHA 和各服务迁移文件哈希。部署端按摘要拉取。无须在 ECS 编译。
 - [部署工作流](../.github/workflows/deploy.yml) 通过 Ansible 初始化并部署全组模块。test 在进入部署时再对照 main，阻止后完成的旧构建覆盖新版本。GitHub 每个环境串行，ECS 另有文件锁。后到任务不能中断迁移。单机使用 campus-test、campus-production 两个 Compose 项目和不同数据卷、端口、目录。操作系统及 Docker 守护进程仍共享。
 - 检查 Actions 中 build、publish、test、record 四阶段，确认日志包含 Verified web/m1/m2/m3 和 tested-完整SHA 标签。点击本次运行下载 accepted-运行尝试编号 中的 release.json。镜像归档保留 2 天，清单申请保留 90 天，受仓库策略限制。请长期保留已验收的清单、发布说明和对应 SWR 摘要，不要清理需要回退的镜像。
 - 重试优先选 Re-run failed jobs，避免对同一提交重新构建不同镜像。相同 SHA 对应不同摘要会被拒绝。归档已过期或需要重新构建时，修复原因后走新的提交与评审流程。

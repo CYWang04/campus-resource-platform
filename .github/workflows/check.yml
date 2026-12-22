@@ -52,16 +52,18 @@ jobs:
           docker compose --env-file .env -f infra/compose.yml restart m2 m1 m3 web
           docker compose --env-file .env -f infra/compose.yml up --no-build -d --wait
           python3 scripts/cd/probe.py "$BUILD_SHA"
+      - name: Capture the image IDs of the six running services
+        run: bash scripts/cd/capture.sh
       - if: failure()
         run: docker compose --env-file .env -f infra/compose.yml ps -a
       - if: always()
         run: docker compose --env-file .env -f infra/compose.yml down
-      - name: Export only the four tested images
+      - name: Export all six tested images
         id: archive
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         shell: bash
         run: |
-          docker save campus-resource-{m1,m2,m3,web}:latest | gzip -1 > "$RUNNER_TEMP/apps.tar.gz"
+          docker save campus-resource-{m1,m2,m3,web,mysql,mailpit}:latest | gzip -1 > "$RUNNER_TEMP/apps.tar.gz"
           echo "attempt=$GITHUB_RUN_ATTEMPT" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@v4
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'

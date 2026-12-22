@@ -1,7 +1,7 @@
 services:
   mysql:
     restart: unless-stopped
-    image: mysql:8.4.11@sha256:0f51e63e537a1f176423fa03ef559aabe6fa4372a53160a44bc7e75da7d15364
+    image: ${MYSQL_IMAGE:?image digest required}
     environment:
       MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?set MYSQL_ROOT_PASSWORD}
       M1_DB_PASSWORD: ${M1_DB_PASSWORD:?set M1_DB_PASSWORD}
@@ -17,7 +17,7 @@ services:
       retries: 40
   mailpit:
     restart: unless-stopped
-    image: axllent/mailpit:v1.27.4@sha256:df6c2541907e1be6fac21f509927cf6ed771617a1f4b361ef66d97bd05593d2d
+    image: ${MAILPIT_IMAGE:?image digest required}
   m2:
     restart: unless-stopped
     image: ${M2_IMAGE:?image digest required}

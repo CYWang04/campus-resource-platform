@@ -86,6 +86,16 @@ class ReleaseTest(unittest.TestCase):
             with self.assertRaises(ValueError):
                 manifest.validate(item, "swr.example", "course")
 
+    def test_require_both_infrastructure_images_from_swr(self):
+        for service in ("mysql", "mailpit"):
+            release = fixture(self.a)
+            del release["images"][service]
+            with self.assertRaisesRegex(ValueError, "incomplete release"):
+                manifest.validate(release, "swr.example", "course")
+            release["images"][service] = f"docker.io/library/{service}@sha256:" + "a" * 64
+            with self.assertRaisesRegex(ValueError, "invalid " + service):
+                manifest.validate(release, "swr.example", "course")
+
     def test_failed_probe_restores_known_good(self):
         self.apply(self.a)
         self.fail = self.b

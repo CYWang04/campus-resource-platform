@@ -7,7 +7,7 @@ DOCKER_CONFIG=$(mktemp -d)
 trap 'rm -rf "$DOCKER_CONFIG"' EXIT
 printf '%s' "$SWR_PUSH_PASSWORD" | docker login "$SWR_REGISTRY" -u "$SWR_PUSH_USER" --password-stdin
 images=()
-for app in m1 m2 m3 web; do
+for app in m1 m2 m3 web mysql mailpit; do
   repo="$SWR_REGISTRY/$SWR_NAMESPACE/campus-$app"
   tag="$repo:$BUILD_SHA"
   docker tag "campus-resource-$app" "$tag"

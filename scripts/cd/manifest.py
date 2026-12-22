@@ -5,7 +5,8 @@ import re
 import sys
 from pathlib import Path
 
-APPS = ("m1", "m2", "m3", "web")
+BACKENDS = ("m1", "m2", "m3")
+APPS = (*BACKENDS, "web", "mysql", "mailpit")
 SHA = r"[0-9a-f]{40}"
 DIGEST = r"[0-9a-f]{64}"
 
@@ -17,7 +18,7 @@ def require(condition, why):
 
 def migrations():
     files = {}
-    for app in APPS[:3]:
+    for app in BACKENDS:
         for path in Path("backend", app, "src/main").rglob("V*__*"):
             if "/db/migration/" in str(path) and path.suffix in {".sql", ".java"}:
                 files[str(path)] = hashlib.sha256(path.read_bytes()).hexdigest()
@@ -34,7 +35,7 @@ def validate(m, registry, namespace):
         image = m["images"][app]
         require(image.startswith(prefix) and re.fullmatch(DIGEST, image[len(prefix):]),
                 f"invalid {app} digest or repository")
-    for app in APPS[:3]:
+    for app in BACKENDS:
         require(any(p.startswith(f"backend/{app}/") for p in m["schema"]), "missing migrations")
     require(all(re.fullmatch(DIGEST, v) for v in m["schema"].values()), "bad schema hash")
 

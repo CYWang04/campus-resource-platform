@@ -12,6 +12,8 @@ import java.util.UUID;
 import javax.sql.DataSource;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -91,6 +93,90 @@ class OrdersDatabaseTest {
   }
   Map<String,Object> row(String id) { return db.queryForMap("SELECT * FROM work_orders WHERE id=?", id); }
   int count(String table) { return db.queryForObject("SELECT COUNT(*) FROM " + table, Integer.class); }
+
+  @ParameterizedTest
+  @ValueSource(strings = {"302", "401", "403", "408", "429", "503", "empty", "wrongId", "wrongRoom", "invalid", "missingState"})
+  void retriesTheSameOperationUntilConfirmed(String fault) throws Exception {
+    String id = assigned();
+    orders.action(TECHNICIAN, key(), id, "start");
+    var requests = new java.util.concurrent.CopyOnWriteArrayList<String>();
+    deliver(id, fault, requests);
+    assertEquals("START_PENDING", row(id).get("state"));
+    var task = db.queryForMap("SELECT * FROM sync_tasks");
+    assertEquals("PENDING", task.get("status"));
+    assertEquals(1, task.get("attempts"));
+    assertNotNull(task.get("last_error"));
+    db.update("UPDATE sync_tasks SET next_attempt=CURRENT_TIMESTAMP");
+    deliver(id, "ok", requests);
+    assertEquals(2, requests.size());
+    assertEquals(requests.getFirst(), requests.getLast());
+    assertEquals("REPAIRING", row(id).get("state"));
+    assertEquals("APPLIED", db.queryForObject("SELECT status FROM sync_tasks", String.class));
+    assertEquals(1, count("sync_tasks"));
+  }
+
+  @ParameterizedTest
+  @ValueSource(strings = {"409", "stale"})
+  void releaseFailureRequiresAuthorizedReplayOfTheCurrentTask(String fault) throws Exception {
+    String id = repairing();
+    orders.complete(TECHNICIAN, key(), id, new Orders.Note("Fixed"));
+    orders.action(MANAGER, key(), id, "accept");
+    var requests = new java.util.concurrent.CopyOnWriteArrayList<String>();
+    deliver(id, fault, requests);
+    String task = db.queryForObject("SELECT id FROM sync_tasks WHERE status='FAILED'", String.class);
+    assertEquals("RELEASE_PENDING", row(id).get("state"));
+    assertNull(row(id).get("accepted_at"));
+    assertEquals(403, assertThrows(Api.Failure.class,
+        () -> orders.retrySync(TECHNICIAN, key(), id, task)).status);
+    assertEquals(409, assertThrows(Api.Failure.class,
+        () -> orders.retrySync(MANAGER, key(), key(), task)).status);
+    db.update("UPDATE sync_tasks SET source_version=1 WHERE id=?", task);
+    assertEquals(409, assertThrows(Api.Failure.class,
+        () -> orders.retrySync(MANAGER, key(), id, task)).status);
+    db.update("UPDATE sync_tasks SET source_version=2 WHERE id=?", task);
+    String command = key();
+    int before = count("audit_events");
+    orders.retrySync(MANAGER, command, id, task);
+    orders.retrySync(MANAGER, command, id, task);
+    assertEquals(before + 1, count("audit_events"));
+    assertEquals(409, assertThrows(Api.Failure.class,
+        () -> orders.retrySync(MANAGER, key(), id, task)).status);
+    deliver(id, "ok", requests);
+    assertEquals(requests.getFirst(), requests.getLast());
+    assertEquals("CLOSED", row(id).get("state"));
+    assertNotNull(row(id).get("accepted_at"));
+    assertEquals(2, count("sync_tasks"));
+  }
+
+  private void deliver(String order, String fault, List<String> requests) throws Exception {
+    var server = com.sun.net.httpserver.HttpServer.create(new java.net.InetSocketAddress("127.0.0.1", 0), 0);
+    var json = new com.fasterxml.jackson.databind.ObjectMapper();
+    server.createContext("/internal/v1/resource-effects/M3_MAINTENANCE/" + order, exchange -> {
+      try (exchange) {
+        var request = json.readTree(exchange.getRequestBody());
+        requests.add(exchange.getRequestMethod() + request.toString());
+        String state = request.path("desiredState").asText();
+        var receipt = json.createObjectNode()
+            .put("operationId", fault.equals("wrongId") ? key() : request.path("operationId").asText())
+            .put("roomId", fault.equals("wrongRoom") ? key() : ROOM)
+            .put("status", fault.equals("invalid") ? "REJECTED" : "APPLIED")
+            .put("sourceState", state);
+        if (!fault.equals("missingState"))
+          receipt.put("currentSourceState", fault.equals("stale") ? "ACTIVE" : state);
+        byte[] body = fault.equals("empty") ? new byte[0] : json.writeValueAsBytes(Api.ok(receipt));
+        exchange.getResponseHeaders().set("Content-Type", "application/json");
+        exchange.sendResponseHeaders(Character.isDigit(fault.charAt(0)) ? Integer.parseInt(fault) : 200, body.length);
+        exchange.getResponseBody().write(body);
+      }
+    });
+    server.start();
+    try {
+      String url = "http://127.0.0.1:" + server.getAddress().getPort();
+      new DeliveryWorker(db, orders, new Identity(key(), url), url).resources();
+    } finally {
+      server.stop(0);
+    }
+  }
 
   @Test void fullLifecycleWaitsForResourceConfirmationAndAllowsReporterRating() {
     String id = assigned();

@@ -14,6 +14,31 @@ interface Order {
   rating?: number;
   escalationLevel: number;
 }
+interface SyncTask {
+  id: string;
+  status: string;
+  attempts: number;
+  lastError?: string;
+}
+const syncDetail = ref<(Order & { operations: SyncTask[] }) | null>(null);
+const showSync = ref(false);
+async function inspectSync(order: Order) {
+  busy.value = true;
+  try {
+    syncDetail.value = await read<Order & { operations: SyncTask[] }>(
+      `/work-orders/${order.id}`,
+    );
+    order.state = syncDetail.value.state;
+    showSync.value = true;
+  } finally {
+    busy.value = false;
+  }
+}
+async function retrySync(task: SyncTask) {
+  if (!syncDetail.value) return;
+  await act(syncDetail.value, `sync-tasks/${task.id}/retry`);
+  showSync.value = false;
+}
 interface Room {
   id: string;
   name: string;
@@ -78,6 +103,25 @@ onMounted(load);
 </script>
 <template>
   <section>
+    <el-dialog v-model="showSync" title="资源同步详情" width="min(92vw, 480px)">
+      <template v-if="syncDetail">
+        <h3>{{ syncDetail.title }} · {{ labels[syncDetail.state] }}</h3>
+        <template v-for="task in syncDetail.operations" :key="task.id">
+          <div v-if="task.status !== 'APPLIED'">
+            <p>{{ task.status === 'FAILED' ? '同步已停止' : '等待资源服务确认' }} · 累计失败 {{ task.attempts }} 次</p>
+            <p v-if="task.lastError">{{ task.lastError }}</p>
+            <el-button
+              v-if="task.status === 'FAILED' &&
+                session.user?.permissions.includes('workorders:assign') &&
+                session.user?.permissions.includes('workorders:read')"
+              type="primary"
+              :loading="busy"
+              @click="retrySync(task)"
+            >重新同步</el-button>
+          </div>
+        </template>
+      </template>
+    </el-dialog>
     <div class="page-title">
       <div>
         <span class="eyebrow">04 / MAINTENANCE</span>
@@ -138,6 +182,11 @@ onMounted(load);
         /><el-table-column label="操作" min-width="380"
           ><template #default="{ row }"
             ><div class="table-actions work-order-actions">
+              <el-button
+                v-if="['START_PENDING', 'RELEASE_PENDING'].includes(row.state)"
+                :disabled="busy"
+                @click="inspectSync(row)"
+              >查看资源同步</el-button>
               <el-select
                 v-if="
                   row.state === 'REPORTED' &&

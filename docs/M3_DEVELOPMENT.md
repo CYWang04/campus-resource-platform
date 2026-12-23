@@ -60,3 +60,11 @@ bash scripts/m3-dev.sh mvn -B -f backend/pom.xml -pl m3 -am verify
 - 最终 `bash scripts/m3-dev.sh mvn -B -f backend/pom.xml -pl m3 -am verify` 成功：45 项测试（工单数据库 15、升级 15、派单 HTTP 13、原有职责测试 2），0 失败、0 错误、0 跳过，`git diff --check` 通过。最终日志为 `.work/m3/second-batch-final.log`。
 
 测试中的人员目录与鉴权为本机 HTTP 测试服务器，持久化为 H2；没有运行真实 M2、MySQL/Flyway、页面或远端 CI。本轮仅有 M3 内部代码与测试变更，没有调整其他模块、公共层、接口路径或数据库结构。后续优先完善 M1 同步响应校验、任务失败可观察性与页面反馈。
+
+## 2026-12-23 第三批 · 维修资源同步
+
+基于 `ea6949d`，M3 沿用现有资源接口，无新增数据库迁移。开工和验收等待对应来源确认，异常处理及权限见[接口说明](INTERFACES.md#m3-维修资源同步恢复)。工单页在两个待同步阶段提供“查看资源同步”，失败时有权限的管理员可在核查原因后选择“重新同步”。
+
+- Maven 离线 verify 显式加载 Mockito agent，全仓 125 项通过，其中 M3 63 项。新增 14 项覆盖临时 HTTP 失败、重定向、回执字段不匹配、状态冲突、操作重放、过期版本、接口鉴权与重复命令。测试使用 H2、回环 HTTP 模拟服务与 MockMvc。
+- 前端 npm run build 通过，Vite 提示主包超过 500 kB。OpenAPI JSON 解析和 git diff --check 通过。
+- 待联调验证真实 M1 提交后丢失响应，M3 原操作重放只推进一次。真实 MySQL 与工单页操作待验收。

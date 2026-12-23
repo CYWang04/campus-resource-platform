@@ -70,6 +70,14 @@ public class WorkOrderController {
     return Api.ok(orders.get(id, identity.require(auth, null)));
   }
 
+  @PostMapping("/api/v1/work-orders/{id}/sync-tasks/{taskId}/retry")
+  public Object retrySync(
+      @RequestHeader(value = "Authorization", required = false) String auth,
+      @RequestHeader(value = "Idempotency-Key", required = false) String key,
+      @PathVariable String id, @PathVariable String taskId) {
+    return Api.ok(orders.retrySync(identity.require(auth, "workorders:assign"), key, id, taskId));
+  }
+
   @PostMapping("/api/v1/work-orders/{id}/{action}")
   public Object action(
       @RequestHeader(value = "Authorization", required = false) String auth,

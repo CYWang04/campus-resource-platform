@@ -73,6 +73,32 @@ class AssignmentHttpTest {
   }
   Map<String,Object> row() { return db.queryForMap("SELECT * FROM work_orders WHERE id=?", id); }
 
+  @Test void retryEndpointChecksCurrentPermissionsAndIdempotency() throws Exception {
+    assign("assign-before-retry", body(OrdersDatabaseTest.TECHNICIAN.id())).andExpect(status().isOk());
+    orders.action(OrdersDatabaseTest.TECHNICIAN, "start-before-retry", id, "start");
+    db.update("UPDATE sync_tasks SET status='FAILED',attempts=3");
+    String task = db.queryForObject("SELECT id FROM sync_tasks", String.class);
+    String path = "/api/v1/work-orders/" + id + "/sync-tasks/" + task + "/retry";
+    actor = OrdersDatabaseTest.actor("dispatcher", "workorders:assign");
+    http.perform(post(path).header("Authorization", "Bearer test-session")
+        .header("Idempotency-Key", "retry-order")).andExpect(status().isForbidden());
+    actor = OrdersDatabaseTest.MANAGER;
+    http.perform(post(path).header("Authorization", "Bearer test-session"))
+        .andExpect(status().isBadRequest());
+    for (int n = 0; n < 2; n++) {
+      var result = http.perform(post(path).header("Authorization", "Bearer test-session")
+          .header("Idempotency-Key", "retry-order")).andExpect(status().isOk()).andReturn();
+      var data = json.readTree(result.getResponse().getContentAsByteArray()).path("data");
+      assertEquals("START_PENDING", data.path("state").asText());
+      var operation = data.path("operations").get(0);
+      assertEquals(task, operation.path("id").asText());
+      assertEquals(3, operation.path("attempts").asInt());
+      assertEquals("PENDING", operation.path("status").asText());
+    }
+    assertEquals(1, db.queryForObject(
+        "SELECT COUNT(*) FROM audit_events WHERE action='RESOURCE_SYNC_REQUEUED'", Integer.class));
+  }
+
   @Test void persistsDirectoryIdentityInsteadOfClientSuppliedIdentity() throws Exception {
     assign("assign-verified", body(OrdersDatabaseTest.TECHNICIAN.id())).andExpect(status().isOk());
     assertEquals("Verified technician", row().get("repairer_name"));

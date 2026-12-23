@@ -174,6 +174,36 @@ public class Orders {
   }
 
   @Transactional
+  public Map<String, Object> retrySync(Identity.Actor actor, String key, String id, String taskId) {
+    require(actor, "workorders:read");
+    require(actor, "workorders:assign");
+    Ids.uuid(id);
+    Ids.uuid(taskId);
+    Ids.key(key);
+    String fp = Ids.hash("retry-sync|" + id + "|" + taskId);
+    if (prior(actor.id(), key, fp) != null) return get(id, actor);
+
+    // Match applied() lock order. Never recreate an operation or advance its version.
+    var tasks = db.queryForList("""
+        SELECT desired_state,source_version FROM sync_tasks
+        WHERE id=? AND order_id=? AND status='FAILED' FOR UPDATE
+        """, taskId, id);
+    if (tasks.isEmpty()) throw Api.fail(409, "SYNC_NOT_FAILED", "没有可重试的失败任务");
+    var task = tasks.getFirst();
+    var order = locked(id);
+    String pending = "ACTIVE".equals(task.get("desired_state")) ? "START_PENDING" : "RELEASE_PENDING";
+    if (!pending.equals(order.get("state")) || !order.get("source_version").equals(task.get("source_version")))
+      throw Api.fail(409, "STALE_SYNC_TASK", "工单已变化，请刷新");
+    db.update("""
+        UPDATE sync_tasks SET status='PENDING',last_error=NULL,next_attempt=CURRENT_TIMESTAMP(6)
+        WHERE id=?
+        """, taskId);
+    remember(actor.id(), key, fp, id);
+    audit(actor.id(), "RESOURCE_SYNC_REQUEUED", id);
+    return get(id, actor);
+  }
+
+  @Transactional
   public void applied(String taskId) {
     var tasks =
         db.queryForList(

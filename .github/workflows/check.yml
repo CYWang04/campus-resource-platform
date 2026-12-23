@@ -23,14 +23,15 @@ jobs:
           distribution: temurin
           java-version: '21'
           cache: maven
-      - run: mvn -B -f backend/pom.xml verify
+      - name: Verify backend (bounded retry on dependency HTTP 429)
+        run: bash scripts/ci-maven-verify.sh
       - uses: actions/setup-node@v5
         with:
           node-version: '24'
           cache: npm
           cache-dependency-path: web/package-lock.json
-      - run: node --test scripts/test-slots.test.mjs
-      - run: npm ci && npm run build
+      - run: node --test scripts/test-slots.test.mjs scripts/tests/ci-maven-verify.test.mjs
+      - run: npm ci && npm run test:compat && npm run build
         working-directory: web
       - run: pwsh -File scripts/init-local.ps1
       - run: bash scripts/cd/validate.sh
@@ -56,8 +57,14 @@ jobs:
         run: bash scripts/cd/capture.sh
       - if: failure()
         run: docker compose --env-file .env -f infra/compose.yml ps -a
-      - if: always()
-        run: docker compose --env-file .env -f infra/compose.yml down
+      - name: Clean up initialized Compose environment
+        if: always()
+        run: |
+          if [ -f .env ]; then
+            docker compose --env-file .env -f infra/compose.yml down
+          else
+            echo "Skipping Compose cleanup: local environment was not initialized."
+          fi
       - name: Export all six tested images
         id: archive
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'

@@ -20,13 +20,16 @@ const rooms = ref<Room[]>([]),
     name: "",
     building: "",
     departmentCode: "CS",
-    openTime: "07:00:00",
-    closeTime: "23:00:00",
+    openTime: "07:00",
+    closeTime: "23:00",
     active: true,
   }),
   seat = ref({ roomId: "", code: "", powerType: "FIXED", active: true });
+const codes = ref<Record<string, string>>({});
+const codeVisible = ref<Record<string, boolean>>({});
+const codeLoading = ref<Record<string, boolean>>({});
 async function load() {
-  rooms.value = (await read<{ items: Room[] }>("/rooms")).items;
+  rooms.value = (await read<{ items: Room[] }>("/admin/rooms")).items;
   stats.value = await read("/admin/reservation-statistics");
 }
 async function addRoom() {
@@ -35,8 +38,8 @@ async function addRoom() {
     name: "",
     building: "",
     departmentCode: "CS",
-    openTime: "07:00:00",
-    closeTime: "23:00:00",
+    openTime: "07:00",
+    closeTime: "23:00",
     active: true,
   };
   await load();
@@ -44,6 +47,23 @@ async function addRoom() {
 async function addSeat() {
   await api.post("/admin/seats", seat.value);
   seat.value = { roomId: "", code: "", powerType: "FIXED", active: true };
+}
+async function showCode(roomId: string) {
+  if (codeVisible.value[roomId]) {
+    codeVisible.value[roomId] = false;
+    return;
+  }
+  if (codeLoading.value[roomId]) return;
+  codeLoading.value[roomId] = true;
+  try {
+    const value = await read<{ code: string }>(`/rooms/${roomId}/check-in-code`);
+    codes.value[roomId] = value.code;
+    codeVisible.value[roomId] = true;
+  } catch {
+    // The API interceptor reports the error; leave the code collapsed.
+  } finally {
+    codeLoading.value[roomId] = false;
+  }
 }
 onMounted(load);
 </script>
@@ -129,6 +149,27 @@ onMounted(load);
           prop="count"
           label="数量"
       /></el-table>
+      <h3>今日签到码</h3>
+      <el-table :data="rooms">
+        <el-table-column prop="name" label="教室" />
+        <el-table-column prop="building" label="楼宇" />
+        <el-table-column label="签到码" min-width="180">
+          <template #default="{ row }">
+            <el-button text size="small" @click="showCode(row.id)">
+              {{
+                codeLoading[row.id]
+                  ? "读取中…"
+                  : codeVisible[row.id]
+                    ? "收起"
+                    : "查看签到码"
+              }}
+            </el-button>
+            <span v-if="codeVisible[row.id]" class="check-in-code">{{
+              codes[row.id]
+            }}</span>
+          </template>
+        </el-table-column>
+      </el-table>
       <h3>教室使用量</h3>
       <el-table :data="stats?.byRoom ?? []"
         ><el-table-column prop="roomName" label="教室" /><el-table-column

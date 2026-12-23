@@ -38,6 +38,7 @@ const labels: Record<string, string> = {
   WITHDRAWN: "已撤销",
   CONFLICT: "资源冲突",
   EXPIRED: "已超时",
+  CANCELLED_MAINTENANCE: "维修取消",
 };
 async function load() {
   items.value = await read<App[]>("/room-applications");

@@ -2,8 +2,8 @@
   "openapi": "3.0.3",
   "info": {
     "title": "Campus Resource Foundation",
-    "version": "0.4.0",
-    "description": "已实现 M1 资源管理、条件筛选、预约、每日动态码签到、提醒、爽约违约、历史复用和统计，M2 整教室审批，以及 M3 派单维修验收评价。真实 SMTP 和 Agent 不在本增量范围。内部路由仅服务网络开放；命令使用 Idempotency-Key，同键异内容返回 409。"
+    "version": "0.5.0",
+    "description": "覆盖三个服务的公共层和业务接口。角色、通知与审计见 D1、D3、D4。仅服务网络可用内部路由。预约、申请、工单命令沿用原有幂等键。邮件实收另验。"
   },
   "paths": {
     "/api/v1/auth/login": {
@@ -989,7 +989,8 @@
     },
     "/api/v1/notifications": {
       "get": {
-        "summary": "本人通知",
+        "summary": "D3 本人通知",
+        "description": "仅返回本人的最近 100 条通知。",
         "tags": [
           "Public"
         ],
@@ -1001,13 +1002,18 @@
         "parameters": [],
         "responses": {
           "200": {
-            "description": "成功；公共响应为 data/requestId 信封。工单 action 返回当前状态，START_PENDING / RELEASE_PENDING 表示尚未同步生效。",
+            "description": "成功",
             "content": {
               "application/json": {
                 "schema": {
                   "type": "object",
                   "properties": {
-                    "data": {},
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/InboxNotice"
+                      }
+                    },
                     "requestId": {
                       "type": "string"
                     }
@@ -1021,64 +1027,22 @@
             }
           },
           "400": {
-            "description": "输入错误",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
+            "$ref": "#/components/responses/Common400"
           },
           "401": {
-            "description": "会话无效",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
+            "$ref": "#/components/responses/Common401"
           },
           "403": {
-            "description": "权限不足",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
+            "$ref": "#/components/responses/Common403"
           },
           "404": {
-            "description": "资源不存在",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
+            "$ref": "#/components/responses/Common404"
           },
           "409": {
-            "description": "状态、版本或幂等冲突",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
+            "$ref": "#/components/responses/Common409"
           },
           "503": {
-            "description": "依赖不可用",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
+            "$ref": "#/components/responses/Common503"
           }
         }
       }
@@ -4868,7 +4832,8 @@
     },
     "/internal/v1/notifications": {
       "post": {
-        "summary": "幂等接收站内通知事件",
+        "summary": "D3 接收外部业务通知",
+        "description": "同事件、同内容重复成功。不同内容返回 409 NOTIFICATION_EVENT_CONFLICT。",
         "tags": [
           "Internal"
         ],
@@ -4880,13 +4845,27 @@
         "parameters": [],
         "responses": {
           "200": {
-            "description": "成功；公共响应为 data/requestId 信封。工单 action 返回当前状态，START_PENDING / RELEASE_PENDING 表示尚未同步生效。",
+            "description": "成功",
             "content": {
               "application/json": {
                 "schema": {
                   "type": "object",
                   "properties": {
-                    "data": {},
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "accepted": {
+                          "type": "boolean"
+                        },
+                        "eventId": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "accepted",
+                        "eventId"
+                      ]
+                    },
                     "requestId": {
                       "type": "string"
                     }
@@ -4900,62 +4879,30 @@
             }
           },
           "400": {
-            "description": "输入错误",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
+            "$ref": "#/components/responses/Common400"
           },
           "401": {
-            "description": "会话无效",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
+            "$ref": "#/components/responses/Common401"
           },
           "403": {
-            "description": "权限不足",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
+            "$ref": "#/components/responses/Common403"
           },
           "404": {
-            "description": "资源不存在",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
+            "$ref": "#/components/responses/Common404"
           },
           "409": {
-            "description": "状态、版本或幂等冲突",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
+            "$ref": "#/components/responses/Common409"
           },
           "503": {
-            "description": "依赖不可用",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
+            "$ref": "#/components/responses/Common503"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NotificationInput"
               }
             }
           }
@@ -5759,6 +5706,1075 @@
         "operationId": "receiveMaintenanceCancellationLegacy",
         "deprecated": true
       }
+    },
+    "/api/v1/auth/admin/permissions": {
+      "get": {
+        "summary": "D1 可委派权限目录",
+        "description": "需要 identity:manage。不允许委派身份管理权限。",
+        "tags": [
+          "Public"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "requestId": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "data",
+                    "requestId"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Common400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Common401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Common403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Common404"
+          },
+          "409": {
+            "$ref": "#/components/responses/Common409"
+          },
+          "503": {
+            "$ref": "#/components/responses/Common503"
+          }
+        }
+      }
+    },
+    "/api/v1/auth/admin/users": {
+      "get": {
+        "summary": "D1 用户、直接授权和角色",
+        "description": "需要 identity:manage。展示直接权限和角色编号，不含邮箱或凭据。",
+        "tags": [
+          "Public"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/RoleUser"
+                      }
+                    },
+                    "requestId": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "data",
+                    "requestId"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Common400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Common401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Common403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Common404"
+          },
+          "409": {
+            "$ref": "#/components/responses/Common409"
+          },
+          "503": {
+            "$ref": "#/components/responses/Common503"
+          }
+        }
+      }
+    },
+    "/api/v1/auth/admin/roles": {
+      "get": {
+        "summary": "D1 角色列表",
+        "description": "需要 identity:manage。",
+        "tags": [
+          "Public"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/CustomRole"
+                      }
+                    },
+                    "requestId": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "data",
+                    "requestId"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Common400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Common401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Common403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Common404"
+          },
+          "409": {
+            "$ref": "#/components/responses/Common409"
+          },
+          "503": {
+            "$ref": "#/components/responses/Common503"
+          }
+        }
+      },
+      "post": {
+        "summary": "D1 新建角色",
+        "description": "需要 identity:manage。同名返回 ROLE_EXISTS，禁止未知或不可委派的权限。",
+        "tags": [
+          "Public"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/CustomRole"
+                    },
+                    "requestId": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "data",
+                    "requestId"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Common400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Common401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Common403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Common404"
+          },
+          "409": {
+            "$ref": "#/components/responses/Common409"
+          },
+          "503": {
+            "$ref": "#/components/responses/Common503"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RoleCreate"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/auth/admin/roles/{roleId}": {
+      "put": {
+        "summary": "D1 修改角色及权限",
+        "description": "需要 identity:manage。整体替换，版本过旧返回 ROLE_VERSION_CONFLICT。",
+        "tags": [
+          "Public"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "roleId",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/CustomRole"
+                    },
+                    "requestId": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "data",
+                    "requestId"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Common400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Common401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Common403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Common404"
+          },
+          "409": {
+            "$ref": "#/components/responses/Common409"
+          },
+          "503": {
+            "$ref": "#/components/responses/Common503"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RoleChange"
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "summary": "D1 删除未分配角色",
+        "description": "需要 identity:manage。仍有关联返回 ROLE_IN_USE。",
+        "tags": [
+          "Public"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "roleId",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "version",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64",
+              "minimum": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "deleted": {
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "deleted"
+                      ]
+                    },
+                    "requestId": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "data",
+                    "requestId"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Common400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Common401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Common403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Common404"
+          },
+          "409": {
+            "$ref": "#/components/responses/Common409"
+          },
+          "503": {
+            "$ref": "#/components/responses/Common503"
+          }
+        }
+      }
+    },
+    "/api/v1/auth/admin/users/{userId}/roles/{roleId}": {
+      "put": {
+        "summary": "D1 授予用户角色",
+        "description": "需要 identity:manage。重复操作幂等，原有直接授权保留。",
+        "tags": [
+          "Public"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "userId",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "in": "path",
+            "name": "roleId",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "assigned": {
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "assigned"
+                      ]
+                    },
+                    "requestId": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "data",
+                    "requestId"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Common400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Common401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Common403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Common404"
+          },
+          "409": {
+            "$ref": "#/components/responses/Common409"
+          },
+          "503": {
+            "$ref": "#/components/responses/Common503"
+          }
+        }
+      },
+      "delete": {
+        "summary": "D1 撤销用户角色",
+        "description": "需要 identity:manage。重复操作幂等，原有直接授权保留。",
+        "tags": [
+          "Public"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "userId",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "in": "path",
+            "name": "roleId",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "assigned": {
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "assigned"
+                      ]
+                    },
+                    "requestId": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "data",
+                    "requestId"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Common400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Common401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Common403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Common404"
+          },
+          "409": {
+            "$ref": "#/components/responses/Common409"
+          },
+          "503": {
+            "$ref": "#/components/responses/Common503"
+          }
+        }
+      }
+    },
+    "/api/v1/auth/admin/role-audit": {
+      "get": {
+        "summary": "D4 最近 100 条角色变更",
+        "description": "需要 audit:read。",
+        "tags": [
+          "Public"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/RoleAudit"
+                      }
+                    },
+                    "requestId": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "data",
+                    "requestId"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Common400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Common401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Common403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Common404"
+          },
+          "409": {
+            "$ref": "#/components/responses/Common409"
+          },
+          "503": {
+            "$ref": "#/components/responses/Common503"
+          }
+        }
+      }
+    },
+    "/api/v1/notifications/{id}/read": {
+      "put": {
+        "summary": "D3 标记本人通知已读",
+        "description": "重复设置仍成功，非本人和不存在均为 404。",
+        "tags": [
+          "Public"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "isRead": {
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "isRead"
+                      ]
+                    },
+                    "requestId": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "data",
+                    "requestId"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Common400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Common401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Common403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Common404"
+          },
+          "409": {
+            "$ref": "#/components/responses/Common409"
+          },
+          "503": {
+            "$ref": "#/components/responses/Common503"
+          }
+        }
+      }
+    },
+    "/api/v1/admin/notifications/failed": {
+      "get": {
+        "summary": "D3 失败邮件",
+        "description": "需要 notifications:manage。最近 100 条，不返回收件地址和正文。",
+        "tags": [
+          "Public"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/MailFailure"
+                      }
+                    },
+                    "requestId": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "data",
+                    "requestId"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Common400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Common401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Common403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Common404"
+          },
+          "409": {
+            "$ref": "#/components/responses/Common409"
+          },
+          "503": {
+            "$ref": "#/components/responses/Common503"
+          }
+        }
+      }
+    },
+    "/api/v1/admin/notifications/{id}/retry": {
+      "post": {
+        "summary": "D3 重投失败邮件",
+        "description": "需要 notifications:manage。只重排失败邮件，其他状态返回 409。",
+        "tags": [
+          "Public"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "mailState": {
+                          "type": "string",
+                          "enum": [
+                            "PENDING"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "mailState"
+                      ]
+                    },
+                    "requestId": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "data",
+                    "requestId"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Common400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Common401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Common403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Common404"
+          },
+          "409": {
+            "$ref": "#/components/responses/Common409"
+          },
+          "503": {
+            "$ref": "#/components/responses/Common503"
+          }
+        }
+      }
+    },
+    "/api/v1/admin/audit-trails/{kind}/{id}": {
+      "get": {
+        "summary": "D4 按业务编号追溯",
+        "description": "需要 audit:read。来源不可用时检查 sources、missingIds 及 truncated。身份验证失败时拒绝查询。",
+        "tags": [
+          "Public"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "kind",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "WORK_ORDER",
+                "APPLICATION",
+                "RESERVATION"
+              ]
+            }
+          },
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/AuditReport"
+                    },
+                    "requestId": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "data",
+                    "requestId"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Common400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Common401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Common403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Common404"
+          },
+          "409": {
+            "$ref": "#/components/responses/Common409"
+          },
+          "503": {
+            "$ref": "#/components/responses/Common503"
+          }
+        }
+      }
+    },
+    "/internal/v1/audit/applications": {
+      "post": {
+        "summary": "D4 读取本库审计片段",
+        "description": "需要服务身份和用户 audit:read。仅供 M1 汇总调用，返回片段本身。",
+        "tags": [
+          "Internal"
+        ],
+        "security": [
+          {
+            "bearerAuth": [],
+            "serviceKey": []
+          }
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuditSegment"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Common400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Common401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Common403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Common404"
+          },
+          "409": {
+            "$ref": "#/components/responses/Common409"
+          },
+          "503": {
+            "$ref": "#/components/responses/Common503"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "ids": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "minItems": 1,
+                    "maxItems": 50
+                  }
+                },
+                "required": [
+                  "ids"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/internal/v1/audit/delivery": {
+      "post": {
+        "summary": "D4 读取本库审计片段",
+        "description": "需要服务身份和用户 audit:read。仅供 M1 汇总调用，返回片段本身。",
+        "tags": [
+          "Internal"
+        ],
+        "security": [
+          {
+            "bearerAuth": [],
+            "serviceKey": []
+          }
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuditSegment"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Common400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Common401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Common403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Common404"
+          },
+          "409": {
+            "$ref": "#/components/responses/Common409"
+          },
+          "503": {
+            "$ref": "#/components/responses/Common503"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "orderId": {
+                    "type": "string",
+                    "format": "uuid",
+                    "nullable": true
+                  },
+                  "eventKeys": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 100
+                    },
+                    "maxItems": 100
+                  }
+                },
+                "required": [
+                  "eventKeys"
+                ]
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
@@ -6277,6 +7293,498 @@
           }
         },
         "description": "sourceState 是该操作历史结果；currentSourceState 是当前状态。CANCELLED 来源不得以更高版本重新激活。"
+      },
+      "RoleCreate": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "permissions": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "maxItems": 40,
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "name",
+          "permissions"
+        ]
+      },
+      "RoleChange": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "permissions": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "maxItems": 40,
+            "uniqueItems": true
+          },
+          "version": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 1
+          }
+        },
+        "required": [
+          "name",
+          "permissions",
+          "version"
+        ]
+      },
+      "CustomRole": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "version": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "permissions": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "maxItems": 40,
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "version",
+          "permissions"
+        ]
+      },
+      "RoleUser": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "username": {
+            "type": "string"
+          },
+          "displayName": {
+            "type": "string"
+          },
+          "departmentCode": {
+            "type": "string"
+          },
+          "enabled": {
+            "type": "boolean"
+          },
+          "roleIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          "directPermissions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "username",
+          "displayName",
+          "departmentCode",
+          "enabled",
+          "roleIds",
+          "directPermissions"
+        ]
+      },
+      "RoleAudit": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "actorId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "action": {
+            "type": "string"
+          },
+          "roleId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "targetUserId": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "roleName": {
+            "type": "string"
+          },
+          "roleVersion": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "grantedPermissions": {
+            "type": "string"
+          },
+          "requestId": {
+            "type": "string"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "id",
+          "actorId",
+          "action",
+          "roleId",
+          "targetUserId",
+          "roleName",
+          "roleVersion",
+          "grantedPermissions",
+          "requestId",
+          "createdAt"
+        ]
+      },
+      "NotificationInput": {
+        "type": "object",
+        "properties": {
+          "eventId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "userId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 36
+          },
+          "email": {
+            "type": "string",
+            "format": "email",
+            "maxLength": 200
+          },
+          "message": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
+          }
+        },
+        "required": [
+          "eventId",
+          "userId",
+          "email",
+          "message"
+        ]
+      },
+      "InboxNotice": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "message": {
+            "type": "string"
+          },
+          "isRead": {
+            "type": "boolean"
+          },
+          "mailState": {
+            "type": "string",
+            "enum": [
+              "PENDING",
+              "SENT",
+              "FAILED"
+            ]
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "id",
+          "message",
+          "isRead",
+          "mailState",
+          "createdAt"
+        ]
+      },
+      "MailFailure": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "eventId": {
+            "type": "string",
+            "nullable": true
+          },
+          "mailState": {
+            "type": "string",
+            "enum": [
+              "FAILED"
+            ]
+          },
+          "mailAttempts": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "mailError": {
+            "type": "string",
+            "nullable": true
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "id",
+          "eventId",
+          "mailState",
+          "mailAttempts",
+          "mailError",
+          "createdAt"
+        ]
+      },
+      "AuditEvent": {
+        "type": "object",
+        "properties": {
+          "service": {
+            "type": "string",
+            "enum": [
+              "M1",
+              "M2",
+              "M3"
+            ]
+          },
+          "at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "kind": {
+            "type": "string"
+          },
+          "entityId": {
+            "type": "string"
+          },
+          "action": {
+            "type": "string"
+          },
+          "actorId": {
+            "type": "string",
+            "nullable": true
+          },
+          "requestId": {
+            "type": "string",
+            "nullable": true
+          },
+          "reference": {
+            "type": "string",
+            "nullable": true
+          },
+          "status": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "required": [
+          "service",
+          "at",
+          "kind",
+          "entityId",
+          "action",
+          "actorId",
+          "requestId",
+          "reference",
+          "status"
+        ]
+      },
+      "AuditSegment": {
+        "type": "object",
+        "properties": {
+          "events": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AuditEvent"
+            }
+          },
+          "missingIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "truncated": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "events",
+          "missingIds",
+          "truncated"
+        ]
+      },
+      "AuditReport": {
+        "type": "object",
+        "properties": {
+          "events": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AuditEvent"
+            }
+          },
+          "missingIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "truncated": {
+            "type": "boolean"
+          },
+          "sources": {
+            "type": "object",
+            "properties": {
+              "M1": {
+                "type": "string",
+                "enum": [
+                  "OK",
+                  "NOT_APPLICABLE",
+                  "NO_RECORD",
+                  "UNAVAILABLE",
+                  "PARTIAL"
+                ]
+              },
+              "M2": {
+                "type": "string",
+                "enum": [
+                  "OK",
+                  "NOT_APPLICABLE",
+                  "NO_RECORD",
+                  "UNAVAILABLE",
+                  "PARTIAL"
+                ]
+              },
+              "M3": {
+                "type": "string",
+                "enum": [
+                  "OK",
+                  "NOT_APPLICABLE",
+                  "NO_RECORD",
+                  "UNAVAILABLE",
+                  "PARTIAL"
+                ]
+              }
+            },
+            "required": [
+              "M1",
+              "M2",
+              "M3"
+            ]
+          }
+        },
+        "required": [
+          "events",
+          "missingIds",
+          "truncated",
+          "sources"
+        ]
+      }
+    },
+    "responses": {
+      "Common400": {
+        "description": "参数格式或权限集合无效",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Common401": {
+        "description": "会话失效",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Common403": {
+        "description": "没有权限或服务认证失败",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Common404": {
+        "description": "记录不存在或不可见",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Common409": {
+        "description": "版本、内容或状态冲突",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Common503": {
+        "description": "身份依赖不可用",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
       }
     }
   }

@@ -1,10 +1,23 @@
 name: Foundation checks
-on: [push, pull_request]
+on:
+  push:
+    branches: ['**']
+  pull_request:
+permissions:
+  contents: read
+
 jobs:
   build:
     runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    outputs:
+      image_attempt: ${{ steps.archive.outputs.attempt }}
+    env:
+      BUILD_SHA: ${{ github.sha }}
     steps:
       - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
       - uses: actions/setup-java@v5
         with:
           distribution: temurin
@@ -21,18 +34,29 @@ jobs:
       - run: npm ci && npm run test:compat && npm run build
         working-directory: web
       - run: pwsh -File scripts/init-local.ps1
-      - name: Build and start the application
+      - run: bash scripts/cd/validate.sh
+      - name: Check Ubuntu bootstrap playbook
         run: |
-          if ! docker compose --env-file .env -f infra/compose.yml up --build -d --wait; then
-            docker compose --env-file .env -f infra/compose.yml ps --all
-            docker compose --env-file .env -f infra/compose.yml logs --no-color mysql
-            exit 1
-          fi
-        env:
-          COMPOSE_PARALLEL_LIMIT: '1'
+          python3 -m venv "$RUNNER_TEMP/check-ansible"
+          "$RUNNER_TEMP/check-ansible/bin/pip" install ansible-core==2.18.20
+          "$RUNNER_TEMP/check-ansible/bin/ansible-playbook" --syntax-check -i ecs, infra/ansible/deploy.yml
+      - run: bash scripts/cd/build.sh
+      - name: Start packaged apps on a fresh MySQL instance
+        run: docker compose --env-file .env -f infra/compose.yml up --no-build -d --wait
+      - run: python3 scripts/cd/probe.py "$BUILD_SHA"
       - run: node scripts/smoke.mjs
+      - run: bash scripts/cd/common.sh
       - run: node scripts/m1-regression.mjs
       - run: node scripts/resilience.mjs
+      - name: Verify persistence after restarting all apps
+        run: |
+          docker compose --env-file .env -f infra/compose.yml restart m2 m1 m3 web
+          docker compose --env-file .env -f infra/compose.yml up --no-build -d --wait
+          python3 scripts/cd/probe.py "$BUILD_SHA"
+      - name: Capture the image IDs of the six running services
+        run: bash scripts/cd/capture.sh
+      - if: failure()
+        run: docker compose --env-file .env -f infra/compose.yml ps -a
       - name: Clean up initialized Compose environment
         if: always()
         run: |
@@ -41,3 +65,107 @@ jobs:
           else
             echo "Skipping Compose cleanup: local environment was not initialized."
           fi
+      - name: Export all six tested images
+        id: archive
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        shell: bash
+        run: |
+          docker save campus-resource-{m1,m2,m3,web,mysql,mailpit}:latest | gzip -1 > "$RUNNER_TEMP/apps.tar.gz"
+          echo "attempt=$GITHUB_RUN_ATTEMPT" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        with:
+          name: images-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/apps.tar.gz
+          compression-level: 0
+          retention-days: 2
+          if-no-files-found: error
+
+  publish:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-24.04
+    environment: swr
+    outputs:
+      manifest_attempt: ${{ steps.published.outputs.attempt }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: images-${{ needs.build.outputs.image_attempt }}
+          path: ${{ runner.temp }}/images
+      - run: docker load -i "$RUNNER_TEMP/images/apps.tar.gz"
+      - name: Prepare Docker schema 2 publisher for SWR Basic
+        run: |
+          if ! command -v skopeo >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y skopeo
+          fi
+          skopeo --version
+      - run: bash scripts/cd/publish.sh
+        env:
+          BUILD_SHA: ${{ github.sha }}
+          SWR_REGISTRY: ${{ vars.SWR_REGISTRY }}
+          SWR_NAMESPACE: ${{ vars.SWR_NAMESPACE }}
+          SWR_PUSH_USER: ${{ secrets.SWR_PUSH_USER }}
+          SWR_PUSH_PASSWORD: ${{ secrets.SWR_PUSH_PASSWORD }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-${{ github.run_attempt }}
+          path: release.json
+          if-no-files-found: error
+          retention-days: 90
+      - id: published
+        run: echo "attempt=$GITHUB_RUN_ATTEMPT" >> "$GITHUB_OUTPUT"
+
+  test:
+    needs: publish
+    permissions:
+      contents: read
+      actions: read
+    uses: ./.github/workflows/deploy.yml
+    secrets:
+      SWR_PULL_USER: ${{ secrets.SWR_PULL_USER }}
+      SWR_PULL_PASSWORD: ${{ secrets.SWR_PULL_PASSWORD }}
+      ECS_HOST: ${{ secrets.ECS_HOST }}
+      ECS_USER: ${{ secrets.ECS_USER }}
+      SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+      SSH_KNOWN_HOSTS: ${{ secrets.SSH_KNOWN_HOSTS }}
+      MYSQL_ROOT_PASSWORD: ${{ secrets.MYSQL_ROOT_PASSWORD }}
+      M1_DB_PASSWORD: ${{ secrets.M1_DB_PASSWORD }}
+      M2_DB_PASSWORD: ${{ secrets.M2_DB_PASSWORD }}
+      M3_DB_PASSWORD: ${{ secrets.M3_DB_PASSWORD }}
+      SERVICE_KEY: ${{ secrets.SERVICE_KEY }}
+      DEMO_PASSWORD: ${{ secrets.DEMO_PASSWORD }}
+    with:
+      target: test
+      operation: deploy
+      sha: ${{ github.sha }}
+      run: ${{ github.run_id }}
+      attempt: ${{ needs.publish.outputs.manifest_attempt }}
+
+  record:
+    needs: [test, publish]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v4
+        with:
+          name: release-${{ needs.publish.outputs.manifest_attempt }}
+          path: ${{ runner.temp }}/accepted
+      - uses: actions/upload-artifact@v4
+        with:
+          name: accepted-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/accepted/release.json
+          if-no-files-found: error
+          retention-days: 90
+      - name: Tag tested commit
+        run: |
+          tag="tested-$GITHUB_SHA"
+          git tag "$tag" "$GITHUB_SHA"
+          git push origin "refs/tags/$tag"
+          echo "Test passed · $tag · run $GITHUB_RUN_ID" >> "$GITHUB_STEP_SUMMARY"

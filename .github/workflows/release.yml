@@ -1,0 +1,89 @@
+name: Production release or rollback
+on:
+  workflow_dispatch:
+    inputs:
+      operation:
+        type: choice
+        required: true
+        options: [deploy, rollback]
+      sha:
+        description: Full SHA of tested main commit
+        required: true
+        type: string
+      test_run:
+        description: Successful Foundation checks run ID (omit for previously deployed rollback)
+        type: string
+        required: false
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    outputs:
+      attempt: ${{ steps.provenance.outputs.attempt }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - id: provenance
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SHA: ${{ inputs.sha }}
+          OP: ${{ inputs.operation }}
+          TEST_RUN: ${{ inputs.test_run }}
+        run: |
+          [[ "$GITHUB_REF" == refs/heads/main && "$SHA" =~ ^[0-9a-f]{40}$ ]]
+          git merge-base --is-ancestor "$SHA" HEAD
+          test "$(git rev-parse "refs/tags/tested-$SHA^{commit}")" = "$SHA"
+          if [[ "$OP" == rollback ]]; then
+            echo "attempt=0" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          [[ "$OP" == deploy && "$TEST_RUN" =~ ^[0-9]+$ ]]
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$TEST_RUN" > "$RUNNER_TEMP/run.json"
+          jq -e --arg sha "$SHA" '
+            .event == "push" and .head_branch == "main" and .head_sha == $sha and
+            .path == ".github/workflows/check.yml" and .conclusion == "success"
+          ' "$RUNNER_TEMP/run.json"
+          echo "attempt=$(jq -r .run_attempt "$RUNNER_TEMP/run.json")" >> "$GITHUB_OUTPUT"
+  release:
+    needs: verify
+    uses: ./.github/workflows/deploy.yml
+    secrets:
+      SWR_PULL_USER: ${{ secrets.SWR_PULL_USER }}
+      SWR_PULL_PASSWORD: ${{ secrets.SWR_PULL_PASSWORD }}
+      ECS_HOST: ${{ secrets.ECS_HOST }}
+      ECS_USER: ${{ secrets.ECS_USER }}
+      SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+      SSH_KNOWN_HOSTS: ${{ secrets.SSH_KNOWN_HOSTS }}
+      MYSQL_ROOT_PASSWORD: ${{ secrets.MYSQL_ROOT_PASSWORD }}
+      M1_DB_PASSWORD: ${{ secrets.M1_DB_PASSWORD }}
+      M2_DB_PASSWORD: ${{ secrets.M2_DB_PASSWORD }}
+      M3_DB_PASSWORD: ${{ secrets.M3_DB_PASSWORD }}
+      SERVICE_KEY: ${{ secrets.SERVICE_KEY }}
+      DEMO_PASSWORD: ${{ secrets.DEMO_PASSWORD }}
+    with:
+      target: production
+      operation: ${{ inputs.operation }}
+      sha: ${{ inputs.sha }}
+      run: ${{ inputs.test_run || '0' }}
+      attempt: ${{ needs.verify.outputs.attempt }}
+  record:
+    needs: release
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - name: Tag successful production revision
+        env:
+          SHA: ${{ inputs.sha }}
+          OP: ${{ inputs.operation }}
+        run: |
+          tag="prod-$OP-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          git tag "$tag" "$SHA"
+          git push origin "refs/tags/$tag"

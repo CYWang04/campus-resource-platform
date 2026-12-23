@@ -1,0 +1,78 @@
+services:
+  mysql:
+    restart: unless-stopped
+    image: ${MYSQL_IMAGE:?image digest required}
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?set MYSQL_ROOT_PASSWORD}
+      M1_DB_PASSWORD: ${M1_DB_PASSWORD:?set M1_DB_PASSWORD}
+      M2_DB_PASSWORD: ${M2_DB_PASSWORD:?set M2_DB_PASSWORD}
+      M3_DB_PASSWORD: ${M3_DB_PASSWORD:?set M3_DB_PASSWORD}
+    volumes:
+      - mysql-data:/var/lib/mysql
+      - ./mysql/init.sh:/docker-entrypoint-initdb.d/01-init.sh:ro
+    healthcheck:
+      test: [CMD-SHELL, 'MYSQL_PWD="$$MYSQL_ROOT_PASSWORD" mysql -uroot --protocol=tcp -h127.0.0.1 -e "SELECT 1"']
+      interval: 5s
+      timeout: 5s
+      retries: 40
+  mailpit:
+    restart: unless-stopped
+    image: ${MAILPIT_IMAGE:?image digest required}
+  m2:
+    restart: unless-stopped
+    image: ${M2_IMAGE:?image digest required}
+    environment: &backend-env
+      DB_URL: jdbc:mysql://mysql:3306/campus_m2?connectionTimeZone=UTC&forceConnectionTimeZoneToSession=true
+      DB_USER: m2
+      DB_PASSWORD: ${M2_DB_PASSWORD}
+      SERVICE_KEY: ${SERVICE_KEY:?set SERVICE_KEY}
+      DEMO_PASSWORD: ${DEMO_PASSWORD:?set DEMO_PASSWORD}
+      IDENTITY_URL: http://m2:8080
+      RESOURCE_URL: http://m1:8080
+      NOTIFICATION_URL: http://m3:8080
+      M2_MIGRATION_LINEAGE: ${M2_MIGRATION_LINEAGE:-m2}
+      JAVA_TOOL_OPTIONS: "-Xms64m -Xmx448m"
+      PORT: 8080
+      SMTP_HOST: mailpit
+      SMTP_PORT: 1025
+    depends_on:
+      mysql: {condition: service_healthy}
+    healthcheck: &app-health
+      test: [CMD, curl, -fsS, http://localhost:8080/actuator/health]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 40s
+  m1:
+    restart: unless-stopped
+    image: ${M1_IMAGE:?image digest required}
+    environment:
+      <<: *backend-env
+      DB_URL: jdbc:mysql://mysql:3306/campus_m1?connectionTimeZone=UTC&forceConnectionTimeZoneToSession=true
+      DB_USER: m1
+      DB_PASSWORD: ${M1_DB_PASSWORD}
+    depends_on:
+      m2: {condition: service_healthy}
+    healthcheck: *app-health
+  m3:
+    restart: unless-stopped
+    image: ${M3_IMAGE:?image digest required}
+    environment:
+      <<: *backend-env
+      DB_URL: jdbc:mysql://mysql:3306/campus_m3?connectionTimeZone=UTC&forceConnectionTimeZoneToSession=true
+      DB_USER: m3
+      DB_PASSWORD: ${M3_DB_PASSWORD}
+    depends_on:
+      m1: {condition: service_healthy}
+      mailpit: {condition: service_started}
+    healthcheck: *app-health
+  web:
+    restart: unless-stopped
+    image: ${WEB_IMAGE:?image digest required}
+    ports: ["${WEB_BIND:-127.0.0.1}:${WEB_PORT:?}:80"]
+    depends_on:
+      m1: {condition: service_healthy}
+      m2: {condition: service_healthy}
+      m3: {condition: service_healthy}
+volumes:
+  mysql-data:

@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 810" width="1440" height="810" role="img" aria-labelledby="title desc" stroke-linejoin="round" stroke-linecap="round">
+<title id="title">同一间教室，三类请求如何决定能不能用？</title><desc id="desc">先校验请求身份、权限和参数。以下假设时段与资源规则合法，逐行判断同一教室、重叠时段内的使用权。</desc>
+<rect x="0" y="0" width="1440" height="810" rx="0" fill="#F7F9FB" stroke="none" stroke-width="1.5"/>
+<rect x="50" y="31" width="9" height="19" rx="1" fill="#006C60" stroke="none" stroke-width="1.5"/>
+<text x="71" y="47" font-size="18.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="start" fill="#006C60" textLength="250.9" lengthAdjust="spacingAndGlyphs">校园资源服务平台   /   需求评审</text>
+<text x="360" y="47" font-size="18.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="start" fill="#506477" textLength="148.2" lengthAdjust="spacingAndGlyphs">D2   /   空间与座位</text>
+<text x="1285" y="47" font-size="16.00" font-weight="600" font-family="Arial, sans-serif" text-anchor="end" fill="#506477" textLength="256.0" lengthAdjust="spacingAndGlyphs">R-M1-03   /   R-INT-01   /   R-INT-02</text>
+<text x="1390" y="49" font-size="24.00" font-weight="600" font-family="DIN Alternate,Arial,sans-serif" text-anchor="end" fill="#172C41" textLength="65.6" lengthAdjust="spacingAndGlyphs">09 / 17</text>
+<text x="50" y="105" font-size="42.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="start" fill="#172C41" textLength="798.0" lengthAdjust="spacingAndGlyphs">同一间教室，三类请求如何决定能不能用？</text>
+<text x="52" y="143" font-size="22.00" font-weight="400" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="start" fill="#506477" textLength="1034.0" lengthAdjust="spacingAndGlyphs">先校验请求身份、权限和参数。以下假设时段与资源规则合法，逐行判断同一教室、重叠时段内的使用权。</text>
+<polyline points="50.0,166.0 1390.0,166.0" fill="none" stroke="#D6E0E7" stroke-width="1.7"/>
+<text x="52" y="212" font-size="21.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="start" fill="#506477" textLength="126.0" lengthAdjust="spacingAndGlyphs">请求来自哪里</text>
+<text x="374" y="212" font-size="21.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="start" fill="#506477" textLength="199.9" lengthAdjust="spacingAndGlyphs">D2 在 M1 服务内复核</text>
+<text x="961" y="212" font-size="21.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="start" fill="#506477" textLength="189.0" lengthAdjust="spacingAndGlyphs">写入或拒绝后的结果</text>
+<g aria-label="M1 · 学生预约">
+<rect x="52" y="245" width="265" height="106" rx="12" fill="#FFFFFF" stroke="#006C60" stroke-width="1.8"/>
+<text x="184.5" y="292.7" font-size="22.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#006C60" textLength="153.4" lengthAdjust="spacingAndGlyphs">M1 · 学生预约</text>
+<text x="184.5" y="321.7" font-size="18.00" font-weight="400" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#506477" textLength="76.3" lengthAdjust="spacingAndGlyphs">选择 A 座</text>
+</g>
+<polyline points="317.0,298.0 360.0,298.0" fill="none" stroke="#006C60" stroke-width="2.6"/>
+<polygon points="370.0,298.0 359.0,303.2 359.0,292.8" fill="#006C60" stroke="none" stroke-width="0"/>
+<g aria-label="有整室限制或同座预约吗？">
+<rect x="370" y="234" width="470" height="128" rx="12" fill="#E2F5EF" stroke="none" stroke-width="1.8"/>
+<text x="605.0" y="279.05" font-size="23.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#006C60" textLength="276.0" lengthAdjust="spacingAndGlyphs">有整室限制或同座预约吗？</text>
+<text x="605.0" y="308.05" font-size="19.00" font-weight="400" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#506477" textLength="270.6" lengthAdjust="spacingAndGlyphs">先查维修及整室占用，再查 A 座</text>
+<text x="605.0" y="335.05" font-size="19.00" font-weight="400" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#506477" textLength="286.2" lengthAdjust="spacingAndGlyphs">B 座有个人预约不会阻止选择 A 座</text>
+</g>
+<polyline points="840.0,298.0 899.0,298.0 899.0,263.0 950.0,263.0" fill="none" stroke="#AA392F" stroke-width="2.6"/>
+<polygon points="960.0,263.0 949.0,268.2 949.0,257.8" fill="#AA392F" stroke="none" stroke-width="0"/>
+<polyline points="899.0,298.0 899.0,333.0 950.0,333.0" fill="none" stroke="#006C60" stroke-width="2.6"/>
+<polygon points="960.0,333.0 949.0,338.2 949.0,327.8" fill="#006C60" stroke="none" stroke-width="0"/>
+<rect x="960" y="234" width="428" height="58" rx="8" fill="#FDEAE6" stroke="none" stroke-width="1.5"/>
+<text x="1174.0" y="269.46" font-size="19.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#AA392F" textLength="207.8" lengthAdjust="spacingAndGlyphs">有   /   提示换座或改时段</text>
+<rect x="960" y="304" width="428" height="58" rx="8" fill="#E2F5EF" stroke="none" stroke-width="1.5"/>
+<text x="1174.0" y="339.46" font-size="19.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#006C60" textLength="155.4" lengthAdjust="spacingAndGlyphs">无   /   仅保留 A 座</text>
+<g aria-label="M2 · 两级同意">
+<rect x="52" y="405" width="265" height="106" rx="12" fill="#FFFFFF" stroke="#2351A2" stroke-width="1.8"/>
+<text x="184.5" y="452.7" font-size="22.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#2351A2" textLength="153.4" lengthAdjust="spacingAndGlyphs">M2 · 两级同意</text>
+<text x="184.5" y="481.7" font-size="18.00" font-weight="400" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#506477" textLength="108.0" lengthAdjust="spacingAndGlyphs">申请整间教室</text>
+</g>
+<polyline points="317.0,458.0 360.0,458.0" fill="none" stroke="#2351A2" stroke-width="2.6"/>
+<polygon points="370.0,458.0 359.0,463.2 359.0,452.8" fill="#2351A2" stroke="none" stroke-width="0"/>
+<g aria-label="资源已变化或时段有冲突吗？">
+<rect x="370" y="394" width="470" height="128" rx="12" fill="#EAF1FF" stroke="none" stroke-width="1.8"/>
+<text x="605.0" y="439.05" font-size="23.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#2351A2" textLength="299.0" lengthAdjust="spacingAndGlyphs">资源已变化或时段有冲突吗？</text>
+<text x="605.0" y="468.05" font-size="19.00" font-weight="400" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#506477" textLength="304.0" lengthAdjust="spacingAndGlyphs">检查教室版本、整室限制和全部座位</text>
+<text x="605.0" y="495.05" font-size="19.00" font-weight="400" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#506477" textLength="285.0" lengthAdjust="spacingAndGlyphs">任一座位已有重叠预约就不能批准</text>
+</g>
+<polyline points="840.0,458.0 899.0,458.0 899.0,423.0 950.0,423.0" fill="none" stroke="#AA392F" stroke-width="2.6"/>
+<polygon points="960.0,423.0 949.0,428.2 949.0,417.8" fill="#AA392F" stroke="none" stroke-width="0"/>
+<polyline points="899.0,458.0 899.0,493.0 950.0,493.0" fill="none" stroke="#006C60" stroke-width="2.6"/>
+<polygon points="960.0,493.0 949.0,498.2 949.0,487.8" fill="#006C60" stroke="none" stroke-width="0"/>
+<rect x="960" y="394" width="428" height="58" rx="8" fill="#FDEAE6" stroke="none" stroke-width="1.5"/>
+<text x="1174.0" y="429.46" font-size="19.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#AA392F" textLength="302.8" lengthAdjust="spacingAndGlyphs">有   /   保留原预约，整室申请未生效</text>
+<rect x="960" y="464" width="428" height="58" rx="8" fill="#E2F5EF" stroke="none" stroke-width="1.5"/>
+<text x="1174.0" y="499.46" font-size="19.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#006C60" textLength="302.8" lengthAdjust="spacingAndGlyphs">无   /   整室占用，确认后显示已批准</text>
+<g aria-label="M3 · 指定人员开工">
+<rect x="52" y="565" width="265" height="106" rx="12" fill="#FFFFFF" stroke="#66409F" stroke-width="1.8"/>
+<text x="184.5" y="612.7" font-size="22.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#66409F" textLength="197.4" lengthAdjust="spacingAndGlyphs">M3 · 指定人员开工</text>
+<text x="184.5" y="641.7" font-size="18.00" font-weight="400" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#506477" textLength="126.0" lengthAdjust="spacingAndGlyphs">按工单申请下架</text>
+</g>
+<polyline points="317.0,618.0 360.0,618.0" fill="none" stroke="#66409F" stroke-width="2.6"/>
+<polygon points="370.0,618.0 359.0,623.2 359.0,612.8" fill="#66409F" stroke="none" stroke-width="0"/>
+<g aria-label="限制生效时有重叠记录吗？">
+<rect x="370" y="554" width="470" height="128" rx="12" fill="#F1EBFC" stroke="none" stroke-width="1.8"/>
+<text x="605.0" y="599.05" font-size="23.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#66409F" textLength="276.0" lengthAdjust="spacingAndGlyphs">限制生效时有重叠记录吗？</text>
+<text x="605.0" y="628.05" font-size="19.00" font-weight="400" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#506477" textLength="323.0" lengthAdjust="spacingAndGlyphs">先保存本工单限制，再处理受影响记录</text>
+<text x="605.0" y="655.05" font-size="19.00" font-weight="400" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#506477" textLength="228.0" lengthAdjust="spacingAndGlyphs">两种情况下整间教室都下架</text>
+</g>
+<polyline points="840.0,618.0 899.0,618.0 899.0,583.0 950.0,583.0" fill="none" stroke="#AA392F" stroke-width="2.6"/>
+<polygon points="960.0,583.0 949.0,588.2 949.0,577.8" fill="#AA392F" stroke="none" stroke-width="0"/>
+<polyline points="899.0,618.0 899.0,653.0 950.0,653.0" fill="none" stroke="#66409F" stroke-width="2.6"/>
+<polygon points="960.0,653.0 949.0,658.2 949.0,647.8" fill="#66409F" stroke="none" stroke-width="0"/>
+<rect x="960" y="554" width="428" height="58" rx="8" fill="#FDEAE6" stroke="none" stroke-width="1.5"/>
+<text x="1174.0" y="589.46" font-size="19.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#AA392F" textLength="283.8" lengthAdjust="spacingAndGlyphs">有   /   取消受影响记录并安排通知</text>
+<rect x="960" y="624" width="428" height="58" rx="8" fill="#F1EBFC" stroke="none" stroke-width="1.5"/>
+<text x="1174.0" y="659.46" font-size="19.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="middle" fill="#66409F" textLength="283.8" lengthAdjust="spacingAndGlyphs">无   /   保留下架限制，无取消对象</text>
+<polyline points="50.0,728.0 1390.0,728.0" fill="none" stroke="#D6E0E7" stroke-width="1.5"/>
+<text x="51" y="769" font-size="20.00" font-weight="600" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="start" fill="#006C60" textLength="80.0" lengthAdjust="spacingAndGlyphs">冲突规则</text>
+<text x="157" y="769" font-size="20.00" font-weight="400" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Heiti SC,sans-serif" text-anchor="start" fill="#172C41" textLength="860.0" lengthAdjust="spacingAndGlyphs">个人预约与整室占用先成功者保留，维修优先。解除限制按来源分别处理，旧申请不会自动恢复。</text>
+<text x="1390" y="768" font-size="16.00" font-weight="600" font-family="Arial, sans-serif" text-anchor="end" fill="#506477" textLength="231.3" lengthAdjust="spacingAndGlyphs">BASE 0231e77    /    2026.12.12</text>
+</svg>

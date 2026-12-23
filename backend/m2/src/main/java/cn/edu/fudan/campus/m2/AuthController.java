@@ -40,7 +40,7 @@ public class AuthController {
         db.update(
             "INSERT INTO users(id,username,display_name,email,password_hash) VALUES(?,?,?,?,?)"
                 + " ON DUPLICATE KEY UPDATE display_name=VALUES(display_name),"
-                + " email=VALUES(email),password_hash=VALUES(password_hash),enabled=TRUE",
+                + " email=VALUES(email),password_hash=VALUES(password_hash)",
             id,
             name,
             Map.of("student", "演示学生", "manager", "资源管理员", "technician", "维修人员").get(name),
@@ -60,7 +60,9 @@ public class AuthController {
                       "roomapplications:read",
                       "roomapplications:approve:department",
                       "roomapplications:approve:resource",
-                      "audit:read");
+                      "audit:read",
+                      "identity:manage",
+                      "notifications:manage");
               case "technician" ->
                   List.of("resources:read", "workorders:read", "workorders:repair");
               default ->
@@ -128,9 +130,18 @@ public class AuthController {
 
   @GetMapping("/api/v1/directory/maintenance-workers")
   public Object maintenanceWorkers(@RequestHeader(value = "Authorization", required = false) String auth) {
+    requireLocal(auth, "workorders:assign");
+    return Api.ok(db.queryForList("""
+        SELECT u.id,u.username,u.display_name AS displayName,u.email FROM users u
+        JOIN effective_permissions p ON p.user_id=u.id
+        WHERE p.permission='workorders:repair' AND u.enabled=TRUE ORDER BY u.display_name
+        """));
+  }
+
+  Identity.Actor requireLocal(String auth, String permission) {
     var actor = validate(bearer(auth));
-    if (!actor.permissions().contains("workorders:assign")) throw Api.fail(403,"FORBIDDEN","没有派单权限");
-    return Api.ok(db.queryForList("SELECT u.id,u.username,u.display_name AS displayName,u.email FROM users u JOIN permissions p ON p.user_id=u.id WHERE p.permission='workorders:repair' AND u.enabled=TRUE ORDER BY u.display_name"));
+    if (!actor.permissions().contains(permission)) throw Api.fail(403, "FORBIDDEN", "没有此操作权限");
+    return actor;
   }
 
   private String bearer(String auth) {
@@ -157,6 +168,6 @@ public class AuthController {
         (String) u.get("display_name"),
         (String) u.get("email"),
         (String) u.get("department_code"),
-        db.queryForList("SELECT permission FROM permissions WHERE user_id=?", String.class, id));
+        db.queryForList("SELECT permission FROM effective_permissions WHERE user_id=? ORDER BY permission", String.class, id));
   }
 }

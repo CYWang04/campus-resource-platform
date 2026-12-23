@@ -28,6 +28,7 @@ export default defineConfig(({ mode }) => {
         "/api/v1/admin/reservation-statistics": m1,
         "/api/v1/admin/resource-audit-events": m1,
         "/api/v1/admin/resource-sync-tasks": m1,
+        "/api/v1/admin/audit-trails/": m1,
         "/api/v1": m3,
       },
     },

@@ -137,6 +137,10 @@ async function load() {
       form.value.durationHours,
       settings.maxDurationHours,
     );
+  } catch {
+    policy.value = null;
+  }
+  try {
     const [roomData, reservationData, violationData] = await Promise.all([
       read<{ items: Room[] }>("/rooms"),
       read<{ items: Reservation[] }>("/reservations?page=1&pageSize=100"),
@@ -148,7 +152,7 @@ async function load() {
     reservations.value = reservationData.items;
     violations.value = violationData;
   } catch {
-    policy.value = null;
+    // Keep the existing reservations visible when a separate list request fails.
   } finally {
     busy.value = false;
   }
@@ -199,6 +203,7 @@ async function checkIn(item: Reservation) {
   await load();
 }
 async function repeat(item: Reservation) {
+  if (!policy.value) return;
   const settings = await read<ReservationPolicy>("/reservation-policy");
   policy.value = settings;
   form.value.roomId = item.roomId;
@@ -306,7 +311,7 @@ onMounted(load);
 
     <article class="panel">
       <h2 class="plain-heading">创建预约</h2>
-      <el-form label-position="top" @submit.prevent="submit">
+      <el-form :disabled="!policy" label-position="top" @submit.prevent="submit">
         <div class="reservation-grid">
           <el-form-item label="教室">
             <el-select
@@ -425,7 +430,7 @@ onMounted(load);
                 @click="checkIn(row)"
                 >签到</el-button
               >
-              <el-button text size="small" :disabled="busy" @click="repeat(row)"
+              <el-button text size="small" :disabled="busy || !policy" @click="repeat(row)"
                 >再次预约</el-button
               >
               <el-button

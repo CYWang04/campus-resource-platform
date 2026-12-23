@@ -13,6 +13,14 @@ const source = readFileSync(
   new URL("../../web/src/views/Reservations.vue", import.meta.url),
   "utf8",
 );
+const adminSource = readFileSync(
+  new URL("../../web/src/views/M1Admin.vue", import.meta.url),
+  "utf8",
+);
+const appSource = readFileSync(
+  new URL("../../web/src/App.vue", import.meta.url),
+  "utf8",
+);
 function functions(start, end, context) {
   const text = source.slice(source.indexOf(start), source.indexOf(end));
   vm.createContext(context);
@@ -76,6 +84,7 @@ test("real Vite proxy routes every frontend API to the correct service", async (
         "/admin/reservation-statistics",
         "/admin/resource-audit-events",
         "/admin/resource-sync-tasks",
+        "/admin/audit-trails/WORK_ORDER/work-order-1",
         "/system/m1/version",
       ],
       m2: [
@@ -119,6 +128,28 @@ test("real Vite proxy routes every frontend API to the correct service", async (
     }
   }
 });
+test("reservation list remains usable when policy loading is unavailable", async () => {
+  const c = functions("async function load()", "async function showCode(", {
+    busy: { value: false },
+    policy: { value: null },
+    form: { value: { durationHours: 1 } },
+    rooms: { value: [] },
+    reservations: { value: [] },
+    violations: { value: [] },
+    read: async (path) => {
+      if (path === "/reservation-policy") throw new Error("temporarily unavailable");
+      if (path === "/rooms") return { items: [] };
+      if (path.startsWith("/reservations?page")) return { items: [{ id: "booking" }] };
+      return [];
+    },
+    Promise,
+  });
+  await c.load();
+  assert.equal(c.policy.value, null);
+  assert.deepEqual(c.reservations.value, [{ id: "booking" }]);
+  assert.match(source, /<el-form :disabled="!policy"/);
+  assert.match(source, /:disabled="busy \|\| !policy" @click="repeat\(row\)"/);
+});
 test("students cannot fetch room codes; managers can open and collapse one reservation", async () => {
   let requests = 0;
   const c = functions("async function showCode(", "async function checkIn(", {
@@ -142,6 +173,35 @@ test("students cannot fetch room codes; managers can open and collapse one reser
   await c.showCode(item);
   assert.equal(c.codeVisible.value.booking, false);
   assert.equal(requests, 1);
+});
+test("resource manager can reveal a room code without a personal reservation", async () => {
+  let requested;
+  const start = adminSource.indexOf("async function showCode(");
+  const end = adminSource.indexOf("onMounted(load)", start);
+  const c = {};
+  vm.createContext(c);
+  vm.runInContext(
+    ts.transpile(adminSource.slice(start, end), {
+      target: ts.ScriptTarget.ES2022,
+    }),
+    Object.assign(c, {
+      codeVisible: { value: {} },
+      codeLoading: { value: {} },
+      codes: { value: {} },
+      read: async (path) => {
+        requested = path;
+        return { code: "012345" };
+      },
+    }),
+  );
+  await c.showCode("room");
+  assert.equal(requested, "/rooms/room/check-in-code");
+  assert.equal(c.codes.value.room, "012345");
+  assert.equal(c.codeVisible.value.room, true);
+  assert.match(adminSource, /今日签到码/);
+  assert.match(adminSource, /查看签到码/);
+  assert.match(appSource, /v-if="session\.user\.permissions\.includes\('resources:manage'\)"/);
+  assert.match(source, /session\.user\?\.permissions\.includes\('resources:manage'\)/);
 });
 test("check-in uses entered onsite code, never the code cached for manager display", async () => {
   let sent,
@@ -171,7 +231,7 @@ test("check-in uses entered onsite code, never the code cached for manager displ
 test("repeat reads latest duration limit and does not select an unavailable seat", async () => {
   const c = functions("async function repeat(", "let seatsRequest", {
     read: async () => ({ maxDurationHours: 2, maxAdvanceDays: 10, version: 2 }),
-    policy: { value: null },
+    policy: { value: { maxDurationHours: 4, maxAdvanceDays: 10, version: 1 } },
     form: { value: {} },
     seats: { value: [] },
     nextWholeHour: () => new Date("2026-12-21T00:00:00Z"),

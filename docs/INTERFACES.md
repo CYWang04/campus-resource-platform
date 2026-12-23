@@ -143,3 +143,11 @@ F04 至少固定：来源枚举、资源版本推进点、幂等键作用域及�
 预约列表新增 displayStatus；已结束的已签到记录展示 COMPLETED，原 status 仍为 CHECKED_IN。统计支持 from/to（含首尾的上海日期，按 startAt 归属）及 roomId；byStartHour 为上海小时，byRoom.reservationHours 排除取消和违约。利用率、审计汇总和完整筛选仍未实现。
 
 上文“内部身份按来源隔离”仍是目标，本地实现尚为共享服务密钥。完整错误/示例、服务身份升级及团队冻结继续属于 F04。
+
+## M3 维修资源同步恢复
+
+2026-12-23 分支实现，待评审。开工与验收分别等待 ACTIVE 与 RELEASED。M3 仅在 M1 返回 2xx、data.status 为 APPLIED、operationId 和 roomId 匹配且 currentSourceState 符合目标时确认。网络异常、401/403/408/429、5xx、无法确认归属或缺字段的回执按累计失败次数每次增加 5 秒重试，最长间隔 60 秒。其他 4xx 或匹配操作的当前状态冲突进入 FAILED，工单保留待同步状态。
+
+- 通过工单详情的 operations 查看任务编号、状态、累计失败次数与错误摘要。
+- `POST /api/v1/work-orders/{id}/sync-tasks/{taskId}/retry` 需要 `workorders:read` 与 `workorders:assign`，并提供 Idempotency-Key。仅重排本工单、当前来源版本、当前阶段的失败任务。首次重排记录 RESOURCE_SYNC_REQUEUED，同键同载荷返回当前详情。
+- 成功返回 200 表示命令已受理，实际维修状态仍以同步确认后的工单详情为准。任务不匹配或非失败返回 409。核查并修复拒绝原因后再重试，禁止手工改写来源版本。

@@ -2,6 +2,10 @@
 set -euo pipefail
 
 root="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
+if ! command -v java >/dev/null 2>&1; then
+  echo 'Java 21 is required to run Maven. Install a JDK and reopen the terminal.' >&2
+  exit 1
+fi
 if command -v mvn >/dev/null 2>&1; then
   exec mvn -f "$root/backend/pom.xml" "$@"
 fi

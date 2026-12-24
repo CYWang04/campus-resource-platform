@@ -58,14 +58,6 @@ bash scripts/init-local.sh
 
 ## 构建与完整运行
 
-也可以使用统一入口完成环境检查、首次配置、后端验证、前端构建和 Compose 启动：
-
-```sh
-bash scripts/run-local.sh
-```
-
-入口在缺少 Java、Docker 引擎或 Compose 时会直接给出原因，不会留下半启动环境。
-
 ```sh
 bash scripts/maven.sh -B verify
 npm --prefix web ci

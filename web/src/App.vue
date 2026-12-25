@@ -11,6 +11,7 @@ const pageNames: Record<string, string> = {
   "/": "学习空间",
   "/reservations": "座位预约",
   "/m1-admin": "资源管理",
+  "/rbac-admin": "权限管理",
   "/applications": "教室申请",
   "/work-orders": "物业报修",
   "/notifications": "通知中心",
@@ -133,6 +134,15 @@ async function login() {
           v-if="session.user.permissions.includes('resources:manage')"
           to="/m1-admin"
           ><span class="nav-number">06</span>资源管理<span
+            class="nav-arrow"
+            aria-hidden="true"
+            >↗</span
+          ></router-link
+        >
+        <router-link
+          v-if="session.user.permissions.includes('identity:manage')"
+          to="/rbac-admin"
+          ><span class="nav-number">07</span>权限管理<span
             class="nav-arrow"
             aria-hidden="true"
             >↗</span
